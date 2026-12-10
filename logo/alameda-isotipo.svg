@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="Alameda, isotipo">
+  <title>Alameda — isotipo (hilera de álamos)</title>
+  <rect width="64" height="64" fill="#16231C"/>
+  <g fill="#E2B53C">
+    <path d="M17 54 C11 46 11 36 17 26 C23 36 23 46 17 54 Z"/>
+    <path d="M32 54 C25 44 25 30 32 16 C39 30 39 44 32 54 Z"/>
+    <path d="M47 54 C40 42 40 24 47 8 C54 24 54 42 47 54 Z"/>
+    <rect x="9" y="55" width="46" height="2.5"/>
+  </g>
+</svg>

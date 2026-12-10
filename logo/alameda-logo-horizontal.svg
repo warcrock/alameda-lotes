@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="720" height="192" role="img" aria-label="Alameda, Tierras en San Rafael">
+  <title>Alameda — logo horizontal</title>
+  <rect width="360" height="96" fill="#16231C"/>
+  <g fill="#E2B53C" transform="translate(16 16)">
+    <path d="M17 54 C11 46 11 36 17 26 C23 36 23 46 17 54 Z"/>
+    <path d="M32 54 C25 44 25 30 32 16 C39 30 39 44 32 54 Z"/>
+    <path d="M47 54 C40 42 40 24 47 8 C54 24 54 42 47 54 Z"/>
+    <rect x="9" y="55" width="46" height="2.5"/>
+  </g>
+  <text x="92" y="58" fill="#E4E7DA" font-family="'Zilla Slab', Rockwell, Georgia, serif" font-weight="600" font-size="44" letter-spacing="-1">Alameda</text>
+  <text x="94" y="80" fill="#B9B29C" font-family="'Zilla Slab', Rockwell, Georgia, serif" font-size="16">Tierras en San Rafael</text>
+</svg>

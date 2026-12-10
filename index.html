@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Alameda · Lotes en Rama Caída, San Rafael">
+<meta property="og:description" content="Loteo aprobado y financiación propia en dólares, sin bancos ni intermediarios.">
+<meta property="og:image" content="img/alamos.jpg">
+<style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
+<title>Alameda Lotes Rama Caída</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lotes en Rama Caída, San Rafael, Mendoza. Loteo aprobado, financiación propia en dólares, sin bancos ni intermediarios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a reading column beside a fixed photograph of the álamos; the lot plan and the two ways to pay break out to full width. */
+:root{
+  --bg:#16231c;        /* sombra de álamo */
+  --surface:#1d2e25;   /* un tono arriba */
+  --surface-2:#24382d;
+  --ink:#e4e7da;       /* corteza de álamo al sol */
+  --muted:#bdb59e;
+  --accent:#e2b53c;    /* álamo dorado en otoño */
+  --accent-ink:#16231c;
+  --sold:#5b6a5f;
+  --font:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
+  --step-small:clamp(.875rem,.85rem + .1vw,.9375rem);
+  --step-body:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --step-giant:clamp(3.5rem,1rem + 11vw,13rem);
+  --m:clamp(16px,2.2vw,32px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--step-body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.02;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{padding-left:max(var(--m),env(safe-area-inset-left,0px));padding-right:max(var(--m),env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:var(--accent);color:var(--accent-ink);font:600 var(--step-body)/1 var(--font);padding:1em 1.4em;text-decoration:none;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
+.btn:hover{background:#ecc65c}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--surface-2);color:var(--ink)}
+.btn.ghost:hover{background:#2d4537}
+.demo-note{background:var(--accent);color:var(--accent-ink);font-size:var(--step-small);padding-block:.55rem;text-align:center}
+
+/* ---------- split ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.col{min-width:0}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--surface)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease,transform 9s linear;transform:scale(1.06)}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage .bar{position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-inline:24px;font-size:var(--step-small);color:var(--ink)}
+.stage .cap{position:absolute;left:24px;bottom:72px;font-size:var(--step-small);color:#fff;background:rgba(10,16,12,.55);padding:.3rem .6rem}
+
+.reading{padding-left:max(var(--m),env(safe-area-inset-left,0px));padding-right:max(var(--m),env(safe-area-inset-right,0px))}
+.reading > section{max-width:34rem;margin-inline:auto}
+
+/* hero */
+.hero{min-height:calc(100svh - 40px);display:flex;flex-direction:column;padding-block:28px 64px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:34rem;width:100%;margin-inline:auto}
+.nav a{font-size:var(--step-small);text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.wordmark{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.wordmark svg{width:44px;height:44px;flex:none}
+.wordmark span{font-size:1.6rem;font-weight:600;letter-spacing:-.03em}
+.hero-body{margin-top:auto;margin-bottom:auto;max-width:34rem;width:100%;margin-inline:auto;padding-top:12vh;display:flex;flex-direction:column;gap:28px}
+.hero h1{font-size:clamp(2.6rem,1.2rem + 3.6vw,4.5rem);max-width:13ch}
+.hero .lead{font-size:var(--step-lead);line-height:1.35;max-width:30ch}
+.hero .facts{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:var(--step-small);color:var(--muted)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* intro */
+.intro{padding-block:120px 80px;display:flex;flex-direction:column;gap:1.1em}
+.intro h2{font-size:var(--step-head);margin-bottom:.3em}
+.intro p:first-of-type{font-weight:500}
+.intro .soft{color:var(--muted)}
+
+/* list (servicios) */
+.facts-list{padding-block:80px}
+.facts-list h2{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.2rem);margin-bottom:32px}
+.facts-list ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.facts-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;min-height:44px;padding:.55rem 0}
+.facts-list li span:first-child{display:flex;align-items:baseline;gap:.6rem}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;transform:translateY(1px)}
+.dot.ok{background:var(--accent)}
+.dot.tbd{background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--muted)}
+.facts-list .v{font-size:var(--step-small);color:var(--muted);text-align:right}
+.facts-list .group{color:var(--muted);font-size:var(--step-small);margin-top:28px}
+
+/* how (slip) */
+.how{padding-block:80px 140px}
+.how h2{font-size:var(--step-head);margin-bottom:20px}
+.how > p{max-width:32ch;margin-bottom:40px}
+.slip{background:var(--ink);color:var(--accent-ink);padding:28px 28px 44px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),95% 100%,90% calc(100% - 14px),85% 100%,80% calc(100% - 14px),75% 100%,70% calc(100% - 14px),65% 100%,60% calc(100% - 14px),55% 100%,50% calc(100% - 14px),45% 100%,40% calc(100% - 14px),35% 100%,30% calc(100% - 14px),25% 100%,20% calc(100% - 14px),15% 100%,10% calc(100% - 14px),5% 100%,0 calc(100% - 14px));font-size:1rem}
+.slip h3{font-size:1.05rem;letter-spacing:0;margin:24px 0 8px}
+.slip h3:first-child{margin-top:0}
+.row{display:flex;align-items:baseline;gap:8px}
+.row .lead-dots{flex:1;min-width:16px;height:4px;background-image:radial-gradient(circle,var(--accent-ink) 1.6px,transparent 2px);background-size:9px 4px;opacity:.55;transform:translateY(-3px)}
+.row .t{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slip .total{background:var(--accent-ink);color:var(--ink);margin:24px -28px 0;padding:12px 28px;display:flex;justify-content:space-between;gap:1rem;font-weight:600}
+
+/* ---------- plano ---------- */
+.plano{background:var(--surface);padding-block:140px}
+.plano-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4vw,72px);align-items:start;max-width:1440px;margin-inline:auto}
+.plano h2{font-size:var(--step-head);margin-bottom:16px}
+.plano .sub{max-width:44ch;margin-bottom:40px}
+.map{background:#2a3f2f;padding:clamp(14px,2vw,28px);position:relative}
+.map .road{background:#3a4a3c;color:var(--muted);font-size:var(--step-small);text-align:center;padding:.5rem;margin-block:10px}
+.map .poplars{display:flex;justify-content:space-between;padding-inline:4px;margin-bottom:8px}
+.map .poplars i{width:9px;height:22px;background:#5f8a4f;border-radius:50% 50% 45% 45%/70% 70% 30% 30%}
+.map .acequia{height:6px;background:#6f9bb0;margin-bottom:10px}
+.block{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.lot{appearance:none;border:0;background:var(--ink);color:var(--accent-ink);font:500 .95rem/1.1 var(--font);padding:12px 4px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:background-color .15s,transform .15s}
+.lot small{font-size:.8rem;opacity:.8;font-variant-numeric:tabular-nums}
+.lot:hover{background:#f4f6ec}
+.lot:active{transform:scale(.96)}
+.lot[aria-pressed="true"]{background:var(--accent)}
+.lot.res{background:var(--sold);color:var(--ink);cursor:not-allowed}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:var(--step-small);color:var(--muted);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{width:14px;height:14px;display:inline-block}
+
+.ficha{background:var(--bg);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px;position:sticky;top:24px}
+.ficha .fname{font-weight:600;letter-spacing:-.025em;line-height:1;font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem)}
+.ficha .price{font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:600;letter-spacing:-.02em;line-height:1}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;font-size:var(--step-small)}
+.ficha dt{color:var(--muted)}
+.ficha dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sim{display:flex;flex-direction:column;gap:14px;background:var(--surface);padding:20px}
+.sim label{display:flex;justify-content:space-between;gap:1rem;font-size:var(--step-small)}
+.sim output{font-variant-numeric:tabular-nums;font-weight:600}
+.sim input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.plazos-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:var(--step-small)}
+.plazos{display:flex;flex-wrap:wrap;gap:6px}
+.plazos button{appearance:none;border:0;background:var(--surface-2);color:var(--ink);font:500 1rem/1 var(--font);padding:.7rem .9rem;cursor:pointer;min-width:52px}
+.plazos button[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink)}
+.cuota{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.cuota strong{font-size:clamp(1.8rem,1.3rem + 1.5vw,2.5rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fine{font-size:var(--step-small);color:var(--muted)}
+
+/* ---------- pricing fields ---------- */
+.pagos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.field{min-height:78svh;padding:clamp(28px,3vw,48px) max(var(--m),env(safe-area-inset-right,0px)) clamp(28px,3vw,48px) max(var(--m),env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+.field h2{font-size:clamp(2.4rem,1rem + 4vw,5rem)}
+.field .who{font-size:var(--step-lead);line-height:1.3;max-width:26ch}
+.field .incl{max-width:40ch}
+.field .foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.field .big{font-size:clamp(3rem,1rem + 7vw,8.5rem);font-weight:600;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
+.field .big small{font-size:clamp(1rem,.9rem + .4vw,1.25rem);letter-spacing:0;font-weight:500;margin-left:.3em}
+.f-contado{background:var(--surface-2)}
+.f-cuotas{background:var(--accent);color:var(--accent-ink)}
+.f-cuotas .btn{background:var(--accent-ink);color:var(--ink)}
+.f-cuotas .btn:hover{background:#0e1712}
+
+/* ---------- faq ---------- */
+.faq{padding-block:160px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:40px;max-width:1440px;margin-inline:auto}
+.faq h2{font-size:clamp(1.8rem,1.3rem + 1.4vw,2.4rem)}
+.faq .cols{columns:2;column-gap:56px}
+.faq .cols p{break-inside:avoid;margin-bottom:22px;line-height:1.55}
+.faq .cols b{font-weight:600}
+
+/* ---------- contacto ---------- */
+.contacto{padding-block:120px 140px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,3vw,56px);align-items:start;max-width:1440px;margin-inline:auto}
+.contacto .say-wrap{display:flex;flex-direction:column;gap:20px}
+.contacto h2{font-size:var(--step-head)}
+.contacto .say{font-size:var(--step-lead);line-height:1.35;max-width:30ch}
+.contacto img{width:100%;height:auto;max-width:220px;aspect-ratio:1;object-fit:cover;display:block}
+.contacto .links{display:flex;flex-direction:column;gap:14px}
+.contacto .links a{text-underline-offset:5px;font-size:var(--step-body)}
+.contacto .links .btn{align-self:flex-start;text-decoration:none}
+
+/* ---------- footer ---------- */
+footer{position:relative;min-height:92svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+footer > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5);z-index:0}
+footer > *:not(img){position:relative;z-index:1}
+footer .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-block:32px;font-size:1rem}
+footer .top ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+footer .top a{text-decoration:none}
+footer .top a:hover{text-decoration:underline}
+footer .name{font-size:var(--step-giant);font-weight:600;letter-spacing:-.05em;line-height:.8;padding-bottom:20px}
+footer .legal{font-size:var(--step-small);padding-bottom:28px;max-width:110ch;display:flex;flex-direction:column;gap:8px}
+footer .legal a{color:inherit}
+
+/* ---------- motion ---------- */
+.rv{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.pre{opacity:0;transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.rv.pre{opacity:1;transform:none;transition:none}
+  .stage img{transition:opacity .01s;transform:none!important}
+  .btn,.lot{transition:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .split{display:flex;flex-direction:column}
+  .reading{display:contents}
+  .reading > section,.reading > header{padding-left:max(var(--m),env(safe-area-inset-left,0px));padding-right:max(var(--m),env(safe-area-inset-right,0px));width:100%;max-width:none}
+  .reading > section > *{max-width:34rem}
+  .hero{order:0}
+  .stage{position:relative;height:48svh;order:1}
+  .reading > section{order:2}
+  .stage img:not(:first-child){display:none}
+  .stage img:first-child{opacity:1;transform:none}
+  .hero{min-height:0;padding-block:20px 48px}
+  .hero-body{padding-top:40px}
+  .intro{padding-block:72px 48px}
+  .plano{padding-block:96px}
+  .plano-in{grid-template-columns:1fr}
+  .ficha{position:static}
+  .pagos{grid-template-columns:1fr}
+  .field{min-height:62svh}
+  .field .foot{flex-direction:column;align-items:flex-start}
+  .faq{grid-template-columns:1fr;padding-block:96px;gap:24px}
+  .faq .cols{columns:1}
+  .contacto{grid-template-columns:96px minmax(0,1fr);padding-block:96px}
+  .contacto .say-wrap{grid-column:1/-1}
+  .contacto img{max-width:96px}
+}
+@media (max-width:520px){
+  .block{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage .bar{padding-inline:16px}
+  .nav .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+
+<p class="demo-note wrap">Versión de muestra: nombre, plano, precios, tasa y contactos son de ejemplo hasta tener los datos reales.</p>
+
+<div class="split">
+  <div class="col reading">
+    <header class="hero" id="inicio" data-photo="0">
+      <nav class="nav" aria-label="Principal">
+        <a class="wordmark" href="#inicio" aria-label="Alameda, inicio">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#e2b53c"><path d="M17 54C11 46 11 36 17 26c6 10 6 20 0 28Z"/><path d="M32 54c-7-10-7-24 0-38 7 14 7 28 0 38Z"/><path d="M47 54c-7-12-7-30 0-46 7 16 7 34 0 46Z"/><rect x="9" y="55" width="46" height="2.5"/></g></svg>
+          <span>Alameda</span>
+        </a>
+        <a href="#lotes">Lotes</a>
+        <a class="hide-s" href="#pagos">Formas de pago</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="hero-body">
+        <h1>Tu lote entre álamos y viñas</h1>
+        <p class="lead">Lotes en Rama Caída, San Rafael. Loteo aprobado y financiación propia en dólares, sin bancos ni intermediarios.</p>
+        <p class="facts"><span>Desde USD 11.400</span><span>Hasta 48 cuotas</span><span>Trato directo con el dueño</span></p>
+        <div class="actions">
+          <a class="btn" href="#lotes">Elegí tu lote en el plano</a>
+          <a class="btn ghost" id="wa-hero" href="https://wa.me/5492604000000" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro" id="zona" data-photo="1" aria-labelledby="zona-t">
+      <h2 id="zona-t" class="rv">Por qué Rama Caída</h2>
+      <p class="rv">Rama Caída es zona de fincas, acequias y hileras de álamos, a pocos minutos del centro de San Rafael.</p>
+      <p class="rv soft">Acá el ritmo lo marcan la cosecha y el riego. Las tardes son largas, el cielo está limpio y de fondo se ve la montaña.</p>
+      <p class="rv soft">Es un buen lugar para la casa propia, una casa de fin de semana o una inversión en tierra, que en San Rafael siempre se valoró.</p>
+      <p class="rv soft">Los lotes son de nuestra familia. Los vendemos nosotros, sin inmobiliarias de por medio, y financiamos nosotros. Por eso podemos ofrecer cuotas fijas en dólares con una tasa baja.</p>
+    </section>
+
+    <section class="facts-list" id="loteo" data-photo="2" aria-labelledby="loteo-t">
+      <h2 id="loteo-t" class="rv">Lo que tiene el loteo</h2>
+      <ul class="rv">
+        <li><span><i class="dot ok"></i>Loteo aprobado</span><span class="v">Sí</span></li>
+        <li><span><i class="dot ok"></i>Venta directa del dueño</span><span class="v">Sin comisión</span></li>
+        <li><span><i class="dot ok"></i>Financiación propia</span><span class="v">En dólares</span></li>
+        <li class="group">A confirmar con el plano</li>
+        <li><span><i class="dot tbd"></i>Cantidad de lotes</span><span class="v num">24 (ejemplo)</span></li>
+        <li><span><i class="dot tbd"></i>Superficies</span><span class="v num">300 a 600 m² (ejemplo)</span></li>
+        <li><span><i class="dot tbd"></i>Luz, agua y gas</span><span class="v">A confirmar</span></li>
+        <li><span><i class="dot tbd"></i>Calles abiertas</span><span class="v">A confirmar</span></li>
+        <li><span><i class="dot tbd"></i>Escritura individual</span><span class="v">En trámite, plazo a confirmar</span></li>
+      </ul>
+    </section>
+
+    <section class="how" id="como" data-photo="3" aria-labelledby="como-t">
+      <h2 id="como-t" class="rv">Cómo se compra</h2>
+      <p class="rv">Cinco pasos, con un escribano en el medio y todo por escrito.</p>
+      <div class="slip rv" role="list">
+        <h3>Esta semana</h3>
+        <div class="row" role="listitem"><span>Nos escribís y te mandamos plano y precios</span><span class="lead-dots"></span><span class="t">el mismo día</span></div>
+        <div class="row" role="listitem"><span>Visitás el lote con nosotros</span><span class="lead-dots"></span><span class="t">con cita</span></div>
+        <h3>Cuando lo elegís</h3>
+        <div class="row" role="listitem"><span>Lo reservás con una seña</span><span class="lead-dots"></span><span class="t">USD 500*</span></div>
+        <div class="row" role="listitem"><span>Firmamos el boleto ante escribano</span><span class="lead-dots"></span><span class="t">en 7 días*</span></div>
+        <h3>Después</h3>
+        <div class="row" role="listitem"><span>Pagás las cuotas en dólares</span><span class="lead-dots"></span><span class="t">hasta 48</span></div>
+        <div class="total" role="listitem"><span>Tu lote, con boleto firmado</span><span>≈ 2 semanas</span></div>
+      </div>
+      <p class="fine" style="margin-top:28px">* Valores de ejemplo, a confirmar.</p>
+    </section>
+  </div>
+
+  <aside class="stage" aria-label="Fotos de la zona">
+    <img class="on" src="img/alamos.jpg" alt="Camino de tierra entre dos hileras de álamos en Mendoza" width="1600" height="1200">
+    <img src="img/vinedo.jpg" alt="Viñedo con la cordillera nevada de fondo, Mendoza" width="1600" height="992" loading="lazy">
+    <img src="img/bosque.jpg" alt="Bosque de álamos en invierno" width="1600" height="1200" loading="lazy">
+    <img src="img/atuel.jpg" alt="El río Atuel corriendo por el cañón" width="1024" height="768" loading="lazy">
+    <div class="bar"><span>Rama Caída · San Rafael, Mendoza</span><span>Visitas con cita</span></div>
+  </aside>
+</div>
+
+<section class="plano wrap" id="lotes" aria-labelledby="lotes-t">
+  <div class="plano-in">
+    <div>
+      <h2 id="lotes-t" class="rv">Elegí tu lote</h2>
+      <p class="sub rv">Tocá un lote para ver medidas, precio y cuánto te queda la cuota. El plano es de ejemplo hasta tener el croquis aprobado.</p>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Disponible</span><span><i style="background:var(--accent)"></i>Seleccionado</span></div>
+      <div class="map rv" role="group" aria-label="Plano del loteo">
+        <div class="poplars" aria-hidden="true" id="poplars"></div>
+        <div class="acequia" aria-hidden="true"></div>
+        <div class="block" id="blockA"></div>
+        <div class="road">Calle interna</div>
+        <div class="block" id="blockB"></div>
+      </div>
+    </div>
+
+    <div class="ficha" aria-live="polite">
+      <div>
+        <p class="fname" id="f-name">Lote 7</p>
+        <p class="fine" id="f-where">Manzana A · esquina</p>
+      </div>
+      <p class="price num" id="f-price">USD 0</p>
+      <dl>
+        <dt>Superficie</dt><dd id="f-m2">0 m²</dd>
+        <dt>Medidas</dt><dd id="f-dim">0 × 0 m</dd>
+        <dt>Precio por m²</dt><dd id="f-pm2">USD 0</dd>
+      </dl>
+      <div class="sim">
+        <label for="anticipo">Anticipo <output id="o-ant" for="anticipo">30%</output></label>
+        <input type="range" id="anticipo" min="30" max="90" step="5" value="30">
+        <div class="plazos-row"><span id="plazos-l">Cuotas</span><div class="plazos" role="group" aria-labelledby="plazos-l" id="plazos"></div></div>
+        <div class="cuota"><span>Cuota mensual</span><strong id="o-cuota">USD 0</strong></div>
+        <span class="fine">Cuotas fijas en dólares. Tasa de ejemplo: <span id="o-tasa">6</span>% anual, a definir.</span>
+      </div>
+      <a class="btn" id="wa-lote" href="https://wa.me/5492604000000" target="_blank" rel="noopener">Consultar por este lote</a>
+    </div>
+  </div>
+</section>
+
+<section class="pagos" id="pagos" aria-label="Formas de pago">
+  <div class="field f-contado">
+    <h2 class="rv">Contado</h2>
+    <p class="who rv">Para quien quiere cerrar ya y tener el lote pago.</p>
+    <p class="incl rv">Pagás el precio en dólares al firmar el boleto. Consultanos por el descuento de contado (a definir).</p>
+    <div class="foot">
+      <p class="big">11.400<small>USD, desde</small></p>
+      <a class="btn" href="#contacto">Pedir precio contado</a>
+    </div>
+  </div>
+  <div class="field f-cuotas">
+    <h2 class="rv">En cuotas</h2>
+    <p class="who rv">Para empezar con el anticipo y pagar el resto mes a mes.</p>
+    <p class="incl rv">Anticipo desde el 30% y el saldo en cuotas fijas en dólares. Financiamos nosotros, así que no hay bancos, carpetas ni intermediarios, y la tasa es baja.</p>
+    <div class="foot">
+      <p class="big">48<small>cuotas, hasta</small></p>
+      <a class="btn" href="#lotes">Simular mi cuota</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq wrap" id="preguntas" aria-labelledby="faq-t">
+  <h2 id="faq-t" class="rv">Preguntas frecuentes</h2>
+  <div class="cols rv">
+    <p><b>¿El lote tiene escritura?</b> El loteo está aprobado. La escritura individual de cada lote está en trámite; hoy se vende con boleto de compraventa firmado ante escribano. Te contamos el plazo estimado en la visita.</p>
+    <p><b>¿Por qué en dólares?</b> Porque la tierra se valúa en dólares. Las cuotas son fijas, así sabés desde el primer día cuánto vas a pagar.</p>
+    <p><b>¿Necesito un banco o mostrar recibos de sueldo?</b> No. Financiamos nosotros. Pedimos tus datos, el anticipo y la firma del boleto.</p>
+    <p><b>¿Cuánto es la tasa?</b> Es baja y fija. El número exacto lo definimos al lanzar; el simulador usa una tasa de ejemplo.</p>
+    <p><b>¿Puedo pagar en pesos?</b> A confirmar. Escribinos y lo vemos.</p>
+    <p><b>¿Puedo cancelar antes?</b> Sí, podés adelantar cuotas o cancelar el saldo cuando quieras.</p>
+    <p><b>¿Qué servicios tiene?</b> Lo confirmamos con el plano final: luz, agua, gas y estado de las calles.</p>
+    <p><b>¿Puedo construir enseguida?</b> Depende de lo que pida la Municipalidad de San Rafael para el permiso de obra. Te ayudamos a averiguarlo.</p>
+    <p><b>¿Cómo los visito?</b> Escribinos por WhatsApp y coordinamos un día. Te esperamos en el lote.</p>
+    <p><b>¿Quién vende?</b> La familia dueña de la tierra. No hay comisión inmobiliaria.</p>
+  </div>
+</section>
+
+<section class="contacto wrap" id="contacto" aria-labelledby="contacto-t">
+  <div class="say-wrap"><h2 id="contacto-t" class="rv">Coordinemos una visita</h2><p class="say rv">Contanos qué buscás y te mandamos plano, precios y fotos el mismo día.</p></div>
+  <img src="img/vinedo.jpg" alt="Viñedo y cordillera en Mendoza" width="1600" height="992" loading="lazy">
+  <div class="links rv">
+    <a class="btn" id="wa-contacto" href="https://wa.me/5492604000000" target="_blank" rel="noopener">WhatsApp +54 9 260 400-0000</a>
+    <a href="https://instagram.com/alameda.sanrafael" target="_blank" rel="noopener">Instagram @alameda.sanrafael</a>
+    <span class="fine">hola@alameda.com.ar · San Rafael, Mendoza · Respondemos en el día</span>
+  </div>
+</section>
+
+<footer>
+  <img src="img/camino.jpg" alt="" width="1600" height="1200" loading="lazy">
+  <div class="top wrap">
+    <ul><li><a href="#lotes">Lotes</a></li><li><a href="#pagos">Formas de pago</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
+    <ul><li>Rama Caída, San Rafael</li><li>+54 9 260 400-0000</li><li>@alameda.sanrafael</li></ul>
+  </div>
+  <div class="wrap">
+    <p class="name" aria-hidden="true">Alameda</p>
+    <div class="legal">
+      <p>Precios, medidas, plano y tasa son de ejemplo y no constituyen oferta. Las condiciones finales constan en el boleto de compraventa.</p>
+      <p>Fotos de la zona: <a href="https://commons.wikimedia.org/wiki/File:Los_alamos_(3131605777).jpg">“Los alamos”</a>, Roger Schultz, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/45216824@N05/">“Vineyard in Mendoza, Argentina”</a>, CC BY 2.0, vía Openverse; <a href="https://commons.wikimedia.org/wiki/File:Bosque_de_%C3%A1lamos_-_panoramio.jpg">“Bosque de álamos”</a>, Pablo Nazareno Alvarez, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>; <a href="https://www.flickr.com/photos/41786248@N07/25723715944">“Río Atuel, Cañón del Atuel”</a>, Paula Rizzi, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=52876601">“Camino a San Rafael”</a>, bart3, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Wikimedia Commons y Flickr.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WA='5492604000000', TASA=6, PLAZOS=[12,24,36,48];
+  var fmt=function(n){return 'USD '+Math.round(n).toLocaleString('es-AR')};
+  // Lotes de ejemplo: frente x fondo
+  var dims=[[12,25],[12,25],[12,30],[15,30],[15,30],[20,30],[12,25],[12,25],[12,30],[15,30],[15,30],[20,30]];
+  var lots=[];
+  for(var i=0;i<24;i++){
+    var d=dims[i%12], m2=d[0]*d[1], corner=(i%6===0||i%6===5);
+    var pm2=38+(m2>=450?2:0)+(corner?3:0);
+    lots.push({n:i+1,mz:i<12?'A':'B',f:d[0],l:d[1],m2:m2,corner:corner,pm2:pm2,price:Math.round(m2*pm2/100)*100,res:false});
+  }
+  var sel=lots[6], plazo=36;
+  var $=function(id){return document.getElementById(id)};
+  // álamos del borde
+  var pop=$('poplars'); for(var k=0;k<18;k++){pop.appendChild(document.createElement('i'))}
+  lots.forEach(function(l){
+    var b=document.createElement('button');
+    b.type='button';b.className='lot'+(l.res?' res':'');
+    b.innerHTML=l.n+'<small>'+l.m2+' m²</small>';
+    b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label','Lote '+l.n+', '+l.m2+' metros cuadrados, '+fmt(l.price));
+    if(l.res){b.disabled=true}
+    b.addEventListener('click',function(){sel=l;render()});
+    l.el=b;$(l.mz==='A'?'blockA':'blockB').appendChild(b);
+  });
+  PLAZOS.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.textContent=p;
+    b.addEventListener('click',function(){plazo=p;render()});
+    $('plazos').appendChild(b);
+  });
+  $('anticipo').addEventListener('input',render);
+  function cuota(P,n){var r=TASA/100/12;return r?P*r/(1-Math.pow(1+r,-n)):P/n}
+  function render(){
+    lots.forEach(function(l){l.el.setAttribute('aria-pressed',String(l===sel))});
+    [].forEach.call($('plazos').children,function(b){b.setAttribute('aria-pressed',String(+b.textContent===plazo))});
+    var a=+$('anticipo').value, ant=sel.price*a/100, c=cuota(sel.price-ant,plazo);
+    $('f-name').textContent='Lote '+sel.n;
+    $('f-where').textContent='Manzana '+sel.mz+(sel.corner?' · esquina':'');
+    $('f-price').textContent=fmt(sel.price);
+    $('f-m2').textContent=sel.m2+' m²';
+    $('f-dim').textContent=sel.f+' × '+sel.l+' m';
+    $('f-pm2').textContent=fmt(sel.pm2);
+    $('o-ant').textContent=a+'% · '+fmt(ant);
+    $('o-tasa').textContent=TASA;
+    $('o-cuota').textContent=a>=100?'—':fmt(c);
+    var msg='Hola! Vi el lote '+sel.n+' ('+sel.m2+' m², '+fmt(sel.price)+') en Rama Caída. Me interesa en '+plazo+' cuotas con '+a+'% de anticipo. ¿Me pasan más info?';
+    $('wa-lote').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  }
+  render();
+  var hi='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero info de los lotes en Rama Caída.');
+  $('wa-hero').href=hi;$('wa-contacto').href=hi;
+
+  // foto fija que cambia con cada sección
+  var imgs=document.querySelectorAll('.stage img');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){imgs.forEach(function(im,j){im.classList.toggle('on',j===i)})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(+e.target.dataset.photo)}})},{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('[data-photo]').forEach(function(s){io.observe(s)});
+    if(!reduce){
+      var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+        var el=e.target; setTimeout(function(){el.classList.remove('pre')},(+el.dataset.i||0)*80); rv.unobserve(el);}})},{rootMargin:'0px 0px -10% 0px'});
+      var vh=window.innerHeight;
+      document.querySelectorAll('.rv').forEach(function(el){
+        if(el.getBoundingClientRect().top>vh){
+          var sibs=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv')});
+          el.dataset.i=sibs.indexOf(el);el.classList.add('pre');rv.observe(el);
+        }
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

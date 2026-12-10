@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Alameda · Lotes en Rama Caída, San Rafael">
-<meta property="og:description" content="Loteo aprobado y financiación propia en dólares, sin bancos ni intermediarios.">
+<meta property="og:title" content="Alameda · Lotes en San Rafael, Mendoza">
+<meta property="og:description" content="Lotes propios en todo San Rafael con financiación propia en dólares, sin bancos ni intermediarios.">
 <meta property="og:image" content="img/alamos.jpg">
 <style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
-<title>Alameda Lotes Rama Caída</title>
+<title>Alameda Lotes San Rafael</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Lotes en Rama Caída, San Rafael, Mendoza. Loteo aprobado, financiación propia en dólares, sin bancos ni intermediarios.">
+<meta name="description" content="Lotes propios en todo San Rafael, Mendoza, con financiación propia en dólares, sin bancos ni intermediarios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,6 @@
   --muted:#bdb59e;
   --accent:#e2b53c;    /* álamo dorado en otoño */
   --accent-ink:#16231c;
-  --sold:#5b6a5f;
   --font:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
   --step-small:clamp(.875rem,.85rem + .1vw,.9375rem);
   --step-body:clamp(1.0625rem,1rem + .3vw,1.25rem);
@@ -113,21 +112,23 @@ a{color:inherit}
 .plano-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4vw,72px);align-items:start;max-width:1440px;margin-inline:auto}
 .plano h2{font-size:var(--step-head);margin-bottom:16px}
 .plano .sub{max-width:44ch;margin-bottom:40px}
-.map{background:#2a3f2f;padding:clamp(14px,2vw,28px);position:relative}
-.map .road{background:#3a4a3c;color:var(--muted);font-size:var(--step-small);text-align:center;padding:.5rem;margin-block:10px}
-.map .poplars{display:flex;justify-content:space-between;padding-inline:4px;margin-bottom:8px}
-.map .poplars i{width:9px;height:22px;background:#5f8a4f;border-radius:50% 50% 45% 45%/70% 70% 30% 30%}
-.map .acequia{height:6px;background:#6f9bb0;margin-bottom:10px}
-.block{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-.lot{appearance:none;border:0;background:var(--ink);color:var(--accent-ink);font:500 .95rem/1.1 var(--font);padding:12px 4px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:background-color .15s,transform .15s}
-.lot small{font-size:.8rem;opacity:.8;font-variant-numeric:tabular-nums}
-.lot:hover{background:#f4f6ec}
-.lot:active{transform:scale(.96)}
-.lot[aria-pressed="true"]{background:var(--accent)}
-.lot.res{background:var(--sold);color:var(--ink);cursor:not-allowed}
-.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:var(--step-small);color:var(--muted);margin-bottom:12px}
-.legend span{display:inline-flex;align-items:center;gap:.4rem}
-.legend i{width:14px;height:14px;display:inline-block}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.chip{appearance:none;border:0;background:var(--surface-2);color:var(--ink);font:500 1rem/1 var(--font);padding:.8rem 1rem;min-height:44px;cursor:pointer;transition:background-color .15s,transform .15s}
+.chip:hover{background:#2d4537}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink)}
+.chip span{margin-left:.4em;font-variant-numeric:tabular-nums;opacity:.8}
+.orden{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;font-size:var(--step-small);color:var(--muted);margin-bottom:10px}
+.orden label{display:flex;align-items:center;gap:.5rem}
+.orden select{font:inherit;color:var(--ink);background:var(--surface-2);border:0;padding:.55rem .7rem;min-height:40px}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.item{appearance:none;border:0;width:100%;text-align:left;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding:16px 18px;transition:background-color .15s}
+.item:hover{background:#1b2b22}
+.item[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.item .loc{font-weight:600;font-size:var(--step-lead);line-height:1.15;letter-spacing:-.01em}
+.item .pr{font-weight:600;font-size:var(--step-lead);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .meta,.item .cu{font-size:var(--step-small)}
+.item .cu{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .ficha{background:var(--bg);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px;position:sticky;top:24px}
 .ficha .fname{font-weight:600;letter-spacing:-.025em;line-height:1;font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem)}
@@ -197,7 +198,7 @@ footer .legal a{color:inherit}
   html{scroll-behavior:auto}
   .rv,.rv.pre{opacity:1;transform:none;transition:none}
   .stage img{transition:opacity .01s;transform:none!important}
-  .btn,.lot{transition:none}
+  .btn,.chip,.item{transition:none}
 }
 
 /* ---------- responsive ---------- */
@@ -227,7 +228,6 @@ footer .legal a{color:inherit}
   .contacto img{max-width:96px}
 }
 @media (max-width:520px){
-  .block{grid-template-columns:repeat(4,minmax(0,1fr))}
   .stage .bar{padding-inline:16px}
   .nav .hide-s{display:none}
 }
@@ -235,7 +235,7 @@ footer .legal a{color:inherit}
 </head>
 <body>
 
-<p class="demo-note wrap">Versión de muestra: nombre, plano, precios, tasa y contactos son de ejemplo hasta tener los datos reales.</p>
+<p class="demo-note wrap">Versión de muestra: lotes, precios, tasa y contactos son de ejemplo hasta tener los datos reales.</p>
 
 <div class="split">
   <div class="col reading">
@@ -251,35 +251,34 @@ footer .legal a{color:inherit}
       </nav>
       <div class="hero-body">
         <h1>Tu lote entre álamos y viñas</h1>
-        <p class="lead">Lotes en Rama Caída, San Rafael. Loteo aprobado y financiación propia en dólares, sin bancos ni intermediarios.</p>
-        <p class="facts"><span>Desde USD 11.400</span><span>Hasta 48 cuotas</span><span>Trato directo con el dueño</span></p>
+        <p class="lead">Lotes propios en todo San Rafael, de la ciudad a Valle Grande. Financiación propia en dólares, sin bancos ni intermediarios.</p>
+        <p class="facts"><span>Desde USD 11.300</span><span>Hasta 48 cuotas</span><span>8 localidades</span><span>Trato directo con el dueño</span></p>
         <div class="actions">
-          <a class="btn" href="#lotes">Elegí tu lote en el plano</a>
+          <a class="btn" href="#lotes">Ver lotes disponibles</a>
           <a class="btn ghost" id="wa-hero" href="https://wa.me/5492604000000" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
         </div>
       </div>
     </header>
 
     <section class="intro" id="zona" data-photo="1" aria-labelledby="zona-t">
-      <h2 id="zona-t" class="rv">Por qué Rama Caída</h2>
-      <p class="rv">Rama Caída es zona de fincas, acequias y hileras de álamos, a pocos minutos del centro de San Rafael.</p>
-      <p class="rv soft">Acá el ritmo lo marcan la cosecha y el riego. Las tardes son largas, el cielo está limpio y de fondo se ve la montaña.</p>
-      <p class="rv soft">Es un buen lugar para la casa propia, una casa de fin de semana o una inversión en tierra, que en San Rafael siempre se valoró.</p>
-      <p class="rv soft">Los lotes son de nuestra familia. Los vendemos nosotros, sin inmobiliarias de por medio, y financiamos nosotros. Por eso podemos ofrecer cuotas fijas en dólares con una tasa baja.</p>
+      <h2 id="zona-t" class="rv">Por qué San Rafael</h2>
+      <p class="rv">San Rafael es tierra de fincas, acequias y hileras de álamos, entre el río Atuel y el Diamante.</p>
+      <p class="rv soft">Hay lugar para cada plan: un lote cerca del centro para la casa propia, uno en los distritos para vivir con más espacio, o uno en Valle Grande para la casa de fin de semana.</p>
+      <p class="rv soft">Y la tierra en San Rafael siempre se valoró. Comprar un lote es también una forma de ahorrar en dólares.</p>
+      <p class="rv soft">Todos los lotes son de nuestra familia. Los vendemos nosotros, sin inmobiliarias de por medio, y financiamos nosotros. Por eso podemos ofrecer cuotas fijas en dólares con una tasa baja.</p>
     </section>
 
     <section class="facts-list" id="loteo" data-photo="2" aria-labelledby="loteo-t">
-      <h2 id="loteo-t" class="rv">Lo que tiene el loteo</h2>
+      <h2 id="loteo-t" class="rv">Cómo vendemos</h2>
       <ul class="rv">
-        <li><span><i class="dot ok"></i>Loteo aprobado</span><span class="v">Sí</span></li>
-        <li><span><i class="dot ok"></i>Venta directa del dueño</span><span class="v">Sin comisión</span></li>
-        <li><span><i class="dot ok"></i>Financiación propia</span><span class="v">En dólares</span></li>
-        <li class="group">A confirmar con el plano</li>
-        <li><span><i class="dot tbd"></i>Cantidad de lotes</span><span class="v num">24 (ejemplo)</span></li>
-        <li><span><i class="dot tbd"></i>Superficies</span><span class="v num">300 a 600 m² (ejemplo)</span></li>
-        <li><span><i class="dot tbd"></i>Luz, agua y gas</span><span class="v">A confirmar</span></li>
-        <li><span><i class="dot tbd"></i>Calles abiertas</span><span class="v">A confirmar</span></li>
-        <li><span><i class="dot tbd"></i>Escritura individual</span><span class="v">En trámite, plazo a confirmar</span></li>
+        <li><span><i class="dot ok"></i>Lotes propios, de la familia</span><span class="v">Sin comisión</span></li>
+        <li><span><i class="dot ok"></i>Financiación propia en todos los lotes</span><span class="v">En dólares</span></li>
+        <li><span><i class="dot ok"></i>Boleto firmado ante escribano</span><span class="v">Siempre</span></li>
+        <li class="group">En la ficha de cada lote</li>
+        <li><span><i class="dot tbd"></i>Localidad y zona</span><span class="v">Con ubicación</span></li>
+        <li><span><i class="dot tbd"></i>Superficie y medidas</span><span class="v">En m²</span></li>
+        <li><span><i class="dot tbd"></i>Luz, agua, gas y calles</span><span class="v">Según el lote</span></li>
+        <li><span><i class="dot tbd"></i>Estado de la escritura</span><span class="v">Según el lote</span></li>
       </ul>
     </section>
 
@@ -306,35 +305,32 @@ footer .legal a{color:inherit}
     <img src="img/vinedo.jpg" alt="Viñedo con la cordillera nevada de fondo, Mendoza" width="1600" height="992" loading="lazy">
     <img src="img/bosque.jpg" alt="Bosque de álamos en invierno" width="1600" height="1200" loading="lazy">
     <img src="img/atuel.jpg" alt="El río Atuel corriendo por el cañón" width="1024" height="768" loading="lazy">
-    <div class="bar"><span>Rama Caída · San Rafael, Mendoza</span><span>Visitas con cita</span></div>
+    <div class="bar"><span>San Rafael, Mendoza</span><span>Visitas con cita</span></div>
   </aside>
 </div>
 
 <section class="plano wrap" id="lotes" aria-labelledby="lotes-t">
   <div class="plano-in">
     <div>
-      <h2 id="lotes-t" class="rv">Elegí tu lote</h2>
-      <p class="sub rv">Tocá un lote para ver medidas, precio y cuánto te queda la cuota. El plano es de ejemplo hasta tener el croquis aprobado.</p>
-      <div class="legend"><span><i style="background:var(--ink)"></i>Disponible</span><span><i style="background:var(--accent)"></i>Seleccionado</span></div>
-      <div class="map rv" role="group" aria-label="Plano del loteo">
-        <div class="poplars" aria-hidden="true" id="poplars"></div>
-        <div class="acequia" aria-hidden="true"></div>
-        <div class="block" id="blockA"></div>
-        <div class="road">Calle interna</div>
-        <div class="block" id="blockB"></div>
-      </div>
+      <h2 id="lotes-t" class="rv">Lotes disponibles</h2>
+      <p class="sub rv">Filtrá por localidad y tocá un lote para ver su ficha y cuánto te queda la cuota. Los lotes son de ejemplo hasta cargar los reales.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por localidad" id="filtros"></div>
+      <div class="orden"><span id="cuenta" aria-live="polite"></span><label for="orden">Ordenar por <select id="orden"><option value="precio">Menor precio</option><option value="m2">Mayor superficie</option><option value="loc">Localidad</option></select></label></div>
+      <ul class="lista" id="lista"></ul>
     </div>
 
     <div class="ficha" aria-live="polite">
       <div>
-        <p class="fname" id="f-name">Lote 7</p>
-        <p class="fine" id="f-where">Manzana A · esquina</p>
+        <p class="fname" id="f-name">Lote</p>
+        <p class="fine" id="f-where"></p>
       </div>
       <p class="price num" id="f-price">USD 0</p>
       <dl>
         <dt>Superficie</dt><dd id="f-m2">0 m²</dd>
         <dt>Medidas</dt><dd id="f-dim">0 × 0 m</dd>
         <dt>Precio por m²</dt><dd id="f-pm2">USD 0</dd>
+        <dt>Servicios</dt><dd id="f-serv">A confirmar</dd>
+        <dt>Escritura</dt><dd id="f-esc">A confirmar</dd>
       </dl>
       <div class="sim">
         <label for="anticipo">Anticipo <output id="o-ant" for="anticipo">30%</output></label>
@@ -354,7 +350,7 @@ footer .legal a{color:inherit}
     <p class="who rv">Para quien quiere cerrar ya y tener el lote pago.</p>
     <p class="incl rv">Pagás el precio en dólares al firmar el boleto. Consultanos por el descuento de contado (a definir).</p>
     <div class="foot">
-      <p class="big">11.400<small>USD, desde</small></p>
+      <p class="big">11.300<small>USD, desde</small></p>
       <a class="btn" href="#contacto">Pedir precio contado</a>
     </div>
   </div>
@@ -372,16 +368,17 @@ footer .legal a{color:inherit}
 <section class="faq wrap" id="preguntas" aria-labelledby="faq-t">
   <h2 id="faq-t" class="rv">Preguntas frecuentes</h2>
   <div class="cols rv">
-    <p><b>¿El lote tiene escritura?</b> El loteo está aprobado. La escritura individual de cada lote está en trámite; hoy se vende con boleto de compraventa firmado ante escribano. Te contamos el plazo estimado en la visita.</p>
+    <p><b>¿Los lotes tienen escritura?</b> Depende del lote, y la ficha de cada uno lo dice. Si la escritura individual está en trámite, se vende con boleto de compraventa firmado ante escribano y te contamos el plazo estimado.</p>
     <p><b>¿Por qué en dólares?</b> Porque la tierra se valúa en dólares. Las cuotas son fijas, así sabés desde el primer día cuánto vas a pagar.</p>
     <p><b>¿Necesito un banco o mostrar recibos de sueldo?</b> No. Financiamos nosotros. Pedimos tus datos, el anticipo y la firma del boleto.</p>
     <p><b>¿Cuánto es la tasa?</b> Es baja y fija. El número exacto lo definimos al lanzar; el simulador usa una tasa de ejemplo.</p>
     <p><b>¿Puedo pagar en pesos?</b> A confirmar. Escribinos y lo vemos.</p>
     <p><b>¿Puedo cancelar antes?</b> Sí, podés adelantar cuotas o cancelar el saldo cuando quieras.</p>
-    <p><b>¿Qué servicios tiene?</b> Lo confirmamos con el plano final: luz, agua, gas y estado de las calles.</p>
+    <p><b>¿Qué servicios tienen?</b> Varía según la localidad. Cada ficha detalla luz, agua, gas y estado de las calles.</p>
     <p><b>¿Puedo construir enseguida?</b> Depende de lo que pida la Municipalidad de San Rafael para el permiso de obra. Te ayudamos a averiguarlo.</p>
     <p><b>¿Cómo los visito?</b> Escribinos por WhatsApp y coordinamos un día. Te esperamos en el lote.</p>
-    <p><b>¿Quién vende?</b> La familia dueña de la tierra. No hay comisión inmobiliaria.</p>
+    <p><b>¿Venden lotes de otros dueños?</b> No. Todos los lotes son de nuestra familia, así que no hay comisión inmobiliaria.</p>
+    <p><b>¿Y si busco en otra localidad?</b> Avisanos qué zona te interesa. Vamos sumando lotes y te escribimos cuando haya uno.</p>
   </div>
 </section>
 
@@ -399,12 +396,12 @@ footer .legal a{color:inherit}
   <img src="img/camino.jpg" alt="" width="1600" height="1200" loading="lazy">
   <div class="top wrap">
     <ul><li><a href="#lotes">Lotes</a></li><li><a href="#pagos">Formas de pago</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
-    <ul><li>Rama Caída, San Rafael</li><li>+54 9 260 400-0000</li><li>@alameda.sanrafael</li></ul>
+    <ul><li>San Rafael, Mendoza</li><li>+54 9 260 400-0000</li><li>@alameda.sanrafael</li></ul>
   </div>
   <div class="wrap">
     <p class="name" aria-hidden="true">Alameda</p>
     <div class="legal">
-      <p>Precios, medidas, plano y tasa son de ejemplo y no constituyen oferta. Las condiciones finales constan en el boleto de compraventa.</p>
+      <p>Lotes, precios, medidas y tasa son de ejemplo y no constituyen oferta. Las condiciones finales constan en el boleto de compraventa.</p>
       <p>Fotos de la zona: <a href="https://commons.wikimedia.org/wiki/File:Los_alamos_(3131605777).jpg">“Los alamos”</a>, Roger Schultz, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; <a href="https://www.flickr.com/photos/45216824@N05/">“Vineyard in Mendoza, Argentina”</a>, CC BY 2.0, vía Openverse; <a href="https://commons.wikimedia.org/wiki/File:Bosque_de_%C3%A1lamos_-_panoramio.jpg">“Bosque de álamos”</a>, Pablo Nazareno Alvarez, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>; <a href="https://www.flickr.com/photos/41786248@N07/25723715944">“Río Atuel, Cañón del Atuel”</a>, Paula Rizzi, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=52876601">“Camino a San Rafael”</a>, bart3, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Wikimedia Commons y Flickr.</p>
     </div>
   </div>
@@ -414,28 +411,56 @@ footer .legal a{color:inherit}
 (function(){
   var WA='5492604000000', TASA=6, PLAZOS=[12,24,36,48];
   var fmt=function(n){return 'USD '+Math.round(n).toLocaleString('es-AR')};
-  // Lotes de ejemplo: frente x fondo
-  var dims=[[12,25],[12,25],[12,30],[15,30],[15,30],[20,30],[12,25],[12,25],[12,30],[15,30],[15,30],[20,30]];
-  var lots=[];
-  for(var i=0;i<24;i++){
-    var d=dims[i%12], m2=d[0]*d[1], corner=(i%6===0||i%6===5);
-    var pm2=38+(m2>=450?2:0)+(corner?3:0);
-    lots.push({n:i+1,mz:i<12?'A':'B',f:d[0],l:d[1],m2:m2,corner:corner,pm2:pm2,price:Math.round(m2*pm2/100)*100,res:false});
-  }
-  var sel=lots[6], plazo=36;
+  // Lotes de ejemplo. Cada fila: localidad, zona, frente, fondo, USD por m², escritura
+  var data=[
+    ['Ciudad','Zona urbana, cerca del centro',10,20,95,'A confirmar'],
+    ['Ciudad','Barrio residencial',12,25,85,'A confirmar'],
+    ['Rama Caída','Loteo aprobado entre fincas',12,25,38,'En trámite'],
+    ['Rama Caída','Loteo aprobado entre fincas',12,30,38,'En trámite'],
+    ['Rama Caída','Loteo aprobado entre fincas',15,30,40,'En trámite'],
+    ['Rama Caída','Loteo aprobado, esquina',20,30,40,'En trámite'],
+    ['Cuadro Benegas','Zona de fincas y bodegas',15,30,42,'A confirmar'],
+    ['Cuadro Benegas','Zona de fincas y bodegas',20,40,35,'A confirmar'],
+    ['Las Paredes','Zona residencial',12,30,48,'A confirmar'],
+    ['Las Paredes','Zona residencial',15,30,45,'A confirmar'],
+    ['Cuadro Nacional','Zona rural, lote amplio',20,50,18,'A confirmar'],
+    ['Villa 25 de Mayo','A minutos de la ciudad',15,30,25,'A confirmar'],
+    ['Villa 25 de Mayo','A minutos de la ciudad',20,40,22,'A confirmar'],
+    ['Valle Grande','Zona del Cañón del Atuel',20,50,30,'A confirmar'],
+    ['Cañada Seca','Zona rural, ideal para chacra',25,40,12,'A confirmar']
+  ];
+  var lots=data.map(function(d,i){var m2=d[2]*d[3];return {n:i+1,loc:d[0],zona:d[1],f:d[2],l:d[3],m2:m2,pm2:d[4],esc:d[5],price:Math.round(m2*d[4]/100)*100}});
+  var locs=[];lots.forEach(function(l){if(locs.indexOf(l.loc)<0)locs.push(l.loc)});
+  var filtro='Todas', orden='precio';
+  var sel=lots[2], plazo=36;
   var $=function(id){return document.getElementById(id)};
-  // álamos del borde
-  var pop=$('poplars'); for(var k=0;k<18;k++){pop.appendChild(document.createElement('i'))}
-  lots.forEach(function(l){
-    var b=document.createElement('button');
-    b.type='button';b.className='lot'+(l.res?' res':'');
-    b.innerHTML=l.n+'<small>'+l.m2+' m²</small>';
-    b.setAttribute('aria-pressed','false');
-    b.setAttribute('aria-label','Lote '+l.n+', '+l.m2+' metros cuadrados, '+fmt(l.price));
-    if(l.res){b.disabled=true}
-    b.addEventListener('click',function(){sel=l;render()});
-    l.el=b;$(l.mz==='A'?'blockA':'blockB').appendChild(b);
+  ['Todas'].concat(locs).forEach(function(name){
+    var n=name==='Todas'?lots.length:lots.filter(function(l){return l.loc===name}).length;
+    var b=document.createElement('button');b.type='button';b.className='chip';
+    b.innerHTML=name+'<span>'+n+'</span>';b.dataset.loc=name;
+    b.setAttribute('aria-label',name+', '+n+(n===1?' lote':' lotes'));
+    b.addEventListener('click',function(){filtro=name;lista()});
+    $('filtros').appendChild(b);
   });
+  $('orden').addEventListener('change',function(e){orden=e.target.value;lista()});
+  lots.forEach(function(l){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.className='item';
+    b.innerHTML='<span class="loc"></span><span class="pr"></span><span class="meta"></span><span class="cu"></span>';
+    b.children[0].textContent=l.loc;b.children[1].textContent=fmt(l.price);
+    b.children[2].textContent=l.m2.toLocaleString('es-AR')+' m² · '+l.zona;
+    b.addEventListener('click',function(){sel=l;render();if(window.innerWidth<900){document.querySelector('.ficha').scrollIntoView({behavior:'smooth',block:'start'})}});
+    li.appendChild(b);l.li=li;l.el=b;
+  });
+  function lista(){
+    [].forEach.call($('filtros').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.loc===filtro))});
+    var v=lots.filter(function(l){return filtro==='Todas'||l.loc===filtro});
+    v.sort(function(a,b){return orden==='m2'?b.m2-a.m2:orden==='loc'?a.loc.localeCompare(b.loc)||a.price-b.price:a.price-b.price});
+    var ul=$('lista');ul.textContent='';v.forEach(function(l){ul.appendChild(l.li)});
+    $('cuenta').textContent=v.length+(v.length===1?' lote':' lotes')+(filtro==='Todas'?' en San Rafael':' en '+filtro);
+    if(v.indexOf(sel)<0){sel=v[0]}
+    render();
+  }
   PLAZOS.forEach(function(p){
     var b=document.createElement('button');b.type='button';b.textContent=p;
     b.addEventListener('click',function(){plazo=p;render()});
@@ -444,11 +469,14 @@ footer .legal a{color:inherit}
   $('anticipo').addEventListener('input',render);
   function cuota(P,n){var r=TASA/100/12;return r?P*r/(1-Math.pow(1+r,-n)):P/n}
   function render(){
-    lots.forEach(function(l){l.el.setAttribute('aria-pressed',String(l===sel))});
+    var pa=+$('anticipo').value/100;
+    lots.forEach(function(l){l.el.setAttribute('aria-pressed',String(l===sel));
+      l.el.children[3].textContent=plazo+' cuotas de '+fmt(cuota(l.price*(1-pa),plazo))});
     [].forEach.call($('plazos').children,function(b){b.setAttribute('aria-pressed',String(+b.textContent===plazo))});
     var a=+$('anticipo').value, ant=sel.price*a/100, c=cuota(sel.price-ant,plazo);
-    $('f-name').textContent='Lote '+sel.n;
-    $('f-where').textContent='Manzana '+sel.mz+(sel.corner?' · esquina':'');
+    $('f-name').textContent=sel.loc;
+    $('f-where').textContent='Lote '+sel.n+' · '+sel.zona;
+    $('f-esc').textContent=sel.esc;
     $('f-price').textContent=fmt(sel.price);
     $('f-m2').textContent=sel.m2+' m²';
     $('f-dim').textContent=sel.f+' × '+sel.l+' m';
@@ -456,11 +484,11 @@ footer .legal a{color:inherit}
     $('o-ant').textContent=a+'% · '+fmt(ant);
     $('o-tasa').textContent=TASA;
     $('o-cuota').textContent=a>=100?'—':fmt(c);
-    var msg='Hola! Vi el lote '+sel.n+' ('+sel.m2+' m², '+fmt(sel.price)+') en Rama Caída. Me interesa en '+plazo+' cuotas con '+a+'% de anticipo. ¿Me pasan más info?';
+    var msg='Hola! Vi el lote '+sel.n+' en '+sel.loc+' ('+sel.m2+' m², '+fmt(sel.price)+'). Me interesa en '+plazo+' cuotas con '+a+'% de anticipo. ¿Me pasan más info?';
     $('wa-lote').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   }
-  render();
-  var hi='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero info de los lotes en Rama Caída.');
+  lista();
+  var hi='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero info de los lotes en San Rafael.');
   $('wa-hero').href=hi;$('wa-contacto').href=hi;
 
   // foto fija que cambia con cada sección

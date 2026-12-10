@@ -8,39 +8,39 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Alameda · Lotes en San Rafael, Mendoza">
-<meta property="og:description" content="Lotes propios en todo San Rafael con financiación propia en dólares, sin bancos ni intermediarios.">
+<meta property="og:description" content="Cuatro loteos en San Rafael, Mendoza. De contado o en cuotas fijas en dólares, desde USD 11.000.">
 <meta property="og:url" content="https://warcrock.github.io/alameda-lotes/">
 <link rel="canonical" href="https://warcrock.github.io/alameda-lotes/">
 <meta property="og:image" content="https://warcrock.github.io/alameda-lotes/img/alamos.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>Alameda Lotes San Rafael</title>
-<meta name="description" content="Lotes propios en ocho localidades de San Rafael, Mendoza, con cuotas fijas en dólares que financiamos nosotros.">
-<meta name="theme-color" content="#EBEBE7">
+<meta name="description" content="Cuatro loteos en San Rafael, Mendoza: Parque Norte, Tierras de Angélica, Villa San José y Campos de Yemina. Desde USD 11.000.">
+<meta name="theme-color" content="#16211A">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet">
 <style>
-/* Alameda. Dirección: el lugar es el argumento. Fondo piedra, tinta de sombra de álamo, dorado de álamo en otoño. */
+/* Alameda. Bloques de color y fotos: piedra, verde noche y dorado de álamo en otoño. */
 :root{
-  --bg:#EBEBE7; --surface:#DEDDD7; --surface-2:#D1D0C8;
+  --stone:#EBEBE7; --stone-2:#DEDDD7; --stone-3:#CFCEC6;
   --ink:#151A14; --muted:#50564D;
-  --accent:#E6A817; --accent-hover:#D3970C; --accent-ink:#151A14;
+  --night:#16211A; --night-2:#203027; --night-3:#2C3E33; --on-night:#EDEDE8; --on-night-muted:#A9B4A6;
+  --gold:#E6A817; --gold-hover:#F0B92E; --gold-ink:#151A14;
   --font:"Clash Grotesk","Helvetica Neue",Arial,sans-serif;
   --step-small:clamp(.8125rem,.79rem + .1vw,.875rem);
   --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
   --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
-  --step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
-  --step-display:clamp(4.5rem,8.3vw,8rem);
+  --step-head:clamp(2.25rem,1.4rem + 3.6vw,4.5rem);
+  --step-display:clamp(4rem,9vw,9.5rem);
   --m:clamp(20px,5vw,80px);
-  --gap:clamp(120px,13vw,200px);
-  --col:calc((100vw - 2 * var(--m)) / 12);
+  --gap:clamp(96px,10vw,160px);
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 var(--step-body)/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
 p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -48,193 +48,233 @@ img{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-::selection{background:var(--accent);color:var(--accent-ink)}
+.t-night :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+::selection{background:var(--gold);color:var(--gold-ink)}
 .num{font-variant-numeric:tabular-nums}
 .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:fixed;left:12px;top:12px;z-index:100;background:var(--ink);color:var(--bg);padding:.8rem 1rem;transform:translateY(-200%)}
+.skip{position:fixed;left:12px;top:12px;z-index:100;background:var(--ink);color:var(--stone);padding:.8rem 1rem;transform:translateY(-200%)}
 .skip:focus{transform:none}
 .wrap{padding-inline:max(var(--m),env(safe-area-inset-left,0px))}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 
-/* botones: planos, esquinas rectas */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 1.5em;border:0;border-radius:0;background:var(--accent);color:var(--accent-ink);font:500 var(--step-body)/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .2s,transform .2s var(--ease)}
+/* temas de bloque */
+.t-stone{--bg:var(--stone);--fg:var(--ink);--soft:var(--muted);--panel:var(--stone-2);--line:rgba(21,26,20,.22);--lot:var(--stone);--street:#C4C3B9;background:var(--bg);color:var(--fg)}
+.t-night{--bg:var(--night);--fg:var(--on-night);--soft:var(--on-night-muted);--panel:var(--night-2);--line:rgba(237,237,232,.22);--lot:var(--night-3);--street:#0E1511;background:var(--bg);color:var(--fg)}
+.t-gold{--bg:var(--gold);--fg:var(--gold-ink);--soft:#3d3210;--panel:#D99D10;--line:rgba(21,26,20,.3);background:var(--bg);color:var(--fg)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 1.5em;border:0;border-radius:0;background:var(--gold);color:var(--gold-ink);font:500 var(--step-body)/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .2s,transform .2s var(--ease)}
 .btn .arr{display:inline-block;transition:transform .3s var(--ease)}
 .btn:active{transform:scale(.97)}
-.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--fg,inherit);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ink{background:var(--ink);color:var(--stone)}
 .tlink{display:inline-flex;align-items:center;gap:.4em;min-height:44px;font-weight:500;text-decoration:underline}
 .tlink .arr{display:inline-block;transition:transform .3s var(--ease)}
 @media (hover:hover){
-  .btn:hover{background:var(--accent-hover)}
+  .btn:hover{background:var(--gold-hover)}
+  .btn.ghost:hover{background:var(--fg);color:var(--bg)}
   .btn.ink:hover{background:#2a3229}
   .btn:hover .arr,.tlink:hover .arr{transform:translateX(5px)}
 }
 
-.demo{background:var(--ink);color:var(--bg);font-size:var(--step-small);padding:.7rem var(--m);text-align:center}
-
 /* ---------- inicio ---------- */
-.hero{position:relative;height:calc(100svh - 36px);min-height:660px;max-height:1080px;overflow:clip}
-.nav{position:absolute;z-index:3;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--m)}
-.nav .l{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:var(--step-small);text-decoration:none}
-.nav .btn{justify-self:end;min-height:44px;font-size:var(--step-small);padding:0 1.1em}
+.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:clip;color:var(--on-night);background:var(--night)}
+.hero-ph{position:absolute;inset:0}
+.hero-ph img{width:100%;height:100%;object-fit:cover}
+.hero-ph::after{content:"";position:absolute;inset:0;background:rgba(14,22,17,.5)}
+.nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--m)}
+.nav-l{display:flex;gap:28px;font-size:var(--step-small)}
+.nav-l a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.nav .btn{min-height:44px;font-size:var(--step-small);padding:0 1.1em}
 .wordmark{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-size:var(--step-lead);font-weight:500;letter-spacing:-.03em}
 .wordmark svg{width:30px;height:30px}
-@media (hover:hover){.nav .l:hover{text-decoration:underline}}
-.hero h1{position:absolute;z-index:2;left:calc(var(--m) + var(--col));right:var(--m);top:calc(44% - .82em);font-size:var(--step-display);font-weight:400;line-height:1;letter-spacing:-.04em}
+@media (hover:hover){.nav-l a:hover{text-decoration:underline}}
+.hero-in{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:clamp(96px,14svh,150px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:24px}
+.hero h1{grid-column:1 / span 8;font-size:var(--step-display);font-weight:400;line-height:.92;letter-spacing:-.045em}
 .hero h1 .line{display:block;overflow:clip;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .line > span{display:inline-block}
-.hero h1 .line + .line{padding-left:calc(var(--col) * 4)}
-.hero .sub{position:absolute;z-index:2;left:calc(var(--m) + var(--col) * 5);top:calc(44% + var(--step-display) + 40px);max-width:36ch;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.hero .sub{grid-column:9 / span 4;display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding-bottom:.6em}
 .hero .sub p{font-size:var(--step-lead);line-height:1.3}
-.p-small{position:absolute;left:calc(var(--m) + var(--col) * 9);width:calc(var(--col) * 3);top:12%;aspect-ratio:16/10;overflow:clip}
-.p-tall{position:absolute;left:calc(var(--m) + var(--col));width:calc(var(--col) * 4 - 24px);top:calc(44% + 28px);aspect-ratio:4/5;overflow:clip}
-.p-small img,.p-tall img{width:100%;height:100%;object-fit:cover}
+.hero .sub .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 
-/* ---------- por qué ---------- */
-.why{padding-block:var(--gap) 0}
-.why-in{align-items:start}
-.why-photos{grid-column:1 / span 6;display:flex;flex-direction:column;gap:22svh;padding-bottom:12svh}
-.why-photos figure:nth-child(1){width:82%}
-.why-photos figure:nth-child(2){width:100%}
-.why-photos figure:nth-child(3){width:64%;margin-left:36%}
-.why-text{grid-column:8 / span 5;position:sticky;top:16svh;display:flex;flex-direction:column;gap:28px}
-.why-text h2{font-size:var(--step-head)}
-.statement{font-size:var(--step-lead);line-height:1.3;max-width:30ch}
-.why-facts{display:flex;flex-direction:column;gap:12px}
-.why-facts li{max-width:40ch}
-.why-facts b{font-weight:500}
-.why-text .soft{color:var(--muted);max-width:44ch}
-figcaption{font-size:var(--step-small);color:var(--muted);margin-top:10px}
-figure img{width:100%;height:auto}
+/* cinta */
+.ticker{position:absolute;z-index:2;left:0;right:0;bottom:0;background:var(--gold);color:var(--gold-ink);overflow:clip;white-space:nowrap;font-size:var(--step-lead);font-weight:500;letter-spacing:-.02em;padding:14px 0}
+.ticker .track{display:inline-flex;gap:0}
+.ticker .track span{padding-right:1.6em}
+.ticker .track span::after{content:"✦";padding-left:1.6em;font-size:.7em;vertical-align:.15em}
 
-/* ---------- localidades ---------- */
-.locs{padding-block:var(--gap)}
-.locs-in{align-items:start}
-.loc-h{grid-column:7 / span 6;grid-row:1;font-size:var(--step-head);margin-bottom:48px}
-.loc-photo{grid-column:1 / span 5;grid-row:1 / span 2;position:sticky;top:12svh}
-.loc-frame{position:relative;aspect-ratio:4/5;overflow:clip;background:var(--surface)}
-.loc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .45s ease,transform 1.2s var(--ease)}
-.loc-frame img.on{opacity:1;transform:none}
-.loc-list{grid-column:7 / span 6;grid-row:2}
-.loc-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1rem;width:100%;min-height:60px;padding:12px 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--muted);transition:color .25s}
-.loc-row .nm{font-size:var(--step-lead);letter-spacing:-.02em;transition:transform .35s var(--ease)}
-.loc-row .ds{font-size:var(--step-small)}
-.loc-row[aria-expanded="true"]{color:var(--ink)}
-.loc-row[aria-expanded="true"] .nm{font-weight:500;transform:translateX(10px)}
-@media (hover:hover){.loc-row:hover{color:var(--ink)}}
-.loc-desc{padding:0 0 18px 10px;max-width:40ch;display:flex;flex-direction:column;gap:6px}
-.loc-desc .meta{font-size:var(--step-small);color:var(--muted)}
+/* ---------- encabezados de sección ---------- */
+.sec-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.sec-h h2{grid-column:1 / span 7;font-size:var(--step-head)}
+.sec-h p{grid-column:8 / span 5;color:var(--soft);max-width:44ch}
+.kicker-n{font-size:var(--step-small);color:var(--soft);font-variant-numeric:tabular-nums}
 
-/* ---------- precios ---------- */
-.precios{background:var(--surface);padding-block:var(--gap)}
-.pr-in{align-items:start}
-.pr-side{grid-column:1 / span 4;padding-right:clamp(16px,3vw,48px);position:sticky;top:20px;display:flex;flex-direction:column;gap:22px}
-.pr-side h2{font-size:var(--step-head)}
-.pr-side > p{max-width:38ch}
-.pr-menu{grid-column:5 / span 8;columns:2;column-gap:64px}
-.grp{break-inside:avoid;padding-top:8px;margin-bottom:56px}
-.grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:14px;scroll-margin-top:24px}
-.grp-h h3{font-size:var(--step-lead);letter-spacing:-.02em}
-.grp-h span{font-size:var(--step-small);color:var(--muted)}
-.grp ul{display:flex;flex-direction:column;gap:4px}
-.lot{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;width:calc(100% + 24px);margin-inline:-12px;padding:12px;background:transparent;border:0;text-align:left;cursor:pointer;transition:background-color .2s,transform .15s}
-.lot .n,.lot .p{font-size:var(--step-body)}
-.lot .p{font-variant-numeric:tabular-nums;font-weight:500}
-.lot .d,.lot .c{font-size:var(--step-small);color:var(--muted)}
-.lot .c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lot[aria-current="true"]{background:var(--bg)}
-.lot[aria-current="true"] .n{font-weight:500}
-.lot[aria-disabled="true"]{cursor:not-allowed}
-.lot[aria-disabled="true"] .n,.lot[aria-disabled="true"] .p{color:var(--muted)}
-@media (hover:hover){.lot:not([aria-disabled="true"]):not([aria-current="true"]):hover{background:var(--surface-2)}}
-.lot:active{transform:scale(.99)}
+/* ---------- mapa ---------- */
+.mapa{padding-block:var(--gap)}
+.map-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.map-fig{grid-column:1 / span 7;position:relative}
+.map-svg{width:100%;height:auto;display:block;overflow:visible}
+.map-svg .grid-l{stroke:var(--on-night);stroke-opacity:.06;stroke-width:1}
+.map-svg .ring{fill:none;stroke:var(--gold);stroke-opacity:.45;stroke-width:1.5}
+.map-svg .ring-t{fill:var(--on-night-muted);font:500 15px var(--font)}
+.map-svg .ray{fill:none;stroke:var(--gold);stroke-width:2;stroke-opacity:.8}
+.map-svg .ctr{fill:var(--on-night)}
+.map-svg .ctr-t{fill:var(--on-night);font:500 17px var(--font)}
+.map-svg .pt{cursor:pointer;outline:none}
+.map-svg .pt .dot{fill:var(--gold);stroke:var(--night);stroke-width:3;transition:r .3s var(--ease)}
+.map-svg .pt .halo{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
+.map-svg .pt .lbl{fill:var(--on-night);font:500 21px var(--font);letter-spacing:-.01em;paint-order:stroke;stroke:var(--night);stroke-width:6px;stroke-linejoin:round}
+.map-svg .pt .km{fill:var(--on-night-muted);font:400 15px var(--font);paint-order:stroke;stroke:var(--night);stroke-width:5px}
+.map-svg .pt.on .dot{r:13}
+.map-svg .pt.on .lbl{fill:var(--gold)}
+.map-svg .pt:focus-visible .dot{stroke:var(--on-night);stroke-width:3}
+.map-svg .misc{fill:var(--on-night-muted);font:400 14px var(--font)}
+.map-svg .misc-l{stroke:var(--on-night-muted);stroke-width:1.5}
+.map-note{font-size:var(--step-small);color:var(--soft);margin-top:12px}
+.map-list{grid-column:9 / span 4;position:sticky;top:24px;display:flex;flex-direction:column}
+.ml-item{border-top:1px solid var(--line)}
+.ml-item:last-child{border-bottom:1px solid var(--line)}
+.ml-btn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline;width:100%;padding:18px 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--soft);transition:color .25s}
+.ml-btn .i{font-size:var(--step-small);font-variant-numeric:tabular-nums}
+.ml-btn .nm{font-size:var(--step-lead);letter-spacing:-.02em;transition:transform .35s var(--ease)}
+.ml-btn .pr{font-size:var(--step-small);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ml-btn[aria-expanded="true"]{color:var(--fg)}
+.ml-btn[aria-expanded="true"] .nm{transform:translateX(8px);font-weight:500}
+@media (hover:hover){.ml-btn:hover{color:var(--fg)}}
+.ml-body{padding:0 0 22px;display:flex;flex-direction:column;gap:14px}
+.ml-body p{color:var(--soft);font-size:var(--step-small)}
+.ml-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ml-acts .btn{min-height:44px;font-size:var(--step-small);padding:0 1.1em}
 
-.ficha{background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:16px}
-.f-title{font-size:var(--step-lead);font-weight:500;letter-spacing:-.02em;line-height:1.1}
-.f-sub{font-size:var(--step-small);color:var(--muted);margin-top:4px}
-.f-price{font-size:var(--step-head);letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
-.f-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:var(--step-small)}
-.f-dl dt{color:var(--muted)}
-.f-dl dd{text-align:right;font-variant-numeric:tabular-nums}
-.sim{display:flex;flex-direction:column;gap:14px}
-.sim .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:var(--step-small)}
-.sim .row b{font-weight:500;font-variant-numeric:tabular-nums}
-.range{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer}
-.range::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--ink) var(--p),var(--surface-2) var(--p))} /* taste-skill-ignore: hard-stop fill of the range control, not a gradient */
-.range::-moz-range-track{height:6px;background:linear-gradient(to right,var(--ink) var(--p),var(--surface-2) var(--p))} /* taste-skill-ignore */
-.range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:0;background:var(--accent);border:2px solid var(--ink);transition:transform .15s var(--ease)}
-.range::-moz-range-thumb{width:18px;height:18px;border-radius:0;background:var(--accent);border:2px solid var(--ink)}
-.range:active::-webkit-slider-thumb{transform:scale(1.15)}
-.plazos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.7fr);gap:4px}
-.plazos button{min-height:44px;padding:0 8px;border:0;background:var(--surface);cursor:pointer;font-size:var(--step-small);font-weight:500;transition:background-color .2s,color .2s}
-.plazos button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-@media (hover:hover){.plazos button:not([aria-pressed="true"]):hover{background:var(--surface-2)}}
-.cuota{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem 1rem}
-.cuota strong{display:inline-block;font-size:var(--step-head);font-weight:500;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.f-tot,.f-fine{font-size:var(--step-small);color:var(--muted)}
-.ficha .btn{width:100%}
-.nota{font-size:var(--step-small);font-weight:500}
-.ficha-li{list-style:none;margin:6px 0 10px}
+/* ---------- loteos ---------- */
+.lt{padding-block:var(--gap);scroll-margin-top:0}
+.lt-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.lt-ph{grid-column:1 / span 5;position:sticky;top:24px}
+.lt.flip .lt-ph{grid-column:8 / span 5;grid-row:1}
+.lt.flip .lt-body{grid-column:1 / span 6;grid-row:1}
+.lt-frame{aspect-ratio:4/5;overflow:clip;background:var(--panel)}
+.lt-frame img{width:100%;height:112%;object-fit:cover;margin-top:-6%}
+.lt-ph figcaption{font-size:var(--step-small);color:var(--soft);margin-top:10px}
+.lt-body{grid-column:7 / span 6;display:flex;flex-direction:column;gap:32px}
+.lt-head{display:flex;flex-direction:column;gap:14px}
+.lt-head h2{font-size:var(--step-head)}
+.lt-zone{font-size:var(--step-small);color:var(--soft);display:flex;gap:10px;align-items:center}
+.lt-zone b{font-weight:500;color:var(--fg);background:var(--panel);padding:4px 10px}
+.lt-lead{font-size:var(--step-lead);line-height:1.3;max-width:34ch}
+.lt-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:var(--step-small);padding-block:20px;border-block:1px solid var(--line)}
+.lt-dl dt{color:var(--soft)}
+.lt-desde{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lt-desde span{font-size:var(--step-small);color:var(--soft)}
+.lt-desde strong{font-size:var(--step-head);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opts-h{font-size:var(--step-small);color:var(--soft);margin-bottom:6px}
+.opt{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;width:100%;padding:14px 16px;border:0;background:var(--panel);text-align:left;cursor:pointer;transition:background-color .2s,color .2s,transform .15s}
+.opt .a{font-weight:500}
+.opt .b{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.opt .c{grid-column:1 / -1;font-size:var(--step-small);color:var(--soft)}
+.opt[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+.opt[aria-pressed="true"] .c{color:var(--gold-ink)}
+.opt:active{transform:scale(.99)}
+@media (hover:hover){.opt:not([aria-pressed="true"]):hover{background:var(--line)}}
+.planes-pend{font-size:var(--step-small);color:var(--soft)}
+.lt-acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* croquis */
+.croq{display:flex;flex-direction:column;gap:12px}
+.croq-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.croq-h h3{font-size:var(--step-lead);letter-spacing:-.02em}
+.legend{display:flex;gap:16px;font-size:var(--step-small);color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.legend .av{background:var(--gold)}
+.legend .na{box-shadow:inset 0 0 0 1.5px var(--line)}
+.croq-svg{width:100%;height:auto;display:block;background:var(--panel)}
+.croq-svg text{font-family:var(--font)}
+.croq-svg .st{fill:var(--street)}
+.croq-svg .st-t{fill:var(--soft);font-size:15px;font-weight:500;letter-spacing:.06em}
+.croq-svg .park{fill:#6E8F5A;opacity:.35}
+.croq-svg .tree{fill:#6E8F5A;opacity:.7}
+.croq-svg .park-t{fill:var(--fg);font-size:16px;font-weight:500}
+.croq-svg .lotg{fill:var(--lot);stroke:var(--line);stroke-width:1}
+.croq-svg .edge{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 5}
+.croq-svg .note{fill:var(--soft);font-size:16px}
+.croq-svg .lot{cursor:default}
+.croq-svg .lot rect{fill:transparent;stroke:var(--line);stroke-width:1.2;transition:fill .25s,stroke .25s}
+.croq-svg .lot text{fill:var(--soft);font-size:15px;font-weight:500;text-anchor:middle;font-variant-numeric:tabular-nums;pointer-events:none}
+.croq-svg .lot.av{cursor:pointer;outline:none}
+.croq-svg .lot.av rect{fill:var(--gold);stroke:var(--gold)}
+.croq-svg .lot.av text{fill:var(--gold-ink)}
+.croq-svg .lot.av.sel rect{fill:var(--fg);stroke:var(--fg)}
+.croq-svg .lot.av.sel text{fill:var(--bg)}
+.croq-svg .lot.av:focus-visible rect{stroke:var(--fg);stroke-width:3}
+@media (hover:hover){.croq-svg .lot.av:not(.sel):hover rect{fill:var(--gold-hover)}}
+.croq-pick{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;background:var(--panel);padding:14px 16px}
+.croq-pick p{font-size:var(--step-small)}
+.croq-pick p b{font-weight:500;font-size:var(--step-body)}
+.croq-pick .btn{min-height:44px;font-size:var(--step-small);padding:0 1.1em}
+.croq-fine{font-size:var(--step-small);color:var(--soft)}
+
+/* ---------- cómo se paga (dorado) ---------- */
+.pago{padding-block:var(--gap)}
+.pago-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--gold-ink)}
+.pago-row li{padding:28px 24px 0 0;display:flex;flex-direction:column;gap:12px}
+.pago-row li + li{padding-left:24px;border-left:1.5px solid var(--gold-ink)}
+.pago-row strong{font-size:clamp(3rem,6.2vw,6.5rem);white-space:nowrap;font-weight:400;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.pago-row span{max-width:26ch}
 
 /* ---------- cómo se compra ---------- */
 .how{padding-block:var(--gap)}
 .how-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
 .how-head h2{font-size:var(--step-head)}
-.how-head p{color:var(--muted);margin-top:14px;max-width:44ch}
+.how-head p{color:var(--soft);margin-top:14px;max-width:44ch}
 .how-btns{display:flex;gap:8px}
-.how-btns button{width:48px;height:48px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:1.25rem;transition:transform .2s var(--ease),opacity .2s}
+.how-btns button{width:48px;height:48px;border:0;background:var(--ink);color:var(--stone);cursor:pointer;font-size:1.25rem;transition:transform .2s var(--ease),opacity .2s}
 .how-btns button:active{transform:scale(.94)}
 .how-btns button:disabled{opacity:.35;cursor:default}
-.how-bar{height:6px;background:var(--surface-2);margin:0 var(--m) 40px;overflow:clip}
-.how-bar i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(.2)}
+.how-bar{height:6px;background:var(--stone-3);margin:0 var(--m) 40px;overflow:clip}
+.how-bar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(.2)}
 .how-row{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:var(--m);scrollbar-width:none;cursor:grab}
 .how-row::-webkit-scrollbar{display:none}
 .how-row.drag{cursor:grabbing;scroll-snap-type:none}
-.how-row li{flex:0 0 280px;scroll-snap-align:start;display:flex;flex-direction:column}
+.how-row li{flex:0 0 300px;scroll-snap-align:start;display:flex;flex-direction:column}
+.how-row .n{font-size:var(--step-head);font-weight:400;letter-spacing:-.04em;line-height:1;color:var(--ink);margin-bottom:14px;box-shadow:inset 0 -.28em 0 var(--gold);align-self:flex-start}
 .how-row h3{font-size:var(--step-body);font-weight:500;letter-spacing:-.01em;line-height:1.2}
-.how-row p{color:var(--muted);margin-top:8px}
-.how-row .sp{flex:none}
-.how-row figure{aspect-ratio:4/5;overflow:clip}
-.how-row figure img{height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.how-row p{color:var(--soft);margin-top:8px}
+.how-row figure{aspect-ratio:4/5;overflow:clip;margin-top:24px}
+.how-row figure img{height:100%;width:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 
 /* ---------- preguntas ---------- */
-.faq{background:var(--surface);padding-block:var(--gap) 80px}
-.faq-in{align-items:start}
-.faq-l{grid-column:1 / span 5;display:flex;flex-direction:column;gap:28px}
+.faq{padding-block:var(--gap)}
+.faq-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.faq-l{grid-column:1 / span 4;position:sticky;top:24px;display:flex;flex-direction:column;gap:24px}
 .faq-l h2{font-size:var(--step-head)}
-.facts{display:flex;flex-direction:column;gap:4px}
-.qs{display:flex;flex-direction:column;gap:12px}
-.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:48px;font-size:var(--step-lead);letter-spacing:-.015em;line-height:1.2}
+.faq-l p{color:var(--soft)}
+.qs{grid-column:6 / span 7;display:flex;flex-direction:column}
+.q{border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:64px;padding-block:10px;font-size:var(--step-lead);letter-spacing:-.015em;line-height:1.2}
 .q summary::-webkit-details-marker{display:none}
-.chev{flex:none;position:relative;width:16px;height:16px;transition:transform .35s var(--ease)}
-.chev::before,.chev::after{content:"";position:absolute;top:7px;width:10px;height:2px;background:var(--ink)}
-.chev::before{left:0;transform:rotate(45deg)}
-.chev::after{right:0;transform:rotate(-45deg)}
-.q[open] .chev{transform:rotate(180deg)}
-.q .a{color:var(--muted);padding:6px 0 10px;max-width:44ch}
+.plus{flex:none;position:relative;width:18px;height:18px;transition:transform .35s var(--ease)}
+.plus::before,.plus::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:var(--gold)}
+.plus::after{transform:rotate(90deg);transition:transform .35s var(--ease)}
+.q[open] .plus::after{transform:none}
+.q .a{color:var(--soft);padding:0 0 20px;max-width:52ch}
 .q[open] .a{animation:qa .4s var(--ease)}
 @keyframes qa{from{opacity:0;transform:translateY(-6px)}}
-.faq-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-.faq-r{grid-column:7 / span 6;position:relative;margin-top:calc(-1 * var(--gap))}
-.faq-r .tall{aspect-ratio:3/4;overflow:clip}
-.faq-r .tall img,.faq-r .sq img{width:100%;height:100%;object-fit:cover}
-.faq-r .sq{position:absolute;width:34%;aspect-ratio:1;left:-40px;bottom:-40px;overflow:clip;outline:12px solid var(--surface)}
 
 /* ---------- visita ---------- */
 .visit{position:relative;height:100svh;min-height:640px;overflow:clip}
 .visit > img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover}
-.card{position:absolute;top:60px;right:var(--m);width:380px;background:var(--bg);padding:32px 32px 0;display:flex;flex-direction:column;gap:18px}
-.card h2{font-size:var(--step-lead);font-weight:400;letter-spacing:-.02em;line-height:1.1}
-.card dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:var(--step-small)}
-.card dd{text-align:right;font-variant-numeric:tabular-nums}
+.card{position:absolute;bottom:var(--m);left:var(--m);width:min(440px,calc(100% - 2 * var(--m)));background:var(--stone);padding:32px 32px 0;display:flex;flex-direction:column;gap:18px}
+.card h2{font-size:var(--step-head)}
 .card .btn{margin:6px -32px 0;width:calc(100% + 64px)}
 
 /* ---------- pie ---------- */
-.foot{background:var(--accent);color:var(--accent-ink);min-height:90svh;display:flex;flex-direction:column;padding:40px var(--m) 28px}
+.foot{min-height:86svh;display:flex;flex-direction:column;padding:40px var(--m) 28px}
 .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:var(--step-small)}
-.foot-top .notes{display:flex;flex-direction:column;gap:6px;max-width:46ch}
+.foot-top .notes{display:flex;flex-direction:column;gap:6px;max-width:52ch}
 .foot-top .wordmark path{fill:var(--ink)}
 .foot-top a.up{min-height:44px;display:inline-flex;align-items:center}
 .phone{margin-top:auto;margin-bottom:40px;display:block;font-size:var(--step-display);letter-spacing:-.045em;line-height:1;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phone small{display:block;font-size:var(--step-small);letter-spacing:0;margin-bottom:12px}
 .phone span{display:inline-block;transition:transform .5s var(--ease)}
 @media (hover:hover){.phone:hover span{transform:translateX(12px)}}
 .foot-meta{display:grid;grid-template-columns:1fr 2fr 1fr;gap:24px;font-size:var(--step-small);align-items:start}
@@ -243,28 +283,38 @@ figure img{width:100%;height:auto}
 .foot-meta .end{text-align:right}
 .credits{max-width:62ch}
 
-/* barra fija en celular */
 .mbar{display:none}
 
 /* ---------- movimiento ---------- */
 @media (prefers-reduced-motion:no-preference){
-  html.js .hero h1 .line > span{transform:translateY(105%);animation:lineup 1s var(--ease) forwards}
-  html.js .hero h1 .line + .line > span{animation-delay:.11s}
-  html.js .hero .sub,html.js .nav{opacity:0;animation:fadeup .8s var(--ease) .55s forwards}
-  html.js .p-small{opacity:0;animation:fadeup 1s var(--ease) .3s forwards}
-  .p-tall img{animation:settle 2.4s var(--ease) both}
-  html.js .rv.pre{opacity:0;transform:translateY(28px)}
-  .rv{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .hero-ph img{animation:kb 14s ease-out both}
+  html.js .hero h1 .line > span{transform:translateY(105%);animation:lineup 1.1s var(--ease) forwards}
+  html.js .hero h1 .line + .line > span{animation-delay:.12s}
+  html.js .hero .sub,html.js .nav{opacity:0;animation:fadeup .9s var(--ease) .6s forwards}
+  .ticker .track{animation:tick 38s linear infinite}
+  html.js .rv.pre{opacity:0;transform:translateY(32px)}
+  .rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  /* el mapa se dibuja */
+  html.js .map-svg .draw{stroke-dasharray:1;stroke-dashoffset:1}
+  html.js .map-svg.in .draw{transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--d,0) * 1ms);stroke-dashoffset:0}
+  html.js .map-svg .pop{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center}
+  html.js .map-svg.in .pop{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .7s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--d,0) * 1ms)}
+  .map-svg.in .pt .halo{animation:pulse 2.6s ease-out infinite;animation-delay:calc(var(--d,0) * 1ms + 600ms)}
+  /* el croquis se arma */
+  html.js .croq-svg .bld{opacity:0;transform:translateY(10px)}
+  html.js .croq-svg.in .bld{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
   @supports (animation-timeline:view()){
-    .visit > img{animation:drift linear both;animation-timeline:view()}
-    .why-photos img,.faq-r .tall img{animation:lift linear both;animation-timeline:view()}
+    .visit > img,.lt-frame img{animation:drift linear both;animation-timeline:view()}
+    .how-row figure img{animation:lift linear both;animation-timeline:view()}
   }
 }
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
 @keyframes lineup{to{transform:none}}
 @keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes settle{from{transform:scale(1.12)}to{transform:none}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
 @keyframes drift{from{transform:translateY(-5%) scale(1.04)}to{transform:translateY(5%)}}
-@keyframes lift{from{transform:scale(1.08)}to{transform:none}}
+@keyframes lift{from{transform:scale(1.1)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
@@ -272,49 +322,46 @@ figure img{width:100%;height:auto}
 
 /* ---------- tablet ---------- */
 @media (max-width:1100px){
-  .how-head{justify-content:flex-start;align-items:flex-start;flex-direction:column}
-  .pr-side{grid-column:1 / span 5}
-  .pr-menu{grid-column:6 / span 7;columns:1}
+  .hero h1{grid-column:1 / -1}
+  .hero .sub{grid-column:1 / span 8}
+  .map-fig{grid-column:1 / span 7}
+  .map-list{grid-column:8 / span 5}
+  .pago-row strong{font-size:var(--step-head)}
 }
 /* ---------- celular ---------- */
 @media (max-width:760px){
-  :root{--step-display:15vw;--gap:104px}
-  .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:84px var(--m) 0}
-  .hero h1,.hero .sub,.p-small,.p-tall{position:static}
-  .p-small{order:-1;align-self:flex-end;width:46%;margin-bottom:28px}
-  .hero h1 .line + .line{padding-left:22vw}
-  .hero .sub{order:1;margin-top:28px;max-width:none}
-  .p-tall{order:2;width:72%;margin-top:40px;max-height:62svh}
-  .why-in,.locs-in,.pr-in,.faq-in{display:flex;flex-direction:column}
-  .why-text{position:static;order:-1;margin-bottom:56px}
-  .why-photos{gap:56px;padding-bottom:0}
-  .why-photos figure:nth-child(1){width:64%}
-  .why-photos figure:nth-child(2){width:78%;margin-left:22%}
-  .why-photos figure:nth-child(3){width:52%;margin-left:0}
-  .loc-photo{position:sticky;top:0;z-index:2;width:calc(100% + 2 * var(--m));margin-inline:calc(-1 * var(--m));background:var(--bg)}
-  .loc-frame{aspect-ratio:auto;height:38svh}
-  .loc-photo figcaption{padding:8px var(--m) 4px}
-  .loc-list{margin-top:32px;width:100%}
-  .loc-h{margin-bottom:28px}
-  .pr-side{position:static;padding-right:0;margin-bottom:40px}
-  .pr-menu{columns:1;width:100%}
+  :root{--step-display:16vw;--gap:88px}
+  .nav-l{display:none}
+  .hero{min-height:600px}
+  .hero-in{bottom:96px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+  .hero .sub{padding:0}
+  .ticker{font-size:var(--step-body);padding:12px 0}
+  .sec-h{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .map-in,.lt-in,.faq-in{display:flex;flex-direction:column;gap:32px}
+  .map-fig,.map-list{width:100%}
+  .map-list{position:static}
+  .lt-ph{position:static;width:calc(100% + 2 * var(--m));margin-inline:calc(-1 * var(--m))}
+  .lt-frame{aspect-ratio:4/3}
+  .lt-ph figcaption{padding-inline:var(--m)}
+  .lt-body{width:100%}
+  .lt.flip .lt-ph{order:-1}
+  .pago-row{grid-template-columns:1fr;border-top:0}
+  .pago-row li,.pago-row li + li{padding:24px 0;border-left:0;border-top:1.5px solid var(--gold-ink)}
+  .pago-row strong{font-size:18vw}
   .how-row{gap:16px}
-  .how-row li{flex-basis:72vw}
+  .how-row li{flex-basis:76vw}
   .how-btns{display:none}
-  .faq-r{order:-1;margin:calc(-1 * var(--gap)) calc(-1 * var(--m)) 72px;width:auto}
-  .faq-r .tall{aspect-ratio:4/5}
-  .faq-r .sq{left:auto;right:var(--m);width:38%;bottom:-40px}
-  .faq-l{width:100%}
-  .faq-end .btn{width:100%}
-  .visit{height:auto;min-height:0;overflow:visible}
-  .visit > img{position:relative;top:0;height:70svh;animation:none!important}
-  .card{position:relative;top:auto;right:auto;width:auto;margin:-80px var(--m) 0}
-  .foot{min-height:80svh}
+  .faq-l{position:static}
+  .qs{width:100%}
+  .visit{height:auto;min-height:0;overflow:visible;background:var(--stone)}
+  .visit > img{position:relative;top:0;height:64svh;animation:none!important}
+  .card{position:relative;bottom:auto;left:auto;width:auto;margin:-80px var(--m) 0}
+  .foot{min-height:76svh}
   .foot-top{flex-direction:column}
-  .phone{font-size:9.4vw}
+  .phone{font-size:10.4vw}
   .foot-meta{grid-template-columns:1fr}
   .foot-meta .end{text-align:left}
-  .mbar{display:flex;position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));align-items:center;gap:12px;padding:8px 8px 8px 14px;background:var(--ink);color:var(--bg);font-size:var(--step-small);box-shadow:0 12px 30px -8px rgba(21,26,20,.45);transform:translateY(calc(100% + 24px));transition:transform .4s var(--ease)} /* taste-skill-ignore: floating sticky bar */
+  .mbar{display:flex;position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));align-items:center;gap:12px;padding:8px 8px 8px 14px;background:var(--ink);color:var(--stone);font-size:var(--step-small);box-shadow:0 12px 30px -8px rgba(21,26,20,.45);transform:translateY(calc(100% + 24px));transition:transform .4s var(--ease)}
   .mbar.show{transform:none}
   .mbar .t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .mbar .btn{min-height:44px;font-size:var(--step-small);padding:0 1rem;flex:none}
@@ -324,145 +371,107 @@ figure img{width:100%;height:auto}
 <body>
 
 <script>document.documentElement.classList.add('js')</script>
-<a class="skip" href="#precios">Saltar a los precios</a>
-<p class="demo">Versión de muestra: lotes, precios, tasa y contactos son de ejemplo.</p>
+<a class="skip" href="#loteos">Saltar a los loteos</a>
 
 <main id="main">
 <header class="hero" id="inicio">
+  <div class="hero-ph"><img src="img/alamos-1600.webp" srcset="img/alamos-800.webp 800w, img/alamos-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high"></div>
   <nav class="nav" aria-label="Principal">
-    <a class="l" href="#precios">Ver lotes</a>
-    <a class="wordmark" href="#inicio" aria-label="Alameda, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#151A14" d="M17 56C11 47 11 37 17 27c6 10 6 20 0 29Z"/><path fill="#E6A817" d="M32 56c-7-11-7-25 0-39 7 14 7 28 0 39Z"/><path fill="#151A14" d="M47 56c-7-12-7-31 0-47 7 16 7 35 0 47Z"/></svg>Alameda</a>
-    <a class="btn wa-gen" href="https://wa.me/5492604000000" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="wordmark" href="#inicio" aria-label="Alameda, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#EDEDE8" d="M17 56C11 47 11 37 17 27c6 10 6 20 0 29Z"/><path fill="#E6A817" d="M32 56c-7-11-7-25 0-39 7 14 7 28 0 39Z"/><path fill="#EDEDE8" d="M47 56c-7-12-7-31 0-47 7 16 7 35 0 47Z"/></svg>Alameda</a>
+    <div class="nav-l"><a href="#mapa">Mapa</a><a href="#loteos">Loteos</a><a href="#como">Cómo se compra</a><a href="#preguntas">Preguntas</a></div>
+    <a class="btn wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
-  <h1><span class="line"><span>Lotes en</span></span> <span class="line"><span>San Rafael</span></span></h1>
-  <div class="sub">
-    <p>Lotes propios en ocho localidades de Mendoza, con cuotas fijas en dólares que financiamos nosotros. Desde USD <span data-k="desde">11.300</span>.</p>
-    <a class="btn" href="#precios">Ver precios y simular la cuota <span class="arr" aria-hidden="true">→</span></a>
+  <div class="hero-in">
+    <h1><span class="line"><span>Lotes en</span></span> <span class="line"><span>San Rafael</span></span></h1>
+    <div class="sub">
+      <p>Cuatro loteos en el centro, Rama Caída y El Cerrito. Desde USD&nbsp;<span data-k="desde">11.000</span>.</p>
+      <div class="acts"><a class="btn" href="#loteos">Ver los loteos <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="#mapa">Ver el mapa</a></div>
+    </div>
   </div>
-  <figure class="p-small"><img src="img/vinedo-800.webp" srcset="img/vinedo-800.webp 800w, img/vinedo-1600.webp 1600w" sizes="(max-width:760px) 46vw, 25vw" alt="Viñedo con la cordillera nevada de fondo" width="800" height="496"></figure>
-  <figure class="p-tall"><img src="img/alamos-800.webp" srcset="img/alamos-800.webp 800w, img/alamos-1600.webp 1600w" sizes="(max-width:760px) 72vw, 33vw" alt="Camino de tierra entre dos hileras de álamos" width="800" height="600" fetchpriority="high"></figure>
+  <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
 </header>
 
-<section class="why wrap" id="zona" aria-labelledby="why-t">
-  <div class="grid why-in">
-    <div class="why-photos">
-      <figure class="rv"><img src="img/diamante-1897-800.webp" srcset="img/diamante-1897-800.webp 800w, img/diamante-1897-1600.webp 1600w" sizes="(max-width:760px) 64vw, 40vw" alt="Dos jinetes cruzan el río Diamante, con álamos en el horizonte" width="800" height="599" loading="lazy"><figcaption>El río Diamante cerca de San Rafael, 1897. Diapositiva coloreada a mano.</figcaption></figure>
-      <figure class="rv"><img src="img/atuel-canon-800.webp" srcset="img/atuel-canon-800.webp 800w, img/atuel-canon-1600.webp 1600w" sizes="(max-width:760px) 78vw, 48vw" alt="El río Atuel entre sauces y paredes de roca roja" width="800" height="600" loading="lazy"><figcaption>Cañón del Atuel, camino a Valle Grande.</figcaption></figure>
-      <figure class="rv"><img src="img/lagos-800.webp" srcset="img/lagos-800.webp 800w, img/lagos-1600.webp 1280w" sizes="(max-width:760px) 52vw, 30vw" alt="Lagos azules entre cerros bajos bajo un cielo despejado" width="800" height="360" loading="lazy"><figcaption>Paisaje de San Rafael.</figcaption></figure>
-    </div>
-    <div class="why-text">
-      <h2 id="why-t" class="rv">Por qué San Rafael</h2>
-      <p class="statement rv">Entre el Atuel y el Diamante, la tierra se riega por acequia, se protege con álamos y se ahorra en dólares.</p>
-      <ul class="why-facts rv">
-        <li><b>Lotes propios.</b> Son de nuestra familia: sin inmobiliarias de por medio y sin comisión.</li>
-        <li><b>Financiamos nosotros.</b> Cuotas fijas en dólares, sin bancos ni carpetas.</li>
-        <li><b>Boleto ante escribano.</b> Siempre, y todo por escrito.</li>
-      </ul>
-      <p class="soft rv">Hay lugar para cada plan: cerca del centro para la casa propia, en los distritos para vivir con más espacio, o en Valle Grande para el fin de semana.</p>
-    </div>
+<section class="mapa wrap t-night" id="mapa" aria-labelledby="map-t">
+  <div class="sec-h">
+    <h2 id="map-t" class="rv">Dónde están</h2>
+    <p class="rv">Los cuatro loteos quedan a menos de 10 km de la plaza central. Tocá uno para ver cómo llegar.</p>
   </div>
-</section>
-
-<section class="locs wrap" id="localidades" aria-labelledby="locs-t">
-  <div class="grid locs-in">
-    <h2 id="locs-t" class="loc-h rv">Ocho localidades</h2>
-    <figure class="loc-photo">
-      <div class="loc-frame" id="loc-frame">
-        <img class="on" data-loc="Ciudad" src="img/camino-800.webp" srcset="img/camino-800.webp 800w, img/camino-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Ruta arbolada de entrada a San Rafael" width="800" height="600" loading="lazy">
-        <img data-loc="Las Paredes" src="img/acequias-800.webp" srcset="img/acequias-800.webp 800w, img/acequias-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Acequia con baranda junto a una vereda arbolada" width="800" height="600" loading="lazy">
-        <img data-loc="Rama Caída" src="img/alamos-800.webp" srcset="img/alamos-800.webp 800w, img/alamos-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Camino de tierra entre dos hileras de álamos" width="800" height="600" loading="lazy">
-        <img data-loc="Cuadro Benegas" src="img/vinedo-800.webp" srcset="img/vinedo-800.webp 800w, img/vinedo-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Viñedo con la cordillera nevada de fondo" width="800" height="496" loading="lazy">
-        <img data-loc="Cuadro Nacional" src="img/bosque-800.webp" srcset="img/bosque-800.webp 800w, img/bosque-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Bosque de álamos sin hojas en invierno" width="800" height="600" loading="lazy">
-        <img data-loc="Villa 25 de Mayo" src="img/fuerte-800.webp" srcset="img/fuerte-800.webp 800w, img/fuerte-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Muros de adobe del viejo fuerte al atardecer" width="800" height="531" loading="lazy">
-        <img data-loc="Cañada Seca" src="img/diamante-1897-800.webp" srcset="img/diamante-1897-800.webp 800w, img/diamante-1897-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Dos jinetes cruzan el río Diamante, con álamos en el horizonte" width="800" height="599" loading="lazy">
-        <img data-loc="Valle Grande" src="img/valle-grande-800.webp" srcset="img/valle-grande-800.webp 800w, img/valle-grande-1600.webp 1600w" sizes="(max-width:760px) 100vw, 40vw" alt="Embalse de agua azul entre paredes de roca" width="800" height="599" loading="lazy">
-      </div>
-      <figcaption id="loc-cap">Camino a San Rafael.</figcaption>
+  <div class="map-in">
+    <figure class="map-fig">
+      <svg class="map-svg" id="map-svg" viewBox="0 40 720 940" role="group" aria-label="Mapa de San Rafael con los cuatro loteos">
+        <defs>
+          <pattern id="fincas" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path class="grid-l" d="M0 0H46M0 0V46"/></pattern>
+          <clipPath id="mclip"><rect x="0" y="40" width="720" height="940"/></clipPath>
+        </defs>
+        <g clip-path="url(#mclip)">
+          <rect x="0" y="40" width="720" height="940" fill="url(#fincas)"/>
+          <circle class="ring draw" style="--d:0" cx="319.4" cy="486.7" r="100" pathLength="1"/>
+          <circle class="ring draw" style="--d:150" cx="319.4" cy="486.7" r="250" pathLength="1"/>
+          <circle class="ring draw" style="--d:300" cx="319.4" cy="486.7" r="500" pathLength="1"/>
+          <text class="ring-t pop" style="--d:900" x="392" y="410">2 km</text>
+          <text class="ring-t pop" style="--d:1000" x="500" y="306">5 km</text>
+          <text class="ring-t pop" style="--d:1100" x="672" y="850">10 km</text>
+        </g>
+        <g id="rays"></g>
+        <circle class="ctr pop" style="--d:200" cx="319.4" cy="486.7" r="7"/>
+        <text class="ctr-t pop" style="--d:300" x="304" y="492" text-anchor="end">Plaza central</text>
+        <g id="pts"></g>
+        <g class="pop" style="--d:1200"><path class="misc-l" d="M60 118V78M52 90l8-12 8 12" fill="none"/><text class="misc" x="60" y="140" text-anchor="middle">N</text></g>
+        <g class="pop" style="--d:1250"><path class="misc-l" d="M30 952H80M30 946v12M80 946v12"/><text class="misc" x="92" y="957">1 km</text></g>
+      </svg>
+      <figcaption class="map-note">Ubicaciones reales; las distancias son en línea recta desde la plaza central.</figcaption>
     </figure>
-    <div class="loc-list">
-      <ul id="loc-ul"></ul>
-    </div>
+    <div class="map-list" id="map-list"></div>
   </div>
 </section>
 
-<section class="precios wrap" id="precios" aria-labelledby="pr-t">
-  <div class="grid pr-in">
-    <div class="pr-side">
-      <h2 id="pr-t" class="rv">Precios</h2>
-      <p class="rv">Dos formas de pagar: de contado al firmar el boleto, o con un anticipo desde el 30% y hasta 48 cuotas fijas en dólares. Tocá un lote para ver su ficha y tu cuota.</p>
-      <div class="ficha-home" id="ficha-home">
-        <div class="ficha" id="ficha" role="region" aria-labelledby="f-title">
-          <p class="f-title swap" id="f-title">Lote</p>
-          <p class="f-price swap" id="f-price">USD 0</p>
-          <dl class="f-dl swap">
-            <dt>Zona</dt><dd id="f-sub"></dd>
-            <dt>Superficie</dt><dd id="f-m2"></dd>
-            <dt>Medidas</dt><dd id="f-dim"></dd>
-            <dt>Precio por m²</dt><dd id="f-pm2"></dd>
-            <dt>Servicios</dt><dd>A confirmar</dd>
-            <dt>Escritura</dt><dd id="f-esc"></dd>
-          </dl>
-          <div class="sim" id="sim">
-            <div class="ant-row">
-              <div class="row"><label for="anticipo">Anticipo</label><b id="o-ant" aria-hidden="true">30%</b></div>
-              <input class="range" type="range" id="anticipo" min="30" max="90" step="5" value="30">
-            </div>
-            <div class="plazos" role="group" aria-label="Plazo" id="plazos"></div>
-            <div class="cuota"><span id="cuota-l">Cuota mensual</span><strong id="o-cuota">USD 0</strong></div>
-            <p class="f-tot" id="o-tot"></p>
-          </div>
-          <a class="btn" id="wa-lote" href="https://wa.me/5492604000000" target="_blank" rel="noopener">Consultar por este lote <span class="arr" aria-hidden="true">→</span></a>
-          <p class="f-fine">Cuotas fijas en dólares. Tasa de ejemplo: 6% anual, a definir.</p>
-          <p class="sr" id="sim-status" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
-    <div class="pr-menu" id="menu"></div>
+<div id="loteos"></div>
+<noscript><p class="wrap" style="padding-block:40px">Para ver los loteos y sus precios, activá JavaScript o escribinos por WhatsApp al +54 9 260 449-8700.</p></noscript>
+
+<section class="pago wrap t-gold" id="pago" aria-labelledby="pago-t">
+  <div class="sec-h">
+    <h2 id="pago-t" class="rv">Cómo se paga</h2>
+    <p class="rv" style="color:var(--soft)">De contado al firmar el boleto, o con un plan en cuotas fijas en dólares. Cada loteo tiene sus propios planes.</p>
   </div>
+  <ul class="pago-row">
+    <li class="rv"><strong><span data-count="11000" data-pre="USD ">USD 11.000</span></strong><span>El lote más accesible, en Campos de Yemina.</span></li>
+    <li class="rv"><strong><span data-count="4">4</span></strong><span>Loteos para elegir, del centro de la ciudad a Rama Caída.</span></li>
+    <li class="rv"><strong><span data-count="0">0</span></strong><span>Bancos y recibos de sueldo: los planes son directos.</span></li>
+  </ul>
 </section>
 
-<section class="how" id="como" aria-labelledby="how-t">
+<section class="how t-stone" id="como" aria-labelledby="how-t">
   <div class="how-head wrap">
-    <div><h2 id="how-t" class="rv">Cómo se compra</h2><p class="rv">De la primera consulta al boleto firmado, en unas dos semanas.</p></div>
+    <div><h2 id="how-t" class="rv">Cómo se compra</h2><p class="rv">De la primera consulta al boleto firmado, paso a paso.</p></div>
     <div class="how-btns"><button type="button" id="how-prev" aria-label="Paso anterior">←</button><button type="button" id="how-next" aria-label="Paso siguiente">→</button></div>
   </div>
   <div class="how-bar" aria-hidden="true"><i id="how-bar"></i></div>
   <ol class="how-row" id="how-row" tabindex="0" aria-label="Pasos de la compra">
-    <li><h3>Primero, nos escribís</h3><p>Por WhatsApp, con el lote que te interesa. Te mandamos plano, precios y fotos el mismo día.</p><span class="sp" style="height:96px"></span><figure><img src="img/camino-800.webp" alt="Ruta arbolada de entrada a San Rafael" width="800" height="600" loading="lazy"></figure></li>
-    <li><h3>Después, lo visitás</h3><p>Coordinamos un día y te esperamos en el lote. Lo caminás antes de decidir.</p><span class="sp" style="height:140px"></span><figure><img src="img/alamos-800.webp" alt="Camino de tierra entre dos hileras de álamos" width="800" height="600" loading="lazy"></figure></li>
-    <li><h3>Cuando lo elegís, lo reservás</h3><p>Con una seña de USD 500 (ejemplo) el lote queda apartado mientras se prepara el boleto.</p><span class="sp" style="height:80px"></span><figure><img src="img/bosque-800.webp" alt="Bosque de álamos sin hojas en invierno" width="800" height="600" loading="lazy"></figure></li>
-    <li><h3>A la semana, firmás el boleto</h3><p>Ante escribano, dentro de los 7 días (ejemplo). Ahí pagás el anticipo o el total.</p><span class="sp" style="height:124px"></span><figure><img src="img/plaza-25-800.webp" alt="Sendero de una plaza arbolada con un monumento blanco" width="800" height="531" loading="lazy"></figure></li>
-    <li><h3>Mes a mes, pagás las cuotas</h3><p>Fijas y en dólares, hasta 48. Podés adelantar cuotas o cancelar cuando quieras.</p><span class="sp" style="height:88px"></span><figure><img src="img/atuel-800.webp" alt="El río Atuel corriendo por el cañón" width="800" height="600" loading="lazy"></figure></li>
-    <li><h3>Y al final, es tuyo</h3><p>Con el lote pago, gestionamos la escritura según el estado de cada lote.</p><span class="sp" style="height:132px"></span><figure><img src="img/valle-grande-rocas-800.webp" alt="Paredes de roca roja sobre la vegetación de Valle Grande" width="800" height="600" loading="lazy"></figure></li>
+    <li><span class="n" aria-hidden="true">01</span><h3>Primero, nos escribís</h3><p>Por WhatsApp, con el loteo que te interesa. Te mandamos fotos, ubicación y disponibilidad.</p><figure><img src="img/camino-800.webp" alt="Ruta arbolada de entrada a San Rafael" width="800" height="600" loading="lazy"></figure></li>
+    <li><span class="n" aria-hidden="true">02</span><h3>Después, lo visitás</h3><p>Coordinamos un día y te acompañamos al lote. Lo caminás antes de decidir.</p><figure><img src="img/alamos-800.webp" alt="Camino de tierra entre dos hileras de álamos" width="800" height="600" loading="lazy"></figure></li>
+    <li><span class="n" aria-hidden="true">03</span><h3>Cuando lo elegís, lo reservás</h3><p>Con una seña, el lote queda apartado mientras se prepara el boleto.</p><figure><img src="img/bosque-800.webp" alt="Bosque de álamos sin hojas en invierno" width="800" height="600" loading="lazy"></figure></li>
+    <li><span class="n" aria-hidden="true">04</span><h3>Firmás el boleto</h3><p>Ante escribano. Ahí pagás el total o el anticipo del plan.</p><figure><img src="img/plaza-25-800.webp" alt="Sendero de una plaza arbolada con un monumento blanco" width="800" height="531" loading="lazy"></figure></li>
+    <li><span class="n" aria-hidden="true">05</span><h3>Mes a mes, pagás las cuotas</h3><p>Fijas y en dólares, según el plan del loteo.</p><figure><img src="img/atuel-800.webp" alt="El río Atuel corriendo por el cañón" width="800" height="600" loading="lazy"></figure></li>
+    <li><span class="n" aria-hidden="true">06</span><h3>Y al final, es tuyo</h3><p>La escritura llega en el plazo de cada loteo: inmediata, a 6 meses o a 36 meses.</p><figure><img src="img/valle-grande-rocas-800.webp" alt="Paredes de roca roja sobre la vegetación de Valle Grande" width="800" height="600" loading="lazy"></figure></li>
   </ol>
 </section>
 
-<section class="faq wrap" id="preguntas" aria-labelledby="faq-t">
-  <div class="grid faq-in">
+<section class="faq wrap t-night" id="preguntas" aria-labelledby="faq-t">
+  <div class="faq-in">
     <div class="faq-l">
       <h2 id="faq-t" class="rv">Preguntas frecuentes</h2>
-      <ul class="facts rv">
-        <li>Oficina en San Rafael, Mendoza.</li>
-        <li>Visitas a los lotes con cita, todos los días.</li>
-        <li>Respondemos por WhatsApp en el día.</li>
-      </ul>
-      <div class="qs">
-        <details class="q rv"><summary>¿Los lotes tienen escritura?<span class="chev" aria-hidden="true"></span></summary><p class="a">Depende del lote, y la ficha de cada uno lo dice. Si la escritura individual está en trámite, se vende con boleto de compraventa firmado ante escribano y te contamos el plazo estimado.</p></details>
-        <details class="q rv"><summary>¿Por qué en dólares?<span class="chev" aria-hidden="true"></span></summary><p class="a">Porque la tierra se valúa en dólares. Las cuotas son fijas, así sabés desde el primer día cuánto vas a pagar.</p></details>
-        <details class="q rv"><summary>¿Necesito un banco o recibos de sueldo?<span class="chev" aria-hidden="true"></span></summary><p class="a">No. Financiamos nosotros. Pedimos tus datos, el anticipo y la firma del boleto.</p></details>
-        <details class="q rv"><summary>¿Cuánto es la tasa?<span class="chev" aria-hidden="true"></span></summary><p class="a">Es baja y fija. El número exacto lo definimos al lanzar; el simulador usa una tasa de ejemplo del 6% anual.</p></details>
-        <details class="q rv"><summary>¿Puedo pagar en pesos?<span class="chev" aria-hidden="true"></span></summary><p class="a">A confirmar. Escribinos y lo vemos.</p></details>
-        <details class="q rv"><summary>¿Puedo cancelar antes?<span class="chev" aria-hidden="true"></span></summary><p class="a">Sí, podés adelantar cuotas o cancelar el saldo cuando quieras.</p></details>
-        <details class="q rv"><summary>¿Qué servicios tienen?<span class="chev" aria-hidden="true"></span></summary><p class="a">Varía según la localidad. Cada ficha detalla luz, agua, gas y estado de las calles.</p></details>
-        <details class="q rv"><summary>¿Puedo construir enseguida?<span class="chev" aria-hidden="true"></span></summary><p class="a">Depende de lo que pida la Municipalidad de San Rafael para el permiso de obra. Te ayudamos a averiguarlo.</p></details>
-        <details class="q rv"><summary>¿Venden lotes de otros dueños?<span class="chev" aria-hidden="true"></span></summary><p class="a">No. Todos los lotes son de nuestra familia, así que no hay comisión inmobiliaria.</p></details>
-        <details class="q rv"><summary>¿Y si busco en otra localidad?<span class="chev" aria-hidden="true"></span></summary><p class="a">Avisanos qué zona te interesa. Vamos sumando lotes y te escribimos cuando haya uno.</p></details>
-      </div>
-      <div class="faq-end rv"><a class="btn wa-gen" href="https://wa.me/5492604000000" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="tlink" href="#precios">Ver precios <span class="arr" aria-hidden="true">→</span></a></div>
+      <p class="rv">¿No encontrás lo que buscás? Respondemos por WhatsApp en el día.</p>
+      <div class="rv"><a class="btn wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener">Escribinos <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
-    <div class="faq-r">
-      <figure class="tall"><img src="img/valle-grande-rocas-800.webp" srcset="img/valle-grande-rocas-800.webp 800w, img/valle-grande-rocas-1600.webp 1600w" sizes="(max-width:760px) 100vw, 50vw" alt="Paredes de roca roja sobre la vegetación de Valle Grande" width="800" height="600" loading="lazy"></figure>
-      <figure class="sq"><img src="img/atuel-canon-800.webp" alt="El río Atuel entre sauces y paredes de roca roja" width="800" height="600" loading="lazy"></figure>
+    <div class="qs">
+      <details class="q rv"><summary>¿Los lotes tienen escritura?<span class="plus" aria-hidden="true"></span></summary><p class="a">Depende del loteo. Tierras de Angélica y algunos lotes de Campos de Yemina tienen escritura inmediata. Villa San José y la preventa de Campos de Yemina, a 6 meses. Parque Norte, a 36 meses. Mientras tanto, firmás el boleto de compraventa ante escribano.</p></details>
+      <details class="q rv"><summary>¿Qué servicios tienen?<span class="plus" aria-hidden="true"></span></summary><p class="a">Todos tienen luz y agua. Parque Norte suma cloacas, cordones, acequias y alumbrado. En Tierras de Angélica y Campos de Yemina no hay cloaca: se recomienda pozo séptico o biodigestor, que es más económico y ecológico.</p></details>
+      <details class="q rv"><summary>¿Cuándo puedo empezar a construir?<span class="plus" aria-hidden="true"></span></summary><p class="a">En Tierras de Angélica, con el anticipo ya tenés la posesión. En Parque Norte la posesión es a 24 meses. En el resto, te contamos el plazo de cada lote. El permiso de obra lo da la Municipalidad de San Rafael.</p></details>
+      <details class="q rv"><summary>¿Por qué en dólares?<span class="plus" aria-hidden="true"></span></summary><p class="a">Porque la tierra se valúa en dólares. Las cuotas son fijas, así sabés desde el primer día cuánto vas a pagar.</p></details>
+      <details class="q rv"><summary>¿Necesito un banco o recibos de sueldo?<span class="plus" aria-hidden="true"></span></summary><p class="a">No. Los planes son directos: anticipo, cuotas fijas y boleto firmado ante escribano.</p></details>
+      <details class="q rv"><summary>¿Puedo pagar en pesos?<span class="plus" aria-hidden="true"></span></summary><p class="a">Consultanos por WhatsApp y lo vemos según el loteo.</p></details>
+      <details class="q rv"><summary>¿Los croquis son exactos?<span class="plus" aria-hidden="true"></span></summary><p class="a">No, son ilustrativos y no están a escala. Sirven para ubicarte. Pedinos el plano oficial por WhatsApp y te lo mandamos.</p></details>
+      <details class="q rv"><summary>¿Y si busco en otra zona?<span class="plus" aria-hidden="true"></span></summary><p class="a">Avisanos qué zona te interesa. Vamos sumando loteos y te escribimos cuando haya uno.</p></details>
     </div>
   </div>
 </section>
@@ -471,44 +480,39 @@ figure img{width:100%;height:auto}
   <img src="img/diamante-garganta-1600.webp" srcset="img/diamante-garganta-800.webp 800w, img/diamante-garganta-1600.webp 1600w" sizes="100vw" alt="El río Diamante entre cerros, visto desde lo alto" width="1600" height="1199" loading="lazy">
   <div class="card">
     <h2 id="visit-t">Visitá tu lote</h2>
-    <p>San Rafael, Mendoza.<br>Dirección de la oficina a confirmar.</p>
-    <dl>
-      <dt>Lunes a viernes</dt><dd>9 a 19 h</dd>
-      <dt>Sábados</dt><dd>9 a 13 h</dd>
-      <dt>Domingos</dt><dd>con cita</dd>
-    </dl>
-    <p class="num">+54 9 260 400-0000<br><a href="https://instagram.com/alameda.sanrafael" target="_blank" rel="noopener">@alameda.sanrafael</a></p>
-    <a class="btn wa-gen" href="https://wa.me/5492604000000" target="_blank" rel="noopener">Coordinar una visita <span class="arr" aria-hidden="true">→</span></a>
+    <p>Coordinamos el día por WhatsApp y te acompañamos a recorrerlo. San Rafael, Mendoza.</p>
+    <p class="num">+54 9 260 449-8700</p>
+    <a class="btn wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener">Coordinar una visita <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
 </main>
 
-<footer class="foot">
+<footer class="foot t-gold">
   <div class="foot-top">
     <div class="notes">
       <a class="wordmark" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 56C11 47 11 37 17 27c6 10 6 20 0 29Z"/><path d="M32 56c-7-11-7-25 0-39 7 14 7 28 0 39Z"/><path d="M47 56c-7-12-7-31 0-47 7 16 7 35 0 47Z"/></svg>Alameda</a>
-      <p>Lotes propios en San Rafael, Mendoza, con financiación propia en dólares.</p>
-      <p>Versión de muestra: lotes, precios, medidas y tasa son de ejemplo y no constituyen oferta. Las condiciones finales constan en el boleto de compraventa.</p>
+      <p>Lotes en San Rafael, Mendoza, de contado o en cuotas fijas en dólares.</p>
+      <p>Precios en dólares, sujetos a disponibilidad. Los croquis son ilustrativos y no están a escala. Las condiciones finales constan en el boleto de compraventa.</p>
     </div>
     <a class="up" href="#inicio">Volver arriba ↑</a>
   </div>
-  <a class="phone wa-gen" href="https://wa.me/5492604000000" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp al +54 9 260 400-0000"><span>+54 9 260 400-0000</span></a>
+  <a class="phone wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp al +54 9 260 449-8700"><small>Escribinos por WhatsApp</small><span>+54 9 260 449-8700</span></a>
   <div class="foot-meta">
-    <ul><li><a href="#localidades">Localidades</a></li><li><a href="#precios">Precios</a></li><li><a href="#como">Cómo se compra</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="https://instagram.com/alameda.sanrafael" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:hola@alameda.com.ar">hola@alameda.com.ar</a></li></ul>
-    <p class="credits">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Los_alamos_(3131605777).jpg">“Los alamos”</a>, Roger Schultz, CC BY 2.0; <a href="https://www.flickr.com/photos/45216824@N05/">“Vineyard in Mendoza, Argentina”</a>, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Bosque_de_%C3%A1lamos_-_panoramio.jpg">“Bosque de álamos”</a>, Pablo Nazareno Alvarez, CC BY 3.0; <a href="https://www.flickr.com/photos/41786248@N07/25723715944">“Río Atuel, Cañón del Atuel”</a>, Paula Rizzi, CC BY 2.0; <a href="https://commons.wikimedia.org/w/index.php?curid=52876601">“Camino a San Rafael”</a>, bart3, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:ETH-BIB-Rio_Diamante_bei_San_Rafael,_Mendoza-Dia_247-01088.tif">“Rio Diamante bei San Rafael”</a>, Leo Wehrli, 1897, ETH-Bibliothek, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Ca%C3%B1on_del_Atuel_-_panoramio.jpg">“Cañon del Atuel”</a>, Elvis Boaventura, CC BY 3.0; <a href="https://commons.wikimedia.org/wiki/File:San_Rafael,_Mendoza_11.jpg">“San Rafael, Mendoza 11”</a>, Querpo, CC BY 3.0; <a href="https://commons.wikimedia.org/wiki/File:Acequias_en_Mendoza_-_panoramio.jpg">“Acequias en Mendoza”</a>, Veronica Johansen, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Ruinas_del_Fuerte_de_San_Rafael_del_Diamante..JPG">“Ruinas del Fuerte de San Rafael del Diamante”</a> y <a href="https://commons.wikimedia.org/wiki/File:Plaza_Centenario_Villa_25_de_Mayo.JPG">“Plaza Centenario Villa 25 de Mayo”</a>, Cesargil.37, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Embalse_Valle_Grande-_San_Rafael_-_Mendoza_2023.jpg">“Embalse Valle Grande”</a>, Poxirambo, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Valle_grande,_San_Rafael_,_Mendoza,_Argentina.jpg">“Valle grande, San Rafael”</a>, Pablo celestino, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:R%C3%ADo_Diamante_San_Rafael_Mendoza.jpg">“Río Diamante San Rafael”</a>, Roberto Fiadone, CC BY-SA 3.0. Vía Wikimedia Commons y Flickr; recortadas y redimensionadas.</p>
+    <ul><li><a href="#mapa">Mapa</a></li><li><a href="#loteos">Loteos</a></li><li><a href="#como">Cómo se compra</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
+    <p class="credits">Fotos de paisajes de San Rafael (no son de los loteos): <a href="https://commons.wikimedia.org/wiki/File:Los_alamos_(3131605777).jpg">“Los alamos”</a>, Roger Schultz, CC BY 2.0; <a href="https://www.flickr.com/photos/45216824@N05/">“Vineyard in Mendoza, Argentina”</a>, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Bosque_de_%C3%A1lamos_-_panoramio.jpg">“Bosque de álamos”</a>, Pablo Nazareno Alvarez, CC BY 3.0; <a href="https://www.flickr.com/photos/41786248@N07/25723715944">“Río Atuel, Cañón del Atuel”</a>, Paula Rizzi, CC BY 2.0; <a href="https://commons.wikimedia.org/w/index.php?curid=52876601">“Camino a San Rafael”</a>, bart3, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:San_Rafael,_Mendoza_11.jpg">“San Rafael, Mendoza 11”</a>, Querpo, CC BY 3.0; <a href="https://commons.wikimedia.org/wiki/File:Acequias_en_Mendoza_-_panoramio.jpg">“Acequias en Mendoza”</a>, Veronica Johansen, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Plaza_Centenario_Villa_25_de_Mayo.JPG">“Plaza Centenario Villa 25 de Mayo”</a>, Cesargil.37, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Valle_grande,_San_Rafael_,_Mendoza,_Argentina.jpg">“Valle grande, San Rafael”</a>, Pablo celestino, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:R%C3%ADo_Diamante_San_Rafael_Mendoza.jpg">“Río Diamante San Rafael”</a>, Roberto Fiadone, CC BY-SA 3.0. Vía Wikimedia Commons y Flickr; recortadas y redimensionadas.</p>
     <p class="end">San Rafael, Mendoza<br>2026</p>
   </div>
 </footer>
 
 <div class="mbar" id="mbar" aria-hidden="true" inert>
   <span class="t" id="mbar-t">¿Te interesa algún lote? Escribinos.</span>
-  <a class="btn" id="mbar-a" href="https://wa.me/5492604000000" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" id="mbar-a" href="https://wa.me/5492604498700" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
 <script>
 (function(){
   'use strict';
-  var WA='5492604000000', TASA=6, PLAZOS=[12,24,36,48,0]; // 0 = contado
+  var WA='5492604498700';
   var mqM=matchMedia('(max-width:760px)'), mqR=matchMedia('(prefers-reduced-motion: reduce)');
   var reduce=mqR.matches;
   function onMq(mq,fn){mq.addEventListener?mq.addEventListener('change',fn):mq.addListener(fn)}
@@ -518,193 +522,224 @@ figure img{width:100%;height:auto}
   var fmt=function(n){return 'USD '+num(n)};
   var wa=function(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
   var $=function(id){return document.getElementById(id)};
-  var EASE='cubic-bezier(.16,1,.3,1)';
-  function pop(el,from,dur,delay){if(reduce||!el.animate)return;el.animate([from,{opacity:1,transform:'none'}],{duration:dur||340,delay:delay||0,easing:EASE,fill:'backwards'})}
-
-  // Localidad, descripción, pie de la foto
-  var LOCS=[
-    ['Ciudad','A minutos del centro, con todos los servicios. Para la casa propia.','Camino a San Rafael.'],
-    ['Las Paredes','Distrito residencial pegado a la ciudad, con acequias y calles arboladas.','Acequia en Mendoza.'],
-    ['Rama Caída','Loteo aprobado entre fincas e hileras de álamos, cerca de la ciudad.','Hileras de álamos.'],
-    ['Cuadro Benegas','Zona de fincas y bodegas, con lotes amplios entre viñedos.','Viñedo con la cordillera de fondo.'],
-    ['Cuadro Nacional','Zona rural y tranquila, con lotes grandes para chacra o casa con parque.','Bosque de álamos en invierno.'],
-    ['Villa 25 de Mayo','El pueblo del viejo fuerte, junto al río Diamante y a minutos de la ciudad.','Ruinas del Fuerte de San Rafael del Diamante, Villa 25 de Mayo.'],
-    ['Cañada Seca','Al este del departamento, tierra llana para chacra.','El río Diamante cerca de San Rafael, 1897.'],
-    ['Valle Grande','Sobre el río Atuel y el embalse. Para la casa de fin de semana.','Embalse Valle Grande, 2023.']
-  ];
-  // Lotes de ejemplo: localidad, zona, frente, fondo, USD por m², escritura, estado
-  var data=[
-    ['Ciudad','Zona urbana, cerca del centro',10,20,95,'A confirmar'],
-    ['Ciudad','Barrio residencial',12,25,85,'A confirmar'],
-    ['Rama Caída','Loteo aprobado entre fincas',12,25,38,'En trámite'],
-    ['Rama Caída','Loteo aprobado entre fincas',12,30,38,'En trámite'],
-    ['Rama Caída','Loteo aprobado entre fincas',15,30,40,'En trámite'],
-    ['Rama Caída','Loteo aprobado, esquina',20,30,40,'En trámite','Reservado'],
-    ['Cuadro Benegas','Zona de fincas y bodegas',15,30,42,'A confirmar'],
-    ['Cuadro Benegas','Zona de fincas y bodegas',20,40,35,'A confirmar'],
-    ['Las Paredes','Zona residencial',12,30,48,'A confirmar'],
-    ['Las Paredes','Zona residencial',15,30,45,'A confirmar'],
-    ['Cuadro Nacional','Zona rural, lote amplio',20,50,18,'A confirmar'],
-    ['Villa 25 de Mayo','A minutos de la ciudad',15,30,25,'A confirmar'],
-    ['Villa 25 de Mayo','A minutos de la ciudad',20,40,22,'A confirmar'],
-    ['Valle Grande','Zona del Cañón del Atuel',20,50,30,'A confirmar'],
-    ['Cañada Seca','Zona rural, ideal para chacra',25,40,12,'A confirmar']
-  ];
-  var lots=data.map(function(d,i){var m2=d[2]*d[3];return {n:i+1,loc:d[0],zona:d[1],f:d[2],l:d[3],m2:m2,pm2:d[4],esc:d[5],res:d[6]==='Reservado',price:Math.round(m2*d[4]/100)*100}});
-  function of(loc){return lots.filter(function(l){return l.loc===loc})}
-  function desde(arr){var p=arr.filter(function(l){return !l.res}).map(function(l){return l.price});return p.length?Math.min.apply(null,p):0}
-  document.querySelectorAll('[data-k="desde"]').forEach(function(el){el.textContent=num(desde(lots))});
-  var slug=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')};
-
+  var NS='http://www.w3.org/2000/svg';
+  function S(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+  function H(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   var GENERAL='¡Hola! Quiero info de los lotes en San Rafael.';
   document.querySelectorAll('.wa-gen').forEach(function(a){a.href=wa(GENERAL)});
 
-  // ---------- Localidades ----------
-  var manual=0, locUl=$('loc-ul'), frameImgs=[].slice.call(document.querySelectorAll('#loc-frame img')), locRows=[], activeLoc=null;
-  var finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  LOCS.forEach(function(L,i){
-    var name=L[0], ls=of(name), li=document.createElement('li'), b=document.createElement('button'), d=document.createElement('div');
-    var id='loc-d-'+i, n=ls.filter(function(l){return !l.res}).length;
-    b.type='button';b.className='loc-row';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
-    b.innerHTML='<span class="nm"></span><span class="ds num"></span>';
-    b.children[0].textContent=name;b.children[1].textContent='desde '+fmt(desde(ls));
-    d.id=id;d.className='loc-desc';d.hidden=true;
-    d.innerHTML='<p></p><p class="meta"></p><a class="tlink" href="#g-'+slug(name)+'">Ver sus precios <span class="arr" aria-hidden="true">→</span></a>';
-    d.children[0].textContent=L[1];
-    d.children[1].textContent=n+(n===1?' lote disponible':' lotes disponibles');
-    d.querySelector('a').addEventListener('click',function(){var f=ls.filter(function(l){return !l.res})[0];if(f)pick(f,false,true)});
-    li.appendChild(b);li.appendChild(d);locUl.appendChild(li);
-    var row={name:name,b:b,d:d,i:i,cap:L[2]};locRows.push(row);
-    b.addEventListener('click',function(){manual=Date.now();setLoc(row)});
-    b.addEventListener('focus',function(){manual=Date.now();setLoc(row)});
-    if(finePointer)b.addEventListener('mouseenter',function(){manual=Date.now();setLoc(row)});
-  });
-  function setLoc(row){
-    if(activeLoc===row)return;
-    locRows.forEach(function(r){var on=r===row;r.b.setAttribute('aria-expanded',String(on));r.d.hidden=!on});
-    activeLoc=row;
-    frameImgs.forEach(function(im){im.classList.toggle('on',im.dataset.loc===row.name)});
-    $('loc-cap').textContent=row.cap;
-    pop(row.d,{opacity:0,transform:'translateY(-6px)'},380);
-  }
-  setLoc(locRows[0]);
+  /* ============ DATOS ============
+     Precios de contado según las fichas (10/12/2026).
+     planes: [anticipo, cantidad de cuotas, valor de la cuota]. Vacío = se muestra "Planes en cuotas: consultanos". */
+  var LOTEOS=[
+    {id:'parque-norte',name:'Parque Norte',zona:'Centro',lat:-34.6118354,lng:-68.3023426,km:'≈ 2,6 km',theme:'t-stone',
+     img:'acequias',alt:'Acequia con baranda junto a una vereda arbolada',cap:'Acequia y arbolado, típicos de la ciudad. Foto ilustrativa.',
+     lead:'Sobre calle Ayacucho, a 200 m de Av. Chacabuco y frente al Parque Norte. Una de las zonas que más crece del centro.',
+     dl:[['Superficie','300 m²'],['Escritura','A 36 meses'],['Posesión','A 24 meses'],['Servicios','Luz, agua, cloacas, cordones, acequias y alumbrado. Prefactibilidad de gas natural.']],
+     opts:[{a:'Lote de 300 m²',price:18000,planes:[]}],
+     croq:'pn'},
+    {id:'tierras-de-angelica',name:'Tierras de Angélica',zona:'Centro',lat:-34.6134143,lng:-68.2874640,km:'≈ 3,9 km',theme:'t-night',
+     img:'camino',alt:'Ruta arbolada de entrada a San Rafael',cap:'Camino de entrada a San Rafael. Foto ilustrativa.',
+     lead:'A pocos metros del Parque Norte y a 600 m de Callao y Chacabuco, entre los barrios Americana y Unión Obrera. Con el anticipo ya tenés la posesión para empezar a construir.',
+     dl:[['Superficie','De 290 a 400 m²'],['Escritura','Inmediata'],['Posesión','Inmediata'],['Servicios','Luz y agua en la puerta. Calles de ripio estabilizado. Sin cloaca: se recomienda pozo séptico o biodigestor.']],
+     opts:[{a:'Lote de 336 m²',price:15000,planes:[]}],
+     extra:'Otras medidas, de 290 a 400 m²: consultanos.',
+     croq:'ang'},
+    {id:'villa-san-jose',name:'Villa San José',zona:'Rama Caída',lat:-34.6960499,lng:-68.3677969,km:'≈ 9,3 km',theme:'t-stone',
+     img:'vinedo',alt:'Viñedo con la cordillera nevada de fondo',cap:'Viñedos y cordillera en Mendoza. Foto ilustrativa.',
+     lead:'Barrio cerrado estilo club de campo, sobre calle Ejército de los Andes, a 2 km de la ruta 143. A 10 minutos del centro y 15 de Valle Grande, con vista a las montañas.',
+     dl:[['Superficie','2.000 m² (lote 30: 2.940 m²)'],['Escritura','A 6 meses'],['Estado','Preventa, en la última etapa de urbanización'],['Servicios','Luz y agua']],
+     opts:[{a:'Lote de 2.000 m²',price:24000,planes:[]},{a:'Lote 30, de 2.940 m²',price:28000,planes:[]}],
+     croq:'vsj',avail:[5,9,10,12,13,15,17,18,20,21,24,30],total:30},
+    {id:'campos-de-yemina',name:'Campos de Yemina',zona:'El Cerrito',lat:-34.5509487,lng:-68.2999226,km:'≈ 7,9 km',theme:'t-night',
+     img:'bosque',alt:'Bosque de álamos sin hojas en invierno',cap:'Álamos en invierno. Foto ilustrativa.',
+     lead:'Sobre el acceso norte de la ciudad, entre las calles Moreno, Spinelli, Adolfo Calle y Dr. Pellegrini. Una zona con viviendas nuevas y mucho desarrollo residencial.',
+     dl:[['Superficie','300, 310 y 400 m²'],['Escritura','Inmediata en algunos lotes; en preventa, a 6 meses'],['Servicios','Luz y agua en la puerta. Calles de ripio estabilizado. Sin cloaca: se recomienda pozo séptico o biodigestor.']],
+     opts:[{a:'Preventa, lote de 300 m²',price:11000,planes:[]},{a:'Preventa, lote de 400 m²',price:11000,planes:[]},{a:'Escritura inmediata, 310 m²',price:11000,planes:[]},{a:'Escritura inmediata, 400 m²',price:14000,planes:[]}],
+     croq:'yem'}
+  ];
+  // posición en el mapa: 50 px por km
+  LOTEOS.forEach(function(L){L.x=(L.lng+68.40)*4570;L.y=(-34.53-L.lat)*5550;L.desde=Math.min.apply(null,L.opts.map(function(o){return o.price}))});
+  var CX=319.4,CY=486.7;
+  var allMin=Math.min.apply(null,LOTEOS.map(function(L){return L.desde}));
+  document.querySelectorAll('[data-k="desde"]').forEach(function(el){el.textContent=num(allMin)});
+  var dir=function(L){return 'https://www.google.com/maps/dir/?api=1&destination='+L.lat+','+L.lng};
 
-  // ---------- Precios (carta) ----------
-  var menu=$('menu');
-  LOCS.forEach(function(L){
-    var name=L[0], ls=of(name).slice().sort(function(a,b){return (a.res-b.res)||a.price-b.price});
-    if(!ls.length)return;
-    var g=document.createElement('section');g.className='grp rv';g.setAttribute('aria-label',name);
-    g.innerHTML='<div class="grp-h" id="g-'+slug(name)+'"><h3></h3><span>USD</span></div><ul></ul>';
-    g.querySelector('h3').textContent=name;
-    var ul=g.querySelector('ul');
-    ls.forEach(function(l){
-      var li=document.createElement('li'),b=document.createElement('button');
-      b.type='button';b.className='lot';
-      b.innerHTML='<span class="n"></span><span class="p"></span><span class="d"></span><span class="c"></span>';
-      b.children[0].textContent='Lote '+l.n+' · '+num(l.m2)+' m²';
-      b.children[1].textContent=l.res?'Reservado':num(l.price);
-      b.children[2].textContent=l.f+' × '+l.l+' m · '+(l.esc==='En trámite'?'escritura en trámite':l.zona.toLowerCase());
-      if(l.res){b.setAttribute('aria-disabled','true');b.children[3].textContent='No disponible'}
-      b.addEventListener('click',function(){if(!l.res)pick(l,true)});
-      li.appendChild(b);ul.appendChild(li);l.li=li;l.el=b;
+  // cinta
+  var track=$('track'),names=LOTEOS.map(function(L){return L.name+' · '+L.zona});
+  for(var r=0;r<4;r++)names.forEach(function(n){track.appendChild(H('span',null,n))});
+
+  /* ============ MAPA ============ */
+  var rays=$('rays'),pts=$('pts'),list=$('map-list'),mItems=[];
+  var LBL={'parque-norte':['end',-16,-14],'tierras-de-angelica':['middle',0,38],'villa-san-jose':['start',18,6],'campos-de-yemina':['start',18,6]};
+  LOTEOS.forEach(function(L,i){
+    var d=500+i*220;
+    S('path',{'class':'ray draw',d:'M'+CX+' '+CY+'L'+L.x.toFixed(1)+' '+L.y.toFixed(1),pathLength:1,style:'--d:'+d},rays);
+    var g=S('g',{'class':'pt pop',tabindex:0,role:'button','aria-label':L.name+', '+L.zona+', '+L.km+' del centro',style:'--d:'+(d+900)},pts);
+    S('circle',{'class':'halo',cx:L.x,cy:L.y,r:10},g);
+    S('circle',{'class':'dot',cx:L.x,cy:L.y,r:10},g);
+    var lb=LBL[L.id],t=S('text',{'class':'lbl',x:L.x+lb[1],y:L.y+lb[2],'text-anchor':lb[0]},g);t.textContent=L.name;
+    var k=S('text',{'class':'km',x:L.x+lb[1],y:L.y+lb[2]+20,'text-anchor':lb[0]},g);k.textContent=L.km;
+    // lista
+    var li=H('div','ml-item'),b=H('button','ml-btn'),body=H('div','ml-body');
+    b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ml-'+L.id);
+    b.appendChild(H('span','i','0'+(i+1)));b.appendChild(H('span','nm',L.name));b.appendChild(H('span','pr','desde '+fmt(L.desde)));
+    body.id='ml-'+L.id;body.hidden=true;
+    body.appendChild(H('p',null,L.zona+' · '+L.km+' de la plaza central'));
+    var acts=H('div','ml-acts'),v=H('a','btn','Ver el loteo'),c=H('a','btn ghost','Cómo llegar');
+    v.href='#'+L.id;c.href=dir(L);c.target='_blank';c.rel='noopener';
+    acts.appendChild(v);acts.appendChild(c);body.appendChild(acts);
+    li.appendChild(b);li.appendChild(body);list.appendChild(li);
+    var it={L:L,b:b,body:body,g:g};mItems.push(it);
+    b.addEventListener('click',function(){setMap(it)});
+    g.addEventListener('click',function(){setMap(it);if(mqM.matches)b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setMap(it);b.focus()}});
+  });
+  var curMap=null;
+  function setMap(it){
+    if(curMap===it)return;curMap=it;
+    mItems.forEach(function(m){var on=m===it;m.b.setAttribute('aria-expanded',String(on));m.body.hidden=!on;m.g.classList.toggle('on',on)});
+    if(!reduce&&it.body.animate)it.body.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
+  setMap(mItems[0]);
+
+  /* ============ LOTEOS ============ */
+  var host=$('loteos'),state={};
+  function msgFor(L,o,lot){
+    if(lot)return '¡Hola! Me interesa el lote '+lot+' de '+L.name+' ('+L.zona+'). ¿Me pasás más info y cuándo lo puedo ver?';
+    if(o)return '¡Hola! Me interesa '+L.name+' ('+L.zona+'): '+o.a.toLowerCase()+', '+fmt(o.price)+' de contado. ¿Me pasás más info y cuándo lo puedo ver?';
+    return '¡Hola! Me interesa un lote en '+L.name+' ('+L.zona+'). ¿Me pasás disponibilidad y cuándo lo puedo ver?';
+  }
+  LOTEOS.forEach(function(L,i){
+    var sec=H('section','lt wrap '+L.theme+(i%2?' flip':''));sec.id=L.id;sec.setAttribute('aria-labelledby','h-'+L.id);
+    var inn=H('div','lt-in');sec.appendChild(inn);
+    // foto
+    var fig=H('figure','lt-ph rv'),fr=H('div','lt-frame'),im=document.createElement('img');
+    im.src='img/'+L.img+'-800.webp';im.srcset='img/'+L.img+'-800.webp 800w, img/'+L.img+'-1600.webp 1600w';im.sizes='(max-width:760px) 100vw, 42vw';im.alt=L.alt;im.width=800;im.height=600;im.loading='lazy';
+    fr.appendChild(im);fig.appendChild(fr);fig.appendChild(H('figcaption',null,L.cap));inn.appendChild(fig);
+    // cuerpo
+    var body=H('div','lt-body');inn.appendChild(body);
+    var head=H('div','lt-head rv');
+    var z=H('p','lt-zone');z.appendChild(H('span','kicker-n','0'+(i+1)+' / 04'));z.appendChild(H('b',null,L.zona));head.appendChild(z);
+    var h=H('h2',null,L.name);h.id='h-'+L.id;head.appendChild(h);
+    head.appendChild(H('p','lt-lead',L.lead));body.appendChild(head);
+    var de=H('p','lt-desde rv');de.appendChild(H('span',null,'Desde'));var st=H('strong',null,fmt(L.desde));st.setAttribute('data-count',L.desde);st.setAttribute('data-pre','USD ');de.appendChild(st);de.appendChild(H('span',null,'de contado'));body.appendChild(de);
+    var dl=H('dl','lt-dl rv');L.dl.forEach(function(r){dl.appendChild(H('dt',null,r[0]));dl.appendChild(H('dd',null,r[1]))});body.appendChild(dl);
+    // opciones
+    var op=H('div','opts rv');op.setAttribute('role','group');op.setAttribute('aria-label','Opciones de '+L.name);
+    op.appendChild(H('p','opts-h',L.opts.length>1?'Elegí una opción para consultar':'Precio'));
+    var waBtn=H('a','btn',null);waBtn.target='_blank';waBtn.rel='noopener';
+    var st8={L:L,o:null,lot:null,wa:waBtn,btns:[]};state[L.id]=st8;
+    L.opts.forEach(function(o){
+      var b=H('button','opt');b.type='button';b.setAttribute('aria-pressed','false');
+      b.appendChild(H('span','a',o.a));b.appendChild(H('span','b',fmt(o.price)));
+      var planes=o.planes.length?o.planes.map(function(p){return 'USD '+num(p[0])+' + '+p[1]+' cuotas de USD '+num(p[2])}).join(' · o · '):'De contado';
+      b.appendChild(H('span','c',planes));
+      b.addEventListener('click',function(){st8.o=(st8.o===o?null:o);st8.lot=null;syncLt(st8,true)});
+      st8.btns.push([b,o]);op.appendChild(b);
     });
-    menu.appendChild(g);
+    if(L.opts.every(function(o){return !o.planes.length}))op.appendChild(H('p','planes-pend','Planes en cuotas: consultanos por WhatsApp.'));
+    if(L.extra)op.appendChild(H('p','planes-pend',L.extra));
+    body.appendChild(op);
+    // croquis
+    body.appendChild(buildCroq(L,st8));
+    // acciones
+    var acts=H('div','lt-acts rv'),c=H('a','btn ghost',null);
+    c.href=dir(L);c.target='_blank';c.rel='noopener';c.innerHTML='Cómo llegar <span class="arr" aria-hidden="true">↗</span>';
+    acts.appendChild(waBtn);acts.appendChild(c);body.appendChild(acts);
+    host.appendChild(sec);
+    syncLt(st8);
   });
-
-  var sel=lots[2], plazo=36, touched=false;
-  var ficha=$('ficha'), fichaHome=$('ficha-home'), sim=$('sim');
-  var fichaLi=document.createElement('li');fichaLi.className='ficha-li';
-
-  PLAZOS.forEach(function(p){
-    var b=document.createElement('button');b.type='button';b.textContent=p?p:'Contado';b.dataset.p=p;
-    if(p)b.setAttribute('aria-label',p+' cuotas');
-    b.addEventListener('click',function(){if(plazo===p)return;plazo=p;touched=true;render();listCuotas();announce()});
-    $('plazos').appendChild(b);
-  });
-  $('anticipo').addEventListener('input',function(){render(null,true)});
-  $('anticipo').addEventListener('change',function(){touched=true;listCuotas();announce();updateBar()});
-
-  function cuota(P,n){var r=TASA/100/12;return r?P*r/(1-Math.pow(1+r,-n)):P/n}
-  function calc(){var a=+$('anticipo').value,contado=plazo===0,ant=sel.price*a/100,c=contado?0:cuota(sel.price-ant,plazo);return {a:a,ant:ant,c:c,contado:contado,total:contado?sel.price:ant+c*plazo}}
-  function listCuotas(){var pa=+$('anticipo').value/100;lots.forEach(function(l){if(l.res)return;l.el.children[3].textContent=plazo===0?'Pago único':plazo+' × '+num(cuota(l.price*(1-pa),plazo))})}
-  function waMsg(k){
-    var base='¡Hola! Me interesa el lote '+sel.n+' en '+sel.loc+' ('+num(sel.m2)+' m², '+fmt(sel.price)+')';
-    return (k.contado?base+' para pagar de contado':base+': '+k.a+'% de anticipo ('+fmt(k.ant)+') y '+plazo+' cuotas de '+fmt(k.c))+'. ¿Me pasás más info y cuándo lo puedo ver?';
-  }
-  var shown=0,raf=0,cuotaEl=$('o-cuota');
-  function setCuota(v){cancelAnimationFrame(raf);shown=v;cuotaEl.textContent=fmt(v)}
-  function tween(to){
-    cancelAnimationFrame(raf);var from=shown,t0=performance.now(),d=480;
-    if(reduce||Math.abs(to-from)<1){setCuota(to);return}
-    (function step(t){var p=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;cuotaEl.textContent=fmt(shown);if(p<1)raf=requestAnimationFrame(step);else shown=to})(t0);
+  var last=null;
+  function syncLt(s,user){
+    s.btns.forEach(function(x){x[0].setAttribute('aria-pressed',String(x[1]===s.o))});
+    s.wa.innerHTML='';s.wa.appendChild(document.createTextNode(s.lot?'Consultar por el lote '+s.lot+' ':'Consultar por '+(s.o?'esta opción ':s.L.name+' ')));
+    var ar=H('span','arr','→');ar.setAttribute('aria-hidden','true');s.wa.appendChild(ar);
+    s.wa.href=wa(msgFor(s.L,s.o,s.lot));
+    if(s.pick){
+      s.pick.t.textContent=s.lot?('Lote '+s.lot+' · '+(s.lot===30?'2.940 m² · USD 28.000':'2.000 m² · USD 24.000')+' de contado'):'Tocá un lote dorado para consultarlo.';
+      s.lots.forEach(function(g){g.classList.toggle('sel',+g.dataset.n===s.lot);if(g.dataset.av)g.setAttribute('aria-pressed',String(+g.dataset.n===s.lot))});
+    }
+    if(user){last=s;updateBar()}
   }
 
-  function pick(l,user,fromLoc){
-    var changed=l!==sel;sel=l;
-    if(user||fromLoc){touched=true;try{history.replaceState(null,'','#lote-'+l.n)}catch(e){}}
-    render(changed?'lot':null);
-    if(user){announce();if(mqM.matches)requestAnimationFrame(function(){l.el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})}
-  }
-  function render(kind,instant){
-    var k=calc();
-    lots.forEach(function(l){l.el.setAttribute('aria-current',String(l===sel))});
-    $('f-title').textContent='Lote '+sel.n+', '+sel.loc;
-    $('f-sub').textContent=sel.zona;
-    $('f-price').textContent=fmt(sel.price);
-    $('f-m2').textContent=num(sel.m2)+' m²';
-    $('f-dim').textContent=sel.f+' × '+sel.l+' m';
-    $('f-pm2').textContent=fmt(sel.pm2);
-    $('f-esc').textContent=sel.esc;
-    if(kind==='lot')ficha.querySelectorAll('.swap').forEach(function(el,i){pop(el,{opacity:0,transform:'translateY(8px)'},360,i*50)});
-    var rng=$('anticipo');
-    rng.style.setProperty('--p',((k.a-30)/60*100)+'%');
-    rng.setAttribute('aria-valuetext',k.a+'%, '+fmt(k.ant));
-    $('o-ant').textContent=k.a+'% · '+fmt(k.ant);
-    sim.querySelector('.ant-row').hidden=k.contado;
-    $('cuota-l').textContent=k.contado?'Precio contado':'Cuota mensual';
-    var target=k.contado?sel.price:k.c;
-    if(instant)setCuota(target);else tween(target);
-    $('o-tot').textContent=k.contado?'Pagás el total al firmar el boleto.':'Anticipo '+fmt(k.ant)+' + '+plazo+' cuotas. Total: '+fmt(k.total)+'.';
-    [].forEach.call($('plazos').children,function(b){b.setAttribute('aria-pressed',String(+b.dataset.p===plazo))});
-    $('wa-lote').href=wa(waMsg(k));
-    placeFicha();updateBar();
-  }
-  // En celular la ficha se abre debajo del lote tocado; en pantallas grandes queda al costado.
-  function placeFicha(){
-    if(mqM.matches){
-      if(fichaLi.previousElementSibling!==sel.li||!fichaLi.isConnected){
-        fichaLi.appendChild(ficha);sel.li.after(fichaLi);
-        pop(fichaLi,{opacity:0,transform:'translateY(-10px)'},320);
+  /* croquis ilustrativos */
+  function buildCroq(L,s){
+    var wrap=H('div','croq rv'),hd=H('div','croq-h');
+    hd.appendChild(H('h3',null,'Croquis'));
+    if(L.croq==='vsj'){var lg=H('p','legend');lg.innerHTML='<span><i class="av"></i>Disponible</span><span><i class="na"></i>No disponible</span>';hd.appendChild(lg)}
+    wrap.appendChild(hd);
+    var svg=S('svg',{'class':'croq-svg',viewBox:'0 0 640 380',role:L.croq==='vsj'?'group':'img','aria-label':'Croquis ilustrativo de '+L.name});
+    var d=0;function bl(el){el.setAttribute('class',(el.getAttribute('class')||'')+' bld');el.style.setProperty('--d',d);d+=18;return el}
+    function street(x,y,w,h,label,vert){var g=S('g',{},svg);S('rect',{'class':'st',x:x,y:y,width:w,height:h},g);if(label){var t=S('text',{'class':'st-t',x:vert?x+h/2:x+w/2,y:vert?y+h/2:y+h/2+5,'text-anchor':'middle'},g);if(vert){t.setAttribute('x',x+w/2);t.setAttribute('y',y+h/2);t.setAttribute('transform','rotate(-90 '+(x+w/2)+' '+(y+h/2)+')');t.setAttribute('dy','5')}t.textContent=label}return g}
+    function note(x,y,txt,anchor){var t=S('text',{'class':'note',x:x,y:y,'text-anchor':anchor||'start'},svg);t.textContent=txt;return t}
+    function lotsRow(x0,y,n,w,h){for(var k=0;k<n;k++)bl(S('rect',{'class':'lotg',x:x0+k*w,y:y,width:w-3,height:h},svg))}
+    function park(x,y,w,h,label){var g=S('g',{},svg);S('rect',{'class':'park',x:x,y:y,width:w,height:h},g);for(var yy=y+14;yy<y+h-8;yy+=22)for(var xx=x+14+((yy/22)%2?11:0);xx<x+w-8;xx+=22)S('circle',{'class':'tree',cx:xx,cy:yy,r:5},g);var t=S('text',{'class':'park-t',x:x+w/2,y:y+h/2+6,'text-anchor':'middle'},g);t.textContent=label;t.setAttribute('style','paint-order:stroke;stroke:var(--panel);stroke-width:8px')}
+    if(L.croq==='pn'){
+      park(0,0,640,120,'Parque Norte');
+      street(0,120,640,44,'CALLE AYACUCHO');
+      lotsRow(24,178,19,31,104);
+      street(0,296,640,30,null);
+      note(624,356,'Av. Chacabuco a 200 m','end');
+      note(16,356,'Lotes de 300 m²');
+    }else if(L.croq==='ang'){
+      park(0,0,170,380,'Parque Norte');
+      street(170,0,40,380,null,true);
+      lotsRow(224,20,13,32,120);
+      street(210,150,430,40,'CALLE DE RIPIO ESTABILIZADO');
+      lotsRow(224,200,13,32,120);
+      note(624,356,'Callao y Chacabuco a 600 m','end');
+    }else if(L.croq==='yem'){
+      street(0,0,640,36,null);street(0,344,640,36,null);street(0,0,36,380,null,true);street(604,0,36,380,null,true);
+      lotsRow(52,52,18,31,120);
+      lotsRow(52,206,13,42,124);
+      note(320,24,'Moreno · Spinelli · Adolfo Calle · Dr. Pellegrini','middle');
+      note(52,196,'300 m²');note(52,364,'400 m²');
+    }else if(L.croq==='vsj'){
+      street(0,0,44,380,'EJÉRCITO DE LOS ANDES',true);
+      S('rect',{'class':'edge',x:52,y:8,width:582,height:364},svg);
+      street(52,172,582,36,'CALLE INTERNA');
+      var lab=S('text',{'class':'note',x:60,y:194},svg);
+      s.lots=[];
+      function lot(n,x,y,w,h){
+        var av=L.avail.indexOf(n)>-1,g=S('g',{'class':'lot'+(av?' av':''),'data-n':n},svg);
+        S('rect',{x:x,y:y,width:w,height:h},g);var t=S('text',{x:x+w/2,y:y+h/2+5},g);t.textContent=n;
+        if(av){g.dataset.av='1';g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed','false');g.setAttribute('aria-label','Lote '+n+', '+(n===30?'2.940':'2.000')+' m², disponible');
+          var go=function(){s.lot=(s.lot===n?null:n);s.o=null;syncLt(s,true)};
+          g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+        }else g.setAttribute('aria-hidden','true');
+        bl(g);s.lots.push(g);
       }
-    }else if(ficha.parentNode!==fichaHome){fichaHome.appendChild(ficha);fichaLi.remove()}
+      for(var k=1;k<=15;k++)lot(k,60+(k-1)*38,20,35,144);
+      for(k=16;k<=29;k++)lot(k,60+(k-16)*38,216,35,144);
+      lot(30,60+14*38,216,566-14*38+8,144);
+    }
+    wrap.appendChild(svg);
+    if(L.croq==='vsj'){
+      var pk=H('div','croq-pick'),pt=H('p');pt.setAttribute('aria-live','polite');pk.appendChild(pt);wrap.appendChild(pk);s.pick={t:pt};
+      wrap.appendChild(H('p','croq-fine','Esquema ilustrativo: muestra qué números están disponibles, no la forma ni la posición real de cada lote. Pedinos el plano oficial.'));
+    }else wrap.appendChild(H('p','croq-fine','Esquema ilustrativo para ubicarte. No muestra la cantidad, la forma ni la disponibilidad real de los lotes. Pedinos el plano oficial.'));
+    s.svg=svg;
+    return wrap;
   }
-  onMq(mqM,function(){placeFicha();updateBar()});
 
-  var at;
-  function announce(){clearTimeout(at);at=setTimeout(function(){var k=calc();$('sim-status').textContent='Lote '+sel.n+' en '+sel.loc+': '+(k.contado?'precio contado '+fmt(sel.price):plazo+' cuotas de '+fmt(k.c))},600)}
-
-  // barra de WhatsApp en celular
-  var heroOut=false,waVis=false,endVis=false,bar=$('mbar');
+  /* ============ barra de WhatsApp en celular ============ */
+  var heroOut=false,endVis=false,bar=$('mbar');
   function updateBar(){
-    var k=calc();
-    $('mbar-t').textContent=touched?'Lote '+sel.n+' · '+sel.loc+' · '+(k.contado?fmt(sel.price)+' contado':plazo+' × '+fmt(k.c)):'¿Te interesa algún lote? Escribinos.';
-    $('mbar-a').textContent=touched?'Consultar':'WhatsApp';
-    $('mbar-a').href=touched?wa(waMsg(k)):wa(GENERAL);
-    var show=mqM.matches&&heroOut&&!waVis&&!endVis;
+    var s=last;
+    $('mbar-t').textContent=s?(s.L.name+(s.lot?' · lote '+s.lot:s.o?' · '+s.o.a:'')):'¿Te interesa algún lote? Escribinos.';
+    $('mbar-a').textContent=s?'Consultar':'WhatsApp';
+    $('mbar-a').href=s?wa(msgFor(s.L,s.o,s.lot)):wa(GENERAL);
+    var show=mqM.matches&&heroOut&&!endVis;
     bar.classList.toggle('show',show);bar.inert=!show;bar.setAttribute('aria-hidden',String(!show));
   }
+  onMq(mqM,updateBar);
 
-  var m=location.hash.match(/^#lote-(\d+)$/);
-  if(m){var hl=lots[+m[1]-1];if(hl&&!hl.res){sel=hl;touched=true}}
-  render(null,true);listCuotas();
-  if(m)requestAnimationFrame(function(){sel.el.scrollIntoView({block:'center'})});
-
-  // ---------- Cómo se compra: fila que se arrastra ----------
+  /* ============ Cómo se compra: fila que se arrastra ============ */
   var row=$('how-row'),barI=$('how-bar'),prev=$('how-prev'),next=$('how-next');
   function prog(){var max=row.scrollWidth-row.clientWidth;var p=max>0?row.scrollLeft/max:1;barI.style.transform='scaleX('+(0.2+0.8*p)+')';prev.disabled=row.scrollLeft<4;next.disabled=row.scrollLeft>max-4}
   row.addEventListener('scroll',prog,{passive:true});window.addEventListener('resize',prog);prog();
-  function step(dir){row.scrollBy({left:dir*312,behavior:reduce?'auto':'smooth'})}
+  function step(dir){row.scrollBy({left:dir*332,behavior:reduce?'auto':'smooth'})}
   prev.addEventListener('click',function(){step(-1)});next.addEventListener('click',function(){step(1)});
   row.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
   var dx=null,sl=0;
@@ -713,25 +748,34 @@ figure img{width:100%;height:auto}
   function endDrag(){if(dx===null)return;dx=null;row.classList.remove('drag')}
   row.addEventListener('pointerup',endDrag);row.addEventListener('pointercancel',endDrag);
 
-  // ---------- localidad activa al scrollear, entradas, barra ----------
+  /* ============ entradas, conteos, dibujos ============ */
+  function countUp(el){
+    var to=+el.dataset.count,pre=el.dataset.pre||'';
+    if(reduce||to===0){el.textContent=pre+num(to);return}
+    var t0=performance.now(),d=1400;
+    (function f(t){var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,4);el.textContent=pre+num(to*e);if(p<1)requestAnimationFrame(f)})(t0);
+  }
   if('IntersectionObserver' in window){
-    var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&Date.now()-manual>1500){var r=locRows[+e.target.dataset.i];if(r)setLoc(r)}})},{rootMargin:'-48% 0px -48% 0px'});
-    locRows.forEach(function(r){r.b.dataset.i=r.i;lio.observe(r.b)});
-    var bio=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.target.id==='inicio')heroOut=!e.isIntersecting;else if(e.target.id==='wa-lote')waVis=e.isIntersecting;else endVis=e.isIntersecting;
-    });updateBar()});
-    [$('inicio'),$('wa-lote'),$('contacto'),document.querySelector('.foot')].forEach(function(el){bio.observe(el)});
+    var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.id==='inicio')heroOut=!e.isIntersecting;else endVis=e.isIntersecting});updateBar()});
+    [$('inicio'),$('contacto'),document.querySelector('.foot')].forEach(function(el){bio.observe(el)});
+    var once=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;once.unobserve(el);
+      if(el.dataset.count!=null)countUp(el);else el.classList.add('in')})},{rootMargin:'0px 0px -15% 0px'});
+    [$('map-svg')].concat([].slice.call(document.querySelectorAll('.croq-svg,[data-count]'))).forEach(function(el){
+      if(el.dataset.count!=null&&!reduce)el.textContent=(el.dataset.pre||'')+'0';
+      once.observe(el);
+    });
     if(!reduce){
-      var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.remove('pre');rv.unobserve(el);setTimeout(function(){el.style.transitionDelay=''},1500)}})},{rootMargin:'0px 0px -8% 0px'});
+      var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.remove('pre');rv.unobserve(el);setTimeout(function(){el.style.transitionDelay=''},1600)}})},{rootMargin:'0px 0px -8% 0px'});
       var vh=innerHeight;
       document.querySelectorAll('.rv').forEach(function(el){
         if(el.getBoundingClientRect().top>vh*.9){
           var sibs=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv')});
-          el.style.transitionDelay=Math.min(sibs.indexOf(el)*80,400)+'ms';el.classList.add('pre');rv.observe(el);
+          el.style.transitionDelay=Math.min(sibs.indexOf(el)*90,450)+'ms';el.classList.add('pre');rv.observe(el);
         }
       });
     }
-  }
+  }else{document.querySelectorAll('.map-svg,.croq-svg').forEach(function(el){el.classList.add('in')})}
+  if(location.hash&&$(location.hash.slice(1)))requestAnimationFrame(function(){$(location.hash.slice(1)).scrollIntoView()});
 })();
 </script>
 

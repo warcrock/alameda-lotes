@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,14 +7,15 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Alameda">
 <meta property="og:title" content="Alameda · Lotes en San Rafael, Mendoza">
-<meta property="og:description" content="Cuatro loteos en San Rafael, Mendoza. De contado o en cuotas fijas en dólares, desde USD 11.000.">
+<meta property="og:description" content="Loteos y fincas en San Rafael, Mendoza. De contado o en cuotas fijas en dólares.">
 <meta property="og:url" content="https://warcrock.github.io/alameda-lotes/">
 <link rel="canonical" href="https://warcrock.github.io/alameda-lotes/">
 <meta property="og:image" content="https://warcrock.github.io/alameda-lotes/img/alamos.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>Alameda Lotes San Rafael</title>
-<meta name="description" content="Cuatro loteos en San Rafael, Mendoza: Parque Norte, Tierras de Angélica, Villa San José y Campos de Yemina. Desde USD 11.000.">
+<meta name="description" content="Terrenos y lotes en venta en San Rafael, Mendoza: loteos en el centro, Las Paredes, Rama Caída y El Cerrito, y fincas. Con mapa, croquis, precios y financiación en cuotas fijas en dólares.">
 <meta name="theme-color" content="#16211A">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -115,19 +116,27 @@ button{font:inherit;color:inherit}
 .map-svg{width:100%;height:auto;display:block;overflow:visible}
 .map-svg .grid-l{stroke:var(--on-night);stroke-opacity:.06;stroke-width:1}
 .map-svg .ring{fill:none;stroke:var(--gold);stroke-opacity:.45;stroke-width:1.5}
-.map-svg .ring-t{fill:var(--on-night-muted);font:500 15px var(--font)}
+.map-svg .ring-t{fill:var(--on-night-muted);font:500 21px var(--font)}
 .map-svg .ray{fill:none;stroke:var(--gold);stroke-width:2;stroke-opacity:.8}
 .map-svg .ctr{fill:var(--on-night)}
-.map-svg .ctr-t{fill:var(--on-night);font:500 17px var(--font)}
+.map-svg .ray{stroke-opacity:.5}
+.map-svg .ctr-t{fill:var(--on-night);font:500 23px var(--font)}
 .map-svg .pt{cursor:pointer;outline:none}
 .map-svg .pt .dot{fill:var(--gold);stroke:var(--night);stroke-width:3;transition:r .3s var(--ease)}
 .map-svg .pt .halo{fill:var(--gold);opacity:0;transform-box:fill-box;transform-origin:center}
-.map-svg .pt .lbl{fill:var(--on-night);font:500 21px var(--font);letter-spacing:-.01em;paint-order:stroke;stroke:var(--night);stroke-width:6px;stroke-linejoin:round}
-.map-svg .pt .km{fill:var(--on-night-muted);font:400 15px var(--font);paint-order:stroke;stroke:var(--night);stroke-width:5px}
-.map-svg .pt.on .dot{r:13}
+.map-svg .pt .lbl{fill:var(--on-night);font:500 30px var(--font);opacity:0;transition:opacity .25s;letter-spacing:-.01em;paint-order:stroke;stroke:var(--night);stroke-width:6px;stroke-linejoin:round}
+.map-svg .pt .km{fill:var(--on-night-muted);font:400 21px var(--font);opacity:0;transition:opacity .25s;paint-order:stroke;stroke:var(--night);stroke-width:5px}
+.map-svg .pt.on .dot{r:19}
+.map-svg .pt.on .lbl,.map-svg .pt.on .km{opacity:1}
+@media (hover:hover){.map-svg .pt:hover .lbl,.map-svg .pt:hover .km{opacity:1}}
+.map-svg .pt .dn{fill:var(--gold-ink);font:600 17px var(--font);pointer-events:none;font-variant-numeric:tabular-nums}
+.map-svg .pt.ap .dot{fill:var(--night);stroke:var(--gold);stroke-dasharray:5 4}
+.map-svg .pt.ap .dn{fill:var(--gold)}
+.map-svg .pt.ap.on .dot{fill:var(--gold);stroke-dasharray:none}
+.map-svg .pt.ap.on .dn{fill:var(--gold-ink)}
 .map-svg .pt.on .lbl{fill:var(--gold)}
 .map-svg .pt:focus-visible .dot{stroke:var(--on-night);stroke-width:3}
-.map-svg .misc{fill:var(--on-night-muted);font:400 14px var(--font)}
+.map-svg .misc{fill:var(--on-night-muted);font:400 19px var(--font)}
 .map-svg .misc-l{stroke:var(--on-night-muted);stroke-width:1.5}
 .map-note{font-size:var(--step-small);color:var(--soft);margin-top:12px}
 .map-list{grid-column:9 / span 4;position:sticky;top:24px;display:flex;flex-direction:column}
@@ -158,7 +167,7 @@ button{font:inherit;color:inherit}
 .lt-head{display:flex;flex-direction:column;gap:14px}
 .lt-head h2{font-size:var(--step-head)}
 .lt-zone{font-size:var(--step-small);color:var(--soft);display:flex;gap:10px;align-items:center}
-.lt-zone b{font-weight:500;color:var(--fg);background:var(--panel);padding:4px 10px}
+.lt-zone b{font-weight:500;color:var(--fg);background:var(--panel);padding:6px 12px}
 .lt-lead{font-size:var(--step-lead);line-height:1.3;max-width:34ch}
 .lt-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:var(--step-small);padding-block:20px;border-block:1px solid var(--line)}
 .lt-dl dt{color:var(--soft)}
@@ -177,6 +186,46 @@ button{font:inherit;color:inherit}
 @media (hover:hover){.opt:not([aria-pressed="true"]):hover{background:var(--line)}}
 .planes-pend{font-size:var(--step-small);color:var(--soft)}
 .lt-acts{display:flex;flex-wrap:wrap;gap:10px}
+.own{background:var(--gold);color:var(--gold-ink);font-weight:500;padding:6px 12px}
+.croq-svg .note.ing{font-size:13px}
+
+/* ---------- más loteos (tarjetas) ---------- */
+.more{padding-block:var(--gap)}
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
+.lc{display:flex;flex-direction:column;gap:18px;padding:28px 24px;background:var(--panel);scroll-margin-top:24px}
+.lc h3{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem)}
+.lc-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lc-price span{font-size:var(--step-small);color:var(--soft)}
+.lc-price strong{font-size:clamp(2rem,1.6rem + 1.6vw,3rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.lc-lead{color:var(--soft)}
+.lc-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:var(--step-small);padding-block:16px;border-block:1px solid var(--line)}
+.lc-dl dt{color:var(--soft)}
+.lc-opts{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+.lc-opt{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;align-items:baseline;padding:14px 16px;background:var(--bg);text-decoration:none;transition:background-color .2s,color .2s}
+.lc-opt .a{font-weight:500}
+.lc-opt .b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lc-opt .c{grid-column:1 / -1;grid-row:2;font-size:var(--step-small);color:var(--soft)}
+.lc-opt .arr{grid-column:3;grid-row:1;transition:transform .3s var(--ease)}
+@media (hover:hover){.lc-opt:hover{background:var(--gold);color:var(--gold-ink)}.lc-opt:hover .c{color:var(--gold-ink)}.lc-opt:hover .arr{transform:translateX(4px)}}
+.lc-acts{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lc-fine{font-size:var(--step-small);color:var(--soft)}
+
+/* ---------- fincas ---------- */
+.fincas{padding-block:var(--gap)}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.fc{display:flex;flex-direction:column;gap:14px;padding:28px 24px;background:var(--panel);scroll-margin-top:24px}
+.fc-ha{display:flex;align-items:baseline;gap:10px;color:var(--gold)}
+.fc-ha strong{font-size:clamp(3rem,2.4rem + 2.4vw,4.5rem);font-weight:500;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.fc-ha span{font-size:var(--step-small)}
+.fc h3{font-size:clamp(1.5rem,1.3rem + 1vw,2rem)}
+.fc-zone{font-size:var(--step-small);color:var(--soft)}
+.fc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.fc-price strong{display:block;font-size:var(--step-lead);font-weight:500;font-variant-numeric:tabular-nums}
+.fc-price span{font-size:var(--step-small);color:var(--soft)}
+.fichas-nav{grid-column:1 / -1;font-size:var(--step-small)}
+.fichas-nav > p{font-weight:500;margin-bottom:8px}
+.fichas{display:flex;flex-wrap:wrap;gap:4px 18px}
+.fichas a{display:inline-block;padding-block:6px}
 
 /* croquis */
 .croq{display:flex;flex-direction:column;gap:12px}
@@ -367,6 +416,8 @@ button{font:inherit;color:inherit}
   .mbar .btn{min-height:44px;font-size:var(--step-small);padding:0 1rem;flex:none}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://warcrock.github.io/alameda-lotes/#agencia","name":"Alameda","url":"https://warcrock.github.io/alameda-lotes/","telephone":"+54 9 260 449-8700","image":"https://warcrock.github.io/alameda-lotes/img/alamos.jpg","logo":"https://warcrock.github.io/alameda-lotes/logo/alameda-isotipo.svg","address":{"@type":"PostalAddress","addressLocality":"San Rafael","addressRegion":"Mendoza","addressCountry":"AR"},"areaServed":{"@type":"City","name":"San Rafael, Mendoza"}},{"@type":"WebSite","@id":"https://warcrock.github.io/alameda-lotes/#web","url":"https://warcrock.github.io/alameda-lotes/","name":"Alameda","inLanguage":"es-AR","publisher":{"@id":"https://warcrock.github.io/alameda-lotes/#agencia"}},{"@type":"ItemList","name":"Terrenos y fincas en venta en San Rafael, Mendoza","numberOfItems":19,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://warcrock.github.io/alameda-lotes/lotes/los-tres-vientos/","item":{"@type":"RealEstateListing","name":"Los Tres Vientos","url":"https://warcrock.github.io/alameda-lotes/lotes/los-tres-vientos/"}},{"@type":"ListItem","position":2,"url":"https://warcrock.github.io/alameda-lotes/lotes/el-toledano/","item":{"@type":"RealEstateListing","name":"El Toledano","url":"https://warcrock.github.io/alameda-lotes/lotes/el-toledano/","offers":{"@type":"Offer","price":22000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/el-toledano/"}}},{"@type":"ListItem","position":3,"url":"https://warcrock.github.io/alameda-lotes/lotes/parque-norte/","item":{"@type":"RealEstateListing","name":"Parque Norte","url":"https://warcrock.github.io/alameda-lotes/lotes/parque-norte/","offers":{"@type":"Offer","price":18000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/parque-norte/"}}},{"@type":"ListItem","position":4,"url":"https://warcrock.github.io/alameda-lotes/lotes/tierras-de-angelica/","item":{"@type":"RealEstateListing","name":"Tierras de Angélica","url":"https://warcrock.github.io/alameda-lotes/lotes/tierras-de-angelica/","offers":{"@type":"Offer","price":15000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/tierras-de-angelica/"}}},{"@type":"ListItem","position":5,"url":"https://warcrock.github.io/alameda-lotes/lotes/villa-san-jose/","item":{"@type":"RealEstateListing","name":"Villa San José","url":"https://warcrock.github.io/alameda-lotes/lotes/villa-san-jose/","offers":{"@type":"Offer","price":24000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/villa-san-jose/"}}},{"@type":"ListItem","position":6,"url":"https://warcrock.github.io/alameda-lotes/lotes/campos-de-yemina/","item":{"@type":"RealEstateListing","name":"Campos de Yemina","url":"https://warcrock.github.io/alameda-lotes/lotes/campos-de-yemina/","offers":{"@type":"Offer","price":11000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/campos-de-yemina/"}}},{"@type":"ListItem","position":7,"url":"https://warcrock.github.io/alameda-lotes/lotes/aires-de-vendimia/","item":{"@type":"RealEstateListing","name":"Aires de Vendimia","url":"https://warcrock.github.io/alameda-lotes/lotes/aires-de-vendimia/","offers":{"@type":"Offer","price":7500,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/aires-de-vendimia/"}}},{"@type":"ListItem","position":8,"url":"https://warcrock.github.io/alameda-lotes/lotes/franchetti/","item":{"@type":"RealEstateListing","name":"Franchetti","url":"https://warcrock.github.io/alameda-lotes/lotes/franchetti/","offers":{"@type":"Offer","price":26000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/franchetti/"}}},{"@type":"ListItem","position":9,"url":"https://warcrock.github.io/alameda-lotes/lotes/rawson/","item":{"@type":"RealEstateListing","name":"Lotes en Rawson","url":"https://warcrock.github.io/alameda-lotes/lotes/rawson/","offers":{"@type":"Offer","price":21000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/rawson/"}}},{"@type":"ListItem","position":10,"url":"https://warcrock.github.io/alameda-lotes/lotes/complejo-espinello/","item":{"@type":"RealEstateListing","name":"Complejo Espinello","url":"https://warcrock.github.io/alameda-lotes/lotes/complejo-espinello/","offers":{"@type":"Offer","price":13000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/complejo-espinello/"}}},{"@type":"ListItem","position":11,"url":"https://warcrock.github.io/alameda-lotes/lotes/club-de-campo-san-jorge/","item":{"@type":"RealEstateListing","name":"Club de Campo San Jorge","url":"https://warcrock.github.io/alameda-lotes/lotes/club-de-campo-san-jorge/","offers":{"@type":"Offer","price":18000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/club-de-campo-san-jorge/"}}},{"@type":"ListItem","position":12,"url":"https://warcrock.github.io/alameda-lotes/lotes/daudet/","item":{"@type":"RealEstateListing","name":"Lote en Daudet","url":"https://warcrock.github.io/alameda-lotes/lotes/daudet/","offers":{"@type":"Offer","price":18000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/lotes/daudet/"}}},{"@type":"ListItem","position":13,"url":"https://warcrock.github.io/alameda-lotes/fincas/finca-goudge/","item":{"@type":"RealEstateListing","name":"Finca Goudge","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-goudge/","offers":{"@type":"Offer","price":23000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-goudge/"}}},{"@type":"ListItem","position":14,"url":"https://warcrock.github.io/alameda-lotes/fincas/finca-salto-de-las-rosas/","item":{"@type":"RealEstateListing","name":"Finca Salto de las Rosas","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-salto-de-las-rosas/","offers":{"@type":"Offer","price":350000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-salto-de-las-rosas/"}}},{"@type":"ListItem","position":15,"url":"https://warcrock.github.io/alameda-lotes/fincas/finca-pedro-vargas/","item":{"@type":"RealEstateListing","name":"Finca Pedro Vargas","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-pedro-vargas/","offers":{"@type":"Offer","price":120000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-pedro-vargas/"}}},{"@type":"ListItem","position":16,"url":"https://warcrock.github.io/alameda-lotes/fincas/finca-cuadro-benegas/","item":{"@type":"RealEstateListing","name":"Finca Cuadro Benegas","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-cuadro-benegas/","offers":{"@type":"Offer","price":275000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-cuadro-benegas/"}}},{"@type":"ListItem","position":17,"url":"https://warcrock.github.io/alameda-lotes/fincas/finca-cerro-negro/","item":{"@type":"RealEstateListing","name":"Finca Cerro Negro","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-cerro-negro/","offers":{"@type":"Offer","price":160000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-cerro-negro/"}}},{"@type":"ListItem","position":18,"url":"https://warcrock.github.io/alameda-lotes/fincas/finca-calle-larga/","item":{"@type":"RealEstateListing","name":"Finca Calle Larga","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-calle-larga/","offers":{"@type":"Offer","price":110000,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-calle-larga/"}}},{"@type":"ListItem","position":19,"url":"https://warcrock.github.io/alameda-lotes/fincas/finca-la-carolina/","item":{"@type":"RealEstateListing","name":"Finca La Carolina","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-la-carolina/","offers":{"@type":"Offer","price":287500,"priceCurrency":"USD","url":"https://warcrock.github.io/alameda-lotes/fincas/finca-la-carolina/"}}}]}]}</script>
+
 </head>
 <body>
 
@@ -378,13 +429,13 @@ button{font:inherit;color:inherit}
   <div class="hero-ph"><img src="img/alamos-1600.webp" srcset="img/alamos-800.webp 800w, img/alamos-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high"></div>
   <nav class="nav" aria-label="Principal">
     <a class="wordmark" href="#inicio" aria-label="Alameda, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#EDEDE8" d="M17 56C11 47 11 37 17 27c6 10 6 20 0 29Z"/><path fill="#E6A817" d="M32 56c-7-11-7-25 0-39 7 14 7 28 0 39Z"/><path fill="#EDEDE8" d="M47 56c-7-12-7-31 0-47 7 16 7 35 0 47Z"/></svg>Alameda</a>
-    <div class="nav-l"><a href="#mapa">Mapa</a><a href="#loteos">Loteos</a><a href="#como">Cómo se compra</a><a href="#preguntas">Preguntas</a></div>
+    <div class="nav-l"><a href="#mapa">Mapa</a><a href="#loteos">Loteos</a><a href="#fincas">Fincas</a><a href="#como">Cómo se compra</a><a href="#preguntas">Preguntas</a></div>
     <a class="btn wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
   <div class="hero-in">
     <h1><span class="line"><span>Lotes en</span></span> <span class="line"><span>San Rafael</span></span></h1>
     <div class="sub">
-      <p>Cuatro loteos en el centro, Rama Caída y El Cerrito. Desde USD&nbsp;<span data-k="desde">11.000</span>.</p>
+      <p><span data-k="nl">12</span> loteos en el centro, Las Paredes, Rama Caída y El Cerrito, y <span data-k="nf">7</span> fincas. Desde USD&nbsp;<span data-k="desde">7.500</span>.</p>
       <div class="acts"><a class="btn" href="#loteos">Ver los loteos <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="#mapa">Ver el mapa</a></div>
     </div>
   </div>
@@ -394,38 +445,48 @@ button{font:inherit;color:inherit}
 <section class="mapa wrap t-night" id="mapa" aria-labelledby="map-t">
   <div class="sec-h">
     <h2 id="map-t" class="rv">Dónde están</h2>
-    <p class="rv">Los cuatro loteos quedan a menos de 10 km de la plaza central. Tocá uno para ver cómo llegar.</p>
+    <p class="rv">Todos quedan a menos de 15 km de la plaza central. Tocá un número para ver cuál es y cómo llegar.</p>
   </div>
   <div class="map-in">
     <figure class="map-fig">
-      <svg class="map-svg" id="map-svg" viewBox="0 40 720 940" role="group" aria-label="Mapa de San Rafael con los cuatro loteos">
+      <svg class="map-svg" id="map-svg" viewBox="-330 60 1150 1290" role="group" aria-label="Mapa de San Rafael con los loteos">
         <defs>
-          <pattern id="fincas" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path class="grid-l" d="M0 0H46M0 0V46"/></pattern>
-          <clipPath id="mclip"><rect x="0" y="40" width="720" height="940"/></clipPath>
+          <pattern id="map-grid" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path class="grid-l" d="M0 0H46M0 0V46"/></pattern>
+          <clipPath id="mclip"><rect x="-330" y="60" width="1150" height="1290"/></clipPath>
         </defs>
         <g clip-path="url(#mclip)">
-          <rect x="0" y="40" width="720" height="940" fill="url(#fincas)"/>
+          <rect x="-330" y="60" width="1150" height="1290" fill="url(#map-grid)"/>
           <circle class="ring draw" style="--d:0" cx="319.4" cy="486.7" r="100" pathLength="1"/>
           <circle class="ring draw" style="--d:150" cx="319.4" cy="486.7" r="250" pathLength="1"/>
           <circle class="ring draw" style="--d:300" cx="319.4" cy="486.7" r="500" pathLength="1"/>
           <text class="ring-t pop" style="--d:900" x="392" y="410">2 km</text>
           <text class="ring-t pop" style="--d:1000" x="500" y="306">5 km</text>
           <text class="ring-t pop" style="--d:1100" x="672" y="850">10 km</text>
+          <circle class="ring draw" style="--d:450" cx="319.4" cy="486.7" r="750" pathLength="1"/>
+          <text class="ring-t pop" style="--d:1150" x="700" y="1150">15 km</text>
         </g>
         <g id="rays"></g>
         <circle class="ctr pop" style="--d:200" cx="319.4" cy="486.7" r="7"/>
         <text class="ctr-t pop" style="--d:300" x="304" y="492" text-anchor="end">Plaza central</text>
         <g id="pts"></g>
-        <g class="pop" style="--d:1200"><path class="misc-l" d="M60 118V78M52 90l8-12 8 12" fill="none"/><text class="misc" x="60" y="140" text-anchor="middle">N</text></g>
-        <g class="pop" style="--d:1250"><path class="misc-l" d="M30 952H80M30 946v12M80 946v12"/><text class="misc" x="92" y="957">1 km</text></g>
+        <g class="pop" style="--d:1200"><path class="misc-l" d="M-280 150V100M-290 114l10-14 10 14" fill="none"/><text class="misc" x="-280" y="178" text-anchor="middle">N</text></g>
+        <g class="pop" style="--d:1250"><path class="misc-l" d="M-290 1310H-40M-290 1302v16M-40 1302v16"/><text class="misc" x="-24" y="1316">5 km</text></g>
       </svg>
-      <figcaption class="map-note">Ubicaciones reales; las distancias son en línea recta desde la plaza central.</figcaption>
+      <figcaption class="map-note">Distancias en línea recta desde la plaza central. Los puntos con borde punteado tienen ubicación aproximada.</figcaption>
     </figure>
     <div class="map-list" id="map-list"></div>
   </div>
 </section>
 
 <div id="loteos"></div>
+
+<section class="fincas wrap t-night" id="fincas" aria-labelledby="fincas-t">
+  <div class="sec-h">
+    <h2 id="fincas-t" class="rv">Fincas</h2>
+    <p class="rv">Para producir, invertir o desarrollar. Con agua de riego y luz en la puerta.</p>
+  </div>
+  <div class="fc-grid" id="fincas-grid"></div>
+</section>
 <noscript><p class="wrap" style="padding-block:40px">Para ver los loteos y sus precios, activá JavaScript o escribinos por WhatsApp al +54 9 260 449-8700.</p></noscript>
 
 <section class="pago wrap t-gold" id="pago" aria-labelledby="pago-t">
@@ -434,8 +495,8 @@ button{font:inherit;color:inherit}
     <p class="rv" style="color:var(--soft)">De contado al firmar el boleto, o con un plan en cuotas fijas en dólares. Cada loteo tiene sus propios planes.</p>
   </div>
   <ul class="pago-row">
-    <li class="rv"><strong><span data-count="11000" data-pre="USD ">USD 11.000</span></strong><span>El lote más accesible, en Campos de Yemina.</span></li>
-    <li class="rv"><strong><span data-count="4">4</span></strong><span>Loteos para elegir, del centro de la ciudad a Rama Caída.</span></li>
+    <li class="rv"><strong><span id="pago-min" data-count="7500" data-pre="USD ">USD 7.500</span></strong><span id="pago-min-t">El lote más accesible.</span></li>
+    <li class="rv"><strong><span id="pago-n" data-count="12">12</span></strong><span>Loteos para elegir, del centro de la ciudad a Rama Caída.</span></li>
     <li class="rv"><strong><span data-count="0">0</span></strong><span>Bancos y recibos de sueldo: los planes son directos.</span></li>
   </ul>
 </section>
@@ -452,7 +513,7 @@ button{font:inherit;color:inherit}
     <li><span class="n" aria-hidden="true">03</span><h3>Cuando lo elegís, lo reservás</h3><p>Con una seña, el lote queda apartado mientras se prepara el boleto.</p><figure><img src="img/bosque-800.webp" alt="Bosque de álamos sin hojas en invierno" width="800" height="600" loading="lazy"></figure></li>
     <li><span class="n" aria-hidden="true">04</span><h3>Firmás el boleto</h3><p>Ante escribano. Ahí pagás el total o el anticipo del plan.</p><figure><img src="img/plaza-25-800.webp" alt="Sendero de una plaza arbolada con un monumento blanco" width="800" height="531" loading="lazy"></figure></li>
     <li><span class="n" aria-hidden="true">05</span><h3>Mes a mes, pagás las cuotas</h3><p>Fijas y en dólares, según el plan del loteo.</p><figure><img src="img/atuel-800.webp" alt="El río Atuel corriendo por el cañón" width="800" height="600" loading="lazy"></figure></li>
-    <li><span class="n" aria-hidden="true">06</span><h3>Y al final, es tuyo</h3><p>La escritura llega en el plazo de cada loteo: inmediata, a 6 meses o a 36 meses.</p><figure><img src="img/valle-grande-rocas-800.webp" alt="Paredes de roca roja sobre la vegetación de Valle Grande" width="800" height="600" loading="lazy"></figure></li>
+    <li><span class="n" aria-hidden="true">06</span><h3>Y al final, es tuyo</h3><p>La escritura llega en el plazo de cada loteo: desde inmediata hasta 36 meses.</p><figure><img src="img/valle-grande-rocas-800.webp" alt="Paredes de roca roja sobre la vegetación de Valle Grande" width="800" height="600" loading="lazy"></figure></li>
   </ol>
 </section>
 
@@ -464,13 +525,13 @@ button{font:inherit;color:inherit}
       <div class="rv"><a class="btn wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener">Escribinos <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="qs">
-      <details class="q rv"><summary>¿Los lotes tienen escritura?<span class="plus" aria-hidden="true"></span></summary><p class="a">Depende del loteo. Tierras de Angélica y algunos lotes de Campos de Yemina tienen escritura inmediata. Villa San José y la preventa de Campos de Yemina, a 6 meses. Parque Norte, a 36 meses. Mientras tanto, firmás el boleto de compraventa ante escribano.</p></details>
-      <details class="q rv"><summary>¿Qué servicios tienen?<span class="plus" aria-hidden="true"></span></summary><p class="a">Todos tienen luz y agua. Parque Norte suma cloacas, cordones, acequias y alumbrado. En Tierras de Angélica y Campos de Yemina no hay cloaca: se recomienda pozo séptico o biodigestor, que es más económico y ecológico.</p></details>
+      <details class="q rv"><summary>¿Los lotes tienen escritura?<span class="plus" aria-hidden="true"></span></summary><p class="a">Depende del loteo. Tierras de Angélica, Franchetti, Daudet, los frentistas de El Toledano y algunos lotes de Campos de Yemina y Aires de Vendimia tienen escritura inmediata. En el resto, el plazo va de 2 a 36 meses y figura en cada loteo. Mientras tanto, firmás el boleto de compraventa ante escribano.</p></details>
+      <details class="q rv"><summary>¿Qué servicios tienen?<span class="plus" aria-hidden="true"></span></summary><p class="a">Todos tienen luz y agua, o las tienen en obra. Parque Norte suma cloacas y prefactibilidad de gas natural. Donde no hay cloaca se recomienda pozo séptico o biodigestor, que es más económico y ecológico. El detalle está en cada loteo.</p></details>
       <details class="q rv"><summary>¿Cuándo puedo empezar a construir?<span class="plus" aria-hidden="true"></span></summary><p class="a">En Tierras de Angélica, con el anticipo ya tenés la posesión. En Parque Norte la posesión es a 24 meses. En el resto, te contamos el plazo de cada lote. El permiso de obra lo da la Municipalidad de San Rafael.</p></details>
       <details class="q rv"><summary>¿Por qué en dólares?<span class="plus" aria-hidden="true"></span></summary><p class="a">Porque la tierra se valúa en dólares. Las cuotas son fijas, así sabés desde el primer día cuánto vas a pagar.</p></details>
       <details class="q rv"><summary>¿Necesito un banco o recibos de sueldo?<span class="plus" aria-hidden="true"></span></summary><p class="a">No. Los planes son directos: anticipo, cuotas fijas y boleto firmado ante escribano.</p></details>
       <details class="q rv"><summary>¿Puedo pagar en pesos?<span class="plus" aria-hidden="true"></span></summary><p class="a">Consultanos por WhatsApp y lo vemos según el loteo.</p></details>
-      <details class="q rv"><summary>¿Los croquis son exactos?<span class="plus" aria-hidden="true"></span></summary><p class="a">No, son ilustrativos y no están a escala. Sirven para ubicarte. Pedinos el plano oficial por WhatsApp y te lo mandamos.</p></details>
+      <details class="q rv"><summary>¿Los croquis son exactos?<span class="plus" aria-hidden="true"></span></summary><p class="a">Son esquemas y no están a escala. Los de Los Tres Vientos y El Toledano salen del plano oficial, simplificado, y marcan qué lotes quedan. Pedinos el plano por WhatsApp y te lo mandamos.</p></details>
       <details class="q rv"><summary>¿Y si busco en otra zona?<span class="plus" aria-hidden="true"></span></summary><p class="a">Avisanos qué zona te interesa. Vamos sumando loteos y te escribimos cuando haya uno.</p></details>
     </div>
   </div>
@@ -498,8 +559,9 @@ button{font:inherit;color:inherit}
   </div>
   <a class="phone wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp al +54 9 260 449-8700"><small>Escribinos por WhatsApp</small><span>+54 9 260 449-8700</span></a>
   <div class="foot-meta">
-    <ul><li><a href="#mapa">Mapa</a></li><li><a href="#loteos">Loteos</a></li><li><a href="#como">Cómo se compra</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
+    <ul><li><a href="#mapa">Mapa</a></li><li><a href="#loteos">Loteos</a></li><li><a href="#fincas">Fincas</a></li><li><a href="#como">Cómo se compra</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
     <p class="credits">Fotos de paisajes de San Rafael (no son de los loteos): <a href="https://commons.wikimedia.org/wiki/File:Los_alamos_(3131605777).jpg">“Los alamos”</a>, Roger Schultz, CC BY 2.0; <a href="https://www.flickr.com/photos/45216824@N05/">“Vineyard in Mendoza, Argentina”</a>, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Bosque_de_%C3%A1lamos_-_panoramio.jpg">“Bosque de álamos”</a>, Pablo Nazareno Alvarez, CC BY 3.0; <a href="https://www.flickr.com/photos/41786248@N07/25723715944">“Río Atuel, Cañón del Atuel”</a>, Paula Rizzi, CC BY 2.0; <a href="https://commons.wikimedia.org/w/index.php?curid=52876601">“Camino a San Rafael”</a>, bart3, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:San_Rafael,_Mendoza_11.jpg">“San Rafael, Mendoza 11”</a>, Querpo, CC BY 3.0; <a href="https://commons.wikimedia.org/wiki/File:Acequias_en_Mendoza_-_panoramio.jpg">“Acequias en Mendoza”</a>, Veronica Johansen, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Plaza_Centenario_Villa_25_de_Mayo.JPG">“Plaza Centenario Villa 25 de Mayo”</a>, Cesargil.37, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Valle_grande,_San_Rafael_,_Mendoza,_Argentina.jpg">“Valle grande, San Rafael”</a>, Pablo celestino, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:R%C3%ADo_Diamante_San_Rafael_Mendoza.jpg">“Río Diamante San Rafael”</a>, Roberto Fiadone, CC BY-SA 3.0. Vía Wikimedia Commons y Flickr; recortadas y redimensionadas.</p>
+    <nav class="fichas-nav" aria-label="Fichas de cada loteo y finca"><p>Fichas</p><ul class="fichas"><li><a href="lotes/los-tres-vientos/">Los Tres Vientos · Rama Caída</a></li><li><a href="lotes/el-toledano/">El Toledano · Las Paredes</a></li><li><a href="lotes/parque-norte/">Parque Norte · Centro</a></li><li><a href="lotes/tierras-de-angelica/">Tierras de Angélica · Centro</a></li><li><a href="lotes/villa-san-jose/">Villa San José · Rama Caída</a></li><li><a href="lotes/campos-de-yemina/">Campos de Yemina · El Cerrito</a></li><li><a href="lotes/aires-de-vendimia/">Aires de Vendimia · Las Paredes</a></li><li><a href="lotes/franchetti/">Franchetti · Las Paredes</a></li><li><a href="lotes/rawson/">Lotes en Rawson · Las Paredes</a></li><li><a href="lotes/complejo-espinello/">Complejo Espinello · Las Paredes</a></li><li><a href="lotes/club-de-campo-san-jorge/">Club de Campo San Jorge · Las Paredes</a></li><li><a href="lotes/daudet/">Lote en Daudet · Centro</a></li><li><a href="fincas/finca-goudge/">Finca Goudge · Goudge, sobre Ruta 160 camino a Colonia Elena</a></li><li><a href="fincas/finca-salto-de-las-rosas/">Finca Salto de las Rosas · Salto de las Rosas, calle La Dorada</a></li><li><a href="fincas/finca-pedro-vargas/">Finca Pedro Vargas · Cuadro Benegas, Tiburcio Benegas y Blanco</a></li><li><a href="fincas/finca-cuadro-benegas/">Finca Cuadro Benegas · Cuadro Benegas, calle El Vencedor</a></li><li><a href="fincas/finca-cerro-negro/">Finca Cerro Negro · Rama Caída, Zanjón Los Inquilinos y Deboni</a></li><li><a href="fincas/finca-calle-larga/">Finca Calle Larga · Salto de las Rosas, sobre Ruta 143</a></li><li><a href="fincas/finca-la-carolina/">Finca La Carolina · Villa 25 de Mayo, Las Heras y Chacabuco</a></li></ul></nav>
     <p class="end">San Rafael, Mendoza<br>2026</p>
   </div>
 </footer>
@@ -509,6 +571,7 @@ button{font:inherit;color:inherit}
   <a class="btn" id="mbar-a" href="https://wa.me/5492604498700" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
+<script src="data.js"></script>
 <script>
 (function(){
   'use strict';
@@ -528,90 +591,93 @@ button{font:inherit;color:inherit}
   var GENERAL='¡Hola! Quiero info de los lotes en San Rafael.';
   document.querySelectorAll('.wa-gen').forEach(function(a){a.href=wa(GENERAL)});
 
-  /* ============ DATOS ============
-     Precios de contado según las fichas (10/12/2026).
-     planes: [anticipo, cantidad de cuotas, valor de la cuota]. Vacío = se muestra "Planes en cuotas: consultanos". */
-  var LOTEOS=[
-    {id:'parque-norte',name:'Parque Norte',zona:'Centro',lat:-34.6118354,lng:-68.3023426,km:'≈ 2,6 km',theme:'t-stone',
-     img:'acequias',alt:'Acequia con baranda junto a una vereda arbolada',cap:'Acequia y arbolado, típicos de la ciudad. Foto ilustrativa.',
-     lead:'Sobre calle Ayacucho, a 200 m de Av. Chacabuco y frente al Parque Norte. Una de las zonas que más crece del centro.',
-     dl:[['Superficie','300 m²'],['Escritura','A 36 meses'],['Posesión','A 24 meses'],['Servicios','Luz, agua, cloacas, cordones, acequias y alumbrado. Prefactibilidad de gas natural.']],
-     opts:[{a:'Lote de 300 m²',price:18000,planes:[]}],
-     croq:'pn'},
-    {id:'tierras-de-angelica',name:'Tierras de Angélica',zona:'Centro',lat:-34.6134143,lng:-68.2874640,km:'≈ 3,9 km',theme:'t-night',
-     img:'camino',alt:'Ruta arbolada de entrada a San Rafael',cap:'Camino de entrada a San Rafael. Foto ilustrativa.',
-     lead:'A pocos metros del Parque Norte y a 600 m de Callao y Chacabuco, entre los barrios Americana y Unión Obrera. Con el anticipo ya tenés la posesión para empezar a construir.',
-     dl:[['Superficie','De 290 a 400 m²'],['Escritura','Inmediata'],['Posesión','Inmediata'],['Servicios','Luz y agua en la puerta. Calles de ripio estabilizado. Sin cloaca: se recomienda pozo séptico o biodigestor.']],
-     opts:[{a:'Lote de 336 m²',price:15000,planes:[]}],
-     extra:'Otras medidas, de 290 a 400 m²: consultanos.',
-     croq:'ang'},
-    {id:'villa-san-jose',name:'Villa San José',zona:'Rama Caída',lat:-34.6960499,lng:-68.3677969,km:'≈ 9,3 km',theme:'t-stone',
-     img:'vinedo',alt:'Viñedo con la cordillera nevada de fondo',cap:'Viñedos y cordillera en Mendoza. Foto ilustrativa.',
-     lead:'Barrio cerrado estilo club de campo, sobre calle Ejército de los Andes, a 2 km de la ruta 143. A 10 minutos del centro y 15 de Valle Grande, con vista a las montañas.',
-     dl:[['Superficie','2.000 m² (lote 30: 2.940 m²)'],['Escritura','A 6 meses'],['Estado','Preventa, en la última etapa de urbanización'],['Servicios','Luz y agua']],
-     opts:[{a:'Lote de 2.000 m²',price:24000,planes:[]},{a:'Lote 30, de 2.940 m²',price:28000,planes:[]}],
-     croq:'vsj',avail:[5,9,10,12,13,15,17,18,20,21,24,30],total:30},
-    {id:'campos-de-yemina',name:'Campos de Yemina',zona:'El Cerrito',lat:-34.5509487,lng:-68.2999226,km:'≈ 7,9 km',theme:'t-night',
-     img:'bosque',alt:'Bosque de álamos sin hojas en invierno',cap:'Álamos en invierno. Foto ilustrativa.',
-     lead:'Sobre el acceso norte de la ciudad, entre las calles Moreno, Spinelli, Adolfo Calle y Dr. Pellegrini. Una zona con viviendas nuevas y mucho desarrollo residencial.',
-     dl:[['Superficie','300, 310 y 400 m²'],['Escritura','Inmediata en algunos lotes; en preventa, a 6 meses'],['Servicios','Luz y agua en la puerta. Calles de ripio estabilizado. Sin cloaca: se recomienda pozo séptico o biodigestor.']],
-     opts:[{a:'Preventa, lote de 300 m²',price:11000,planes:[]},{a:'Preventa, lote de 400 m²',price:11000,planes:[]},{a:'Escritura inmediata, 310 m²',price:11000,planes:[]},{a:'Escritura inmediata, 400 m²',price:14000,planes:[]}],
-     croq:'yem'}
-  ];
-  // posición en el mapa: 50 px por km
-  LOTEOS.forEach(function(L){L.x=(L.lng+68.40)*4570;L.y=(-34.53-L.lat)*5550;L.desde=Math.min.apply(null,L.opts.map(function(o){return o.price}))});
-  var CX=319.4,CY=486.7;
-  var allMin=Math.min.apply(null,LOTEOS.map(function(L){return L.desde}));
+  /* ============ DATOS: viven en data.js (precios, planes, disponibilidad) ============ */
+  var D=window.ALAMEDA||{loteos:[],fincas:[]};
+  var LOTEOS=D.loteos,FINCAS=D.fincas||[];
+  var CX=319.4,CY=486.7; // plaza central, 50 px por km
+  var pad2=function(n){return (n<10?'0':'')+n};
+  var cap1=function(t){return t.charAt(0).toLowerCase()+t.slice(1)};
+  LOTEOS.forEach(function(L,i){
+    L.n=i+1;
+    var ps=L.opts.map(function(o){return o.price}).filter(function(p){return p!=null});
+    L.desde=ps.length?Math.min.apply(null,ps):null;
+    L.hasMap=L.lat!=null&&L.lng!=null;
+    if(L.hasMap){
+      L.x=(L.lng+68.40)*4570;L.y=(-34.53-L.lat)*5550;
+      var km=Math.sqrt(Math.pow(L.x-CX,2)+Math.pow(L.y-CY,2))/50;
+      L.km='≈ '+(km<10?km.toFixed(1).replace('.',','):Math.round(km))+' km';
+    }
+  });
+  var priced=LOTEOS.filter(function(L){return L.desde!=null});
+  var allMin=Math.min.apply(null,priced.map(function(L){return L.desde}));
+  var minL=priced.filter(function(L){return L.desde===allMin})[0];
   document.querySelectorAll('[data-k="desde"]').forEach(function(el){el.textContent=num(allMin)});
-  var dir=function(L){return 'https://www.google.com/maps/dir/?api=1&destination='+L.lat+','+L.lng};
+  document.querySelectorAll('[data-k="nl"]').forEach(function(el){el.textContent=LOTEOS.length});
+  document.querySelectorAll('[data-k="nf"]').forEach(function(el){el.textContent=FINCAS.length});
+  var pm=$('pago-min');if(pm){pm.setAttribute('data-count',allMin);pm.textContent=fmt(allMin);$('pago-min-t').textContent='El lote más accesible, en '+minL.name+'.'}
+  var pn=$('pago-n');if(pn){pn.setAttribute('data-count',LOTEOS.length);pn.textContent=LOTEOS.length}
+  var dir=function(L){return L.hasMap?'https://www.google.com/maps/dir/?api=1&destination='+L.lat+','+L.lng:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.name+', '+L.zona+', San Rafael, Mendoza')};
+  var desdeTxt=function(L){return L.desde!=null?'desde '+fmt(L.desde):'a convenir'};
+  var planTxt=function(p){return 'USD '+num(p[0])+' + '+p[1]+' cuotas de USD '+num(p[2])};
+  function optNote(o){
+    if(o.planes.length)return o.planes.map(planTxt).join(' · o · ');
+    if(o.price==null)return 'Precio y financiación a convenir';
+    return o.soloContado?'Solo de contado':'De contado';
+  }
 
   // cinta
   var track=$('track'),names=LOTEOS.map(function(L){return L.name+' · '+L.zona});
-  for(var r=0;r<4;r++)names.forEach(function(n){track.appendChild(H('span',null,n))});
+  for(var r=0;r<3;r++)names.forEach(function(n){track.appendChild(H('span',null,n))});
 
   /* ============ MAPA ============ */
   var rays=$('rays'),pts=$('pts'),list=$('map-list'),mItems=[];
-  var LBL={'parque-norte':['end',-16,-14],'tierras-de-angelica':['middle',0,38],'villa-san-jose':['start',18,6],'campos-de-yemina':['start',18,6]};
   LOTEOS.forEach(function(L,i){
-    var d=500+i*220;
-    S('path',{'class':'ray draw',d:'M'+CX+' '+CY+'L'+L.x.toFixed(1)+' '+L.y.toFixed(1),pathLength:1,style:'--d:'+d},rays);
-    var g=S('g',{'class':'pt pop',tabindex:0,role:'button','aria-label':L.name+', '+L.zona+', '+L.km+' del centro',style:'--d:'+(d+900)},pts);
-    S('circle',{'class':'halo',cx:L.x,cy:L.y,r:10},g);
-    S('circle',{'class':'dot',cx:L.x,cy:L.y,r:10},g);
-    var lb=LBL[L.id],t=S('text',{'class':'lbl',x:L.x+lb[1],y:L.y+lb[2],'text-anchor':lb[0]},g);t.textContent=L.name;
-    var k=S('text',{'class':'km',x:L.x+lb[1],y:L.y+lb[2]+20,'text-anchor':lb[0]},g);k.textContent=L.km;
+    var d=500+i*140,g=null;
+    if(L.hasMap){
+      S('path',{'class':'ray draw',d:'M'+CX+' '+CY+'L'+L.x.toFixed(1)+' '+L.y.toFixed(1),pathLength:1,style:'--d:'+d},rays);
+      g=S('g',{'class':'pt pop'+(L.approx?' ap':''),tabindex:0,role:'button','aria-label':L.name+', '+L.zona+', '+L.km+' del centro'+(L.approx?', ubicación aproximada':''),style:'--d:'+(d+900)},pts);
+      S('circle',{'class':'halo',cx:L.x,cy:L.y,r:15},g);
+      S('circle',{'class':'dot',cx:L.x,cy:L.y,r:15},g);
+      var nt=S('text',{'class':'dn',x:L.x,y:L.y+6,'text-anchor':'middle'},g);nt.textContent=L.n;
+      var right=L.x<560,t=S('text',{'class':'lbl',x:L.x+(right?24:-24),y:L.y+2,'text-anchor':right?'start':'end'},g);t.textContent=L.name;
+      var k=S('text',{'class':'km',x:L.x+(right?24:-24),y:L.y+28,'text-anchor':right?'start':'end'},g);k.textContent=L.km+(L.approx?' · aprox.':'');
+    }
     // lista
     var li=H('div','ml-item'),b=H('button','ml-btn'),body=H('div','ml-body');
     b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ml-'+L.id);
-    b.appendChild(H('span','i','0'+(i+1)));b.appendChild(H('span','nm',L.name));b.appendChild(H('span','pr','desde '+fmt(L.desde)));
+    b.appendChild(H('span','i',pad2(L.n)));b.appendChild(H('span','nm',L.name));b.appendChild(H('span','pr',desdeTxt(L)));
     body.id='ml-'+L.id;body.hidden=true;
-    body.appendChild(H('p',null,L.zona+' · '+L.km+' de la plaza central'));
+    body.appendChild(H('p',null,L.zona+(L.hasMap?' · '+L.km+' de la plaza central':'')+(L.approx?' · ubicación aproximada':'')));
     var acts=H('div','ml-acts'),v=H('a','btn','Ver el loteo'),c=H('a','btn ghost','Cómo llegar');
     v.href='#'+L.id;c.href=dir(L);c.target='_blank';c.rel='noopener';
     acts.appendChild(v);acts.appendChild(c);body.appendChild(acts);
     li.appendChild(b);li.appendChild(body);list.appendChild(li);
     var it={L:L,b:b,body:body,g:g};mItems.push(it);
     b.addEventListener('click',function(){setMap(it)});
-    g.addEventListener('click',function(){setMap(it);if(mqM.matches)b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
-    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setMap(it);b.focus()}});
+    if(g){
+      g.addEventListener('click',function(){setMap(it);if(mqM.matches)b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+      g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setMap(it);b.focus()}});
+    }
   });
   var curMap=null;
   function setMap(it){
     if(curMap===it)return;curMap=it;
-    mItems.forEach(function(m){var on=m===it;m.b.setAttribute('aria-expanded',String(on));m.body.hidden=!on;m.g.classList.toggle('on',on)});
+    mItems.forEach(function(m){var on=m===it;m.b.setAttribute('aria-expanded',String(on));m.body.hidden=!on;if(m.g)m.g.classList.toggle('on',on)});
+    if(it.g)it.g.parentNode.appendChild(it.g); // el elegido queda arriba de los demás
     if(!reduce&&it.body.animate)it.body.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   setMap(mItems[0]);
 
   /* ============ LOTEOS ============ */
-  var host=$('loteos'),state={};
+  var host=$('loteos'),state={},TOT=pad2(LOTEOS.length);
   function msgFor(L,o,lot){
     if(lot)return '¡Hola! Me interesa el lote '+lot+' de '+L.name+' ('+L.zona+'). ¿Me pasás más info y cuándo lo puedo ver?';
-    if(o)return '¡Hola! Me interesa '+L.name+' ('+L.zona+'): '+o.a.toLowerCase()+', '+fmt(o.price)+' de contado. ¿Me pasás más info y cuándo lo puedo ver?';
+    if(o)return '¡Hola! Me interesa '+L.name+' ('+L.zona+'): '+cap1(o.a)+(o.price!=null?', '+fmt(o.price)+' de contado':'')+'. ¿Me pasás más info y cuándo lo puedo ver?';
     return '¡Hola! Me interesa un lote en '+L.name+' ('+L.zona+'). ¿Me pasás disponibilidad y cuándo lo puedo ver?';
   }
-  LOTEOS.forEach(function(L,i){
-    var sec=H('section','lt wrap '+L.theme+(i%2?' flip':''));sec.id=L.id;sec.setAttribute('aria-labelledby','h-'+L.id);
+  var full=LOTEOS.filter(function(L){return L.croq}),rest=LOTEOS.filter(function(L){return !L.croq});
+  full.forEach(function(L,i){
+    var sec=H('section','lt wrap '+(i%2?'t-night flip':'t-stone'));sec.id=L.id;sec.setAttribute('aria-labelledby','h-'+L.id);
     var inn=H('div','lt-in');sec.appendChild(inn);
     // foto
     var fig=H('figure','lt-ph rv'),fr=H('div','lt-frame'),im=document.createElement('img');
@@ -620,10 +686,13 @@ button{font:inherit;color:inherit}
     // cuerpo
     var body=H('div','lt-body');inn.appendChild(body);
     var head=H('div','lt-head rv');
-    var z=H('p','lt-zone');z.appendChild(H('span','kicker-n','0'+(i+1)+' / 04'));z.appendChild(H('b',null,L.zona));head.appendChild(z);
+    var z=H('p','lt-zone');z.appendChild(H('span','kicker-n',pad2(L.n)+' / '+TOT));z.appendChild(H('b',null,L.zona));if(L.own)z.appendChild(H('span','own','Loteo propio'));head.appendChild(z);
     var h=H('h2',null,L.name);h.id='h-'+L.id;head.appendChild(h);
     head.appendChild(H('p','lt-lead',L.lead));body.appendChild(head);
-    var de=H('p','lt-desde rv');de.appendChild(H('span',null,'Desde'));var st=H('strong',null,fmt(L.desde));st.setAttribute('data-count',L.desde);st.setAttribute('data-pre','USD ');de.appendChild(st);de.appendChild(H('span',null,'de contado'));body.appendChild(de);
+    var de=H('p','lt-desde rv'),dv=L.desde!=null?L.desde:L.entrega;
+    de.appendChild(H('span',null,L.desde!=null?'Desde':'Entrega desde'));
+    var st=H('strong',null,fmt(dv));st.setAttribute('data-count',dv);st.setAttribute('data-pre','USD ');de.appendChild(st);
+    de.appendChild(H('span',null,L.desde!=null?'de contado':'y el precio, a convenir'));body.appendChild(de);
     var dl=H('dl','lt-dl rv');L.dl.forEach(function(r){dl.appendChild(H('dt',null,r[0]));dl.appendChild(H('dd',null,r[1]))});body.appendChild(dl);
     // opciones
     var op=H('div','opts rv');op.setAttribute('role','group');op.setAttribute('aria-label','Opciones de '+L.name);
@@ -632,14 +701,13 @@ button{font:inherit;color:inherit}
     var st8={L:L,o:null,lot:null,wa:waBtn,btns:[]};state[L.id]=st8;
     L.opts.forEach(function(o){
       var b=H('button','opt');b.type='button';b.setAttribute('aria-pressed','false');
-      b.appendChild(H('span','a',o.a));b.appendChild(H('span','b',fmt(o.price)));
-      var planes=o.planes.length?o.planes.map(function(p){return 'USD '+num(p[0])+' + '+p[1]+' cuotas de USD '+num(p[2])}).join(' · o · '):'De contado';
-      b.appendChild(H('span','c',planes));
+      b.appendChild(H('span','a',o.a));b.appendChild(H('span','b',o.price!=null?fmt(o.price):'A convenir'));
+      b.appendChild(H('span','c',optNote(o)));
       b.addEventListener('click',function(){st8.o=(st8.o===o?null:o);st8.lot=null;syncLt(st8,true)});
       st8.btns.push([b,o]);op.appendChild(b);
     });
-    if(L.opts.every(function(o){return !o.planes.length}))op.appendChild(H('p','planes-pend','Planes en cuotas: consultanos por WhatsApp.'));
-    if(L.extra)op.appendChild(H('p','planes-pend',L.extra));
+    if(L.own)op.appendChild(H('p','planes-pend','Entrega desde '+fmt(L.entrega)+' y financiación directa: escribinos y lo charlamos.'));
+    else if(L.opts.every(function(o){return !o.planes.length}))op.appendChild(H('p','planes-pend','Financiación: pedinos un presupuesto por WhatsApp.'));
     body.appendChild(op);
     // croquis
     body.appendChild(buildCroq(L,st8));
@@ -650,6 +718,52 @@ button{font:inherit;color:inherit}
     host.appendChild(sec);
     syncLt(st8);
   });
+  // el resto de los loteos, en tarjetas
+  if(rest.length){
+    var ms=H('section','more wrap '+(full.length%2?'t-night':'t-stone'));ms.id='mas-loteos';ms.setAttribute('aria-labelledby','more-t');
+    var mh=H('div','sec-h'),mt=H('h2','rv','Más loteos');mt.id='more-t';mh.appendChild(mt);
+    mh.appendChild(H('p','rv','Tocá una opción y te escribimos con ese lote ya elegido.'));ms.appendChild(mh);
+    var grid=H('div','lc-grid');ms.appendChild(grid);
+    rest.forEach(function(L){
+      var c=H('article','lc rv');c.id=L.id;c.setAttribute('aria-labelledby','h-'+L.id);
+      var z=H('p','lt-zone');z.appendChild(H('span','kicker-n',pad2(L.n)+' / '+TOT));z.appendChild(H('b',null,L.zona));c.appendChild(z);
+      var h=H('h3',null,L.name);h.id='h-'+L.id;c.appendChild(h);
+      var pr=H('p','lc-price');pr.appendChild(H('span',null,'Desde'));pr.appendChild(H('strong',null,fmt(L.desde)));pr.appendChild(H('span',null,'de contado'));c.appendChild(pr);
+      c.appendChild(H('p','lc-lead',L.lead));
+      var dl=H('dl','lc-dl');L.dl.forEach(function(r){dl.appendChild(H('dt',null,r[0]));dl.appendChild(H('dd',null,r[1]))});c.appendChild(dl);
+      var ol=H('div','lc-opts');
+      L.opts.forEach(function(o){
+        var a=H('a','lc-opt');a.href=wa(msgFor(L,o));a.target='_blank';a.rel='noopener';
+        a.appendChild(H('span','a',o.a));a.appendChild(H('span','b',fmt(o.price)));a.appendChild(H('span','c',optNote(o)));
+        var ar=H('span','arr','→');ar.setAttribute('aria-hidden','true');a.appendChild(ar);
+        a.setAttribute('aria-label','Consultar por WhatsApp: '+o.a+', '+fmt(o.price));
+        a.addEventListener('click',function(){last={L:L,o:o,lot:null};updateBar()});
+        ol.appendChild(a);
+      });
+      c.appendChild(ol);
+      if(L.opts.every(function(o){return !o.planes.length}))c.appendChild(H('p','planes-pend','Financiación: pedinos un presupuesto.'));
+      var acts=H('div','lc-acts'),dl2=H('a','tlink',null);
+      dl2.href=dir(L);dl2.target='_blank';dl2.rel='noopener';dl2.innerHTML='Cómo llegar <span class="arr" aria-hidden="true">↗</span>';acts.appendChild(dl2);
+      if(L.approx)acts.appendChild(H('span','lc-fine','Ubicación aproximada'));
+      c.appendChild(acts);grid.appendChild(c);
+    });
+    host.appendChild(ms);
+  }
+  // fincas
+  var fh=$('fincas-grid');
+  FINCAS.forEach(function(F){
+    var c=H('article','fc rv');c.id=F.id;c.setAttribute('aria-labelledby','h-'+F.id);
+    var ha=H('p','fc-ha');ha.appendChild(H('strong',null,F.ha));ha.appendChild(H('span',null,'hectáreas'));c.appendChild(ha);
+    var h=H('h3',null,F.name);h.id='h-'+F.id;c.appendChild(h);
+    c.appendChild(H('p','fc-zone',F.zona));
+    c.appendChild(H('p','fc-desc',F.desc));
+    var dl=H('dl','lc-dl');F.facts.forEach(function(r){dl.appendChild(H('dt',null,r[0]));dl.appendChild(H('dd',null,r[1]))});c.appendChild(dl);
+    var ft=H('div','fc-foot'),pr=H('p','fc-price');pr.appendChild(H('strong',null,fmt(F.price)));if(F.priceNote)pr.appendChild(H('span',null,F.priceNote));ft.appendChild(pr);
+    var a=H('a','btn',null);a.href=wa('¡Hola! Me interesa la '+F.name+' ('+F.ha+' ha, '+fmt(F.price)+'). ¿Me pasás más info y cuándo la puedo ver?');a.target='_blank';a.rel='noopener';
+    a.innerHTML='Consultar <span class="arr" aria-hidden="true">→</span>';a.setAttribute('aria-label','Consultar por la '+F.name+' por WhatsApp');ft.appendChild(a);
+    c.appendChild(ft);fh.appendChild(c);
+  });
+
   var last=null;
   function syncLt(s,user){
     s.btns.forEach(function(x){x[0].setAttribute('aria-pressed',String(x[1]===s.o))});
@@ -657,24 +771,35 @@ button{font:inherit;color:inherit}
     var ar=H('span','arr','→');ar.setAttribute('aria-hidden','true');s.wa.appendChild(ar);
     s.wa.href=wa(msgFor(s.L,s.o,s.lot));
     if(s.pick){
-      s.pick.t.textContent=s.lot?('Lote '+s.lot+' · '+(s.lot===30?'2.940 m² · USD 28.000':'2.000 m² · USD 24.000')+' de contado'):'Tocá un lote dorado para consultarlo.';
-      s.lots.forEach(function(g){g.classList.toggle('sel',+g.dataset.n===s.lot);if(g.dataset.av)g.setAttribute('aria-pressed',String(+g.dataset.n===s.lot))});
+      s.pick.t.textContent=s.lot?('Lote '+s.lot+' · '+((s.L.lotInfo||{})[s.lot]||s.L.lotDefault)+'.'):'Tocá un lote dorado para consultarlo.';
+      s.lots.forEach(function(g){g.classList.toggle('sel',g.dataset.n===s.lot);if(g.dataset.av)g.setAttribute('aria-pressed',String(g.dataset.n===s.lot))});
     }
     if(user){last=s;updateBar()}
   }
 
-  /* croquis ilustrativos */
+  /* croquis */
   function buildCroq(L,s){
-    var wrap=H('div','croq rv'),hd=H('div','croq-h');
+    var wrap=H('div','croq rv'),hd=H('div','croq-h'),av=(L.avail||[]).map(String),inter=av.length>0;
     hd.appendChild(H('h3',null,'Croquis'));
-    if(L.croq==='vsj'){var lg=H('p','legend');lg.innerHTML='<span><i class="av"></i>Disponible</span><span><i class="na"></i>No disponible</span>';hd.appendChild(lg)}
+    if(inter){var lg=H('p','legend');lg.innerHTML='<span><i class="av"></i>Disponible</span><span><i class="na"></i>No disponible</span>';hd.appendChild(lg)}
     wrap.appendChild(hd);
-    var svg=S('svg',{'class':'croq-svg',viewBox:'0 0 640 380',role:L.croq==='vsj'?'group':'img','aria-label':'Croquis ilustrativo de '+L.name});
-    var d=0;function bl(el){el.setAttribute('class',(el.getAttribute('class')||'')+' bld');el.style.setProperty('--d',d);d+=18;return el}
-    function street(x,y,w,h,label,vert){var g=S('g',{},svg);S('rect',{'class':'st',x:x,y:y,width:w,height:h},g);if(label){var t=S('text',{'class':'st-t',x:vert?x+h/2:x+w/2,y:vert?y+h/2:y+h/2+5,'text-anchor':'middle'},g);if(vert){t.setAttribute('x',x+w/2);t.setAttribute('y',y+h/2);t.setAttribute('transform','rotate(-90 '+(x+w/2)+' '+(y+h/2)+')');t.setAttribute('dy','5')}t.textContent=label}return g}
+    var svg=S('svg',{'class':'croq-svg',viewBox:'0 0 640 380',role:inter?'group':'img','aria-label':'Croquis de '+L.name});
+    var d=0;function bl(el){el.setAttribute('class',(el.getAttribute('class')||'')+' bld');el.style.setProperty('--d',d);d+=14;return el}
+    function street(x,y,w,h,label,vert){var g=S('g',{},svg);S('rect',{'class':'st',x:x,y:y,width:w,height:h},g);if(label){var t=S('text',{'class':'st-t',x:x+w/2,y:y+h/2+5,'text-anchor':'middle'},g);if(vert){t.setAttribute('y',y+h/2);t.setAttribute('transform','rotate(-90 '+(x+w/2)+' '+(y+h/2)+')');t.setAttribute('dy','5')}t.textContent=label}return g}
     function note(x,y,txt,anchor){var t=S('text',{'class':'note',x:x,y:y,'text-anchor':anchor||'start'},svg);t.textContent=txt;return t}
     function lotsRow(x0,y,n,w,h){for(var k=0;k<n;k++)bl(S('rect',{'class':'lotg',x:x0+k*w,y:y,width:w-3,height:h},svg))}
-    function park(x,y,w,h,label){var g=S('g',{},svg);S('rect',{'class':'park',x:x,y:y,width:w,height:h},g);for(var yy=y+14;yy<y+h-8;yy+=22)for(var xx=x+14+((yy/22)%2?11:0);xx<x+w-8;xx+=22)S('circle',{'class':'tree',cx:xx,cy:yy,r:5},g);var t=S('text',{'class':'park-t',x:x+w/2,y:y+h/2+6,'text-anchor':'middle'},g);t.textContent=label;t.setAttribute('style','paint-order:stroke;stroke:var(--panel);stroke-width:8px')}
+    function park(x,y,w,h,label){var g=S('g',{},svg);S('rect',{'class':'park',x:x,y:y,width:w,height:h},g);for(var yy=y+14;yy<y+h-8;yy+=22)for(var xx=x+14+((yy/22)%2?11:0);xx<x+w-8;xx+=22)S('circle',{'class':'tree',cx:xx,cy:yy,r:5},g);if(label){var t=S('text',{'class':'park-t',x:x+w/2,y:y+h/2+6,'text-anchor':'middle'},g);t.textContent=label;t.setAttribute('style','paint-order:stroke;stroke:var(--panel);stroke-width:8px')}}
+    s.lots=[];
+    function lot(n,x,y,w,h){
+      n=String(n);var isAv=av.indexOf(n)>-1,g=S('g',{'class':'lot'+(isAv?' av':''),'data-n':n},svg);
+      S('rect',{x:x,y:y,width:w,height:h},g);var t=S('text',{x:x+w/2,y:y+h/2+5},g);t.textContent=n;
+      if(isAv){g.dataset.av='1';g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed','false');g.setAttribute('aria-label','Lote '+n+', '+((L.lotInfo||{})[n]||L.lotDefault)+', disponible');
+        var go=function(){s.lot=(s.lot===n?null:n);s.o=null;syncLt(s,true)};
+        g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+      }else g.setAttribute('aria-hidden','true');
+      bl(g);s.lots.push(g);
+    }
+    var k;
     if(L.croq==='pn'){
       park(0,0,640,120,'Parque Norte');
       street(0,120,640,44,'CALLE AYACUCHO');
@@ -699,26 +824,42 @@ button{font:inherit;color:inherit}
       street(0,0,44,380,'EJÉRCITO DE LOS ANDES',true);
       S('rect',{'class':'edge',x:52,y:8,width:582,height:364},svg);
       street(52,172,582,36,'CALLE INTERNA');
-      var lab=S('text',{'class':'note',x:60,y:194},svg);
-      s.lots=[];
-      function lot(n,x,y,w,h){
-        var av=L.avail.indexOf(n)>-1,g=S('g',{'class':'lot'+(av?' av':''),'data-n':n},svg);
-        S('rect',{x:x,y:y,width:w,height:h},g);var t=S('text',{x:x+w/2,y:y+h/2+5},g);t.textContent=n;
-        if(av){g.dataset.av='1';g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed','false');g.setAttribute('aria-label','Lote '+n+', '+(n===30?'2.940':'2.000')+' m², disponible');
-          var go=function(){s.lot=(s.lot===n?null:n);s.o=null;syncLt(s,true)};
-          g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-        }else g.setAttribute('aria-hidden','true');
-        bl(g);s.lots.push(g);
-      }
-      for(var k=1;k<=15;k++)lot(k,60+(k-1)*38,20,35,144);
+      for(k=1;k<=15;k++)lot(k,60+(k-1)*38,20,35,144);
       for(k=16;k<=29;k++)lot(k,60+(k-16)*38,216,35,144);
       lot(30,60+14*38,216,566-14*38+8,144);
+    }else if(L.croq==='tv'){
+      // según el plano de mensura, girado: la calle Correas queda a la izquierda
+      street(0,0,40,380,'CALLE CORREAS',true);
+      lot(14,48,12,92,158);
+      for(k=15;k<=18;k++)lot(k,144+(k-15)*94.5,12,91,158);
+      street(40,174,482,34,'CALLEJÓN COMUNERO');
+      lot(2,48,212,70,76);lot(1,48,292,70,76);
+      for(k=3;k<=12;k++)lot(k,122+(k-3)*40,212,37,156);
+      lot(13,526,12,106,356);
+    }else if(L.croq==='tol'){
+      // según el plano de urbanización, simplificado
+      street(0,0,36,380,'EL TOLEDANO',true);
+      street(36,0,604,28,'CALLE LAS VÍRGENES');
+      street(36,352,604,28,'RUTA NACIONAL 143');
+      lot('I',44,36,74,60);
+      street(36,100,596,22,null);
+      lot('II',44,126,74,70);lot('III',44,200,74,70);lot('IV',44,274,74,70);
+      for(k=1;k<=11;k++)lot(k,124+(k-1)*46.2,36,43,60);
+      S('rect',{'class':'st',x:124,y:100,width:24,height:176},svg);
+      var ia=[19,18,17,16,15,14,13,12],ib=[20,21,22,23,24,25,26,27];
+      for(k=0;k<8;k++){lot(ia[k],152+k*60,126,57,60);lot(ib[k],152+k*60,190,57,60)}
+      street(124,254,508,22,null);
+      for(k=0;k<11;k++)lot(38-k,124+k*46.2,280,43,64);
+      note(130,116,'Ingreso','start').setAttribute('class','note ing');
     }
     wrap.appendChild(svg);
-    if(L.croq==='vsj'){
+    if(inter){
       var pk=H('div','croq-pick'),pt=H('p');pt.setAttribute('aria-live','polite');pk.appendChild(pt);wrap.appendChild(pk);s.pick={t:pt};
-      wrap.appendChild(H('p','croq-fine','Esquema ilustrativo: muestra qué números están disponibles, no la forma ni la posición real de cada lote. Pedinos el plano oficial.'));
-    }else wrap.appendChild(H('p','croq-fine','Esquema ilustrativo para ubicarte. No muestra la cantidad, la forma ni la disponibilidad real de los lotes. Pedinos el plano oficial.'));
+    }
+    var fine={vsj:'Esquema: muestra qué números están disponibles, no la forma ni la posición real de cada lote. Pedinos el plano oficial.',
+      tv:'Esquema simplificado del plano de mensura, no está a escala. Pedinos el plano oficial.',
+      tol:'Esquema simplificado del plano de urbanización, no está a escala. Pedinos el plano oficial.'};
+    wrap.appendChild(H('p','croq-fine',fine[L.croq]||'Esquema ilustrativo para ubicarte. No muestra la cantidad, la forma ni la disponibilidad real de los lotes. Pedinos el plano oficial.'));
     s.svg=svg;
     return wrap;
   }

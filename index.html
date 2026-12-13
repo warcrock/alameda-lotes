@@ -277,6 +277,26 @@ body.focusing .lc .ask{display:flex}
 .g-sub{font-size:var(--step-body);font-weight:500;margin-top:8px}
 .g-none{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:24px 22px;box-shadow:inset 0 0 0 1.5px var(--line)}
 
+/* ---------- loteo propio destacado ---------- */
+.propio{padding-block:var(--gap)}
+.pr-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.pr-txt{grid-column:1 / span 7;display:flex;flex-direction:column;gap:28px}
+.pr-k{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:var(--step-small)}
+.pr-k b{background:var(--ink);color:var(--gold);padding:6px 12px;font-weight:500}
+.pr-txt h2{font-size:var(--step-head)}
+.pr-lead{font-size:var(--step-lead);line-height:1.3;max-width:34ch}
+.pr-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--gold-ink)}
+.pr-why li{padding:20px 20px 0 0;display:flex;flex-direction:column;gap:8px}
+.pr-why li + li{padding-left:20px;border-left:1.5px solid var(--gold-ink)}
+.pr-why strong{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.5rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.pr-why span{font-size:var(--step-small);color:var(--soft)}
+.pr-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pr-ph{grid-column:8 / span 5}
+.pr-ph .lt-frame{aspect-ratio:4/5}
+.ml-tag{display:inline-block;margin-left:10px;padding:3px 8px;background:var(--gold);color:var(--gold-ink);font-size:var(--step-small);font-weight:500;letter-spacing:0;vertical-align:.2em}
+.map-svg .pt.own .lbl,.map-svg .pt.own .km{opacity:1}
+.map-svg .pt.own .km{fill:var(--gold)}
+
 /* ---------- fincas ---------- */
 .fincas{padding-block:var(--gap)}
 .fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
@@ -480,6 +500,9 @@ body.focusing .lc .ask{display:flex}
   .mbar{display:flex;position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));align-items:center;gap:12px;padding:8px 8px 8px 14px;background:var(--ink);color:var(--stone);font-size:var(--step-small);box-shadow:0 12px 30px -8px rgba(21,26,20,.45);transform:translateY(calc(100% + 24px));transition:transform .4s var(--ease)}
   .mbar.show{transform:none}
   .fb-l{display:none}
+  .pr-txt,.pr-ph{grid-column:1 / -1}
+  .pr-why{grid-template-columns:1fr;border-top:0}
+  .pr-why li,.pr-why li + li{padding:18px 0;border-left:0;border-top:1.5px solid var(--gold-ink)}
   .fbar{min-height:60px;gap:8px}
   .g-main,.g-side{grid-column:1 / -1}
   .g-opts{grid-template-columns:1fr}
@@ -525,6 +548,8 @@ body.focusing .lc .ask{display:flex}
   </div>
   <div class="g-box"><div class="g-main" id="g-main" aria-live="polite"></div><p class="g-side">Usamos los precios y planes publicados. La disponibilidad de cada lote te la confirmamos por WhatsApp.</p></div>
 </section>
+
+<div id="propio-host"></div>
 
 <section class="mapa wrap t-night" id="mapa" aria-labelledby="map-t">
   <div class="sec-h">
@@ -710,8 +735,30 @@ body.focusing .lc .ask{display:flex}
   }
 
   // cinta
-  var track=$('track'),names=LOTEOS.map(function(L){return L.name+' · '+L.zona});
+  var track=$('track'),names=LOTEOS.map(function(L){return L.name+' · '+L.zona+(L.own?' · Loteo propio, más flexible':'')});
   for(var r=0;r<3;r++)names.forEach(function(n){track.appendChild(H('span',null,n))});
+
+  /* ============ LOTEO PROPIO, destacado ============ */
+  LOTEOS.filter(function(L){return L.own}).slice(0,1).forEach(function(L){
+    var sec=H('section','propio wrap t-gold');sec.id='propio';sec.setAttribute('aria-labelledby','pr-t');
+    var inn=H('div','pr-in');sec.appendChild(inn);
+    var tx=H('div','pr-txt');inn.appendChild(tx);
+    var k=H('p','pr-k rv');k.appendChild(H('b',null,'Loteo propio'));k.appendChild(document.createTextNode(L.zona));tx.appendChild(k);
+    var h=H('h2','rv',L.name);h.id='pr-t';tx.appendChild(h);
+    tx.appendChild(H('p','pr-lead rv','Es nuestro, y por eso es el más flexible: la entrega y las cuotas las acordamos con vos, según lo que podés pagar.'));
+    var sup=(L.dl.filter(function(r){return r[0]==='Superficie'})[0]||[])[1],n=(L.avail||[]).length;
+    var why=H('ul','pr-why rv');
+    [[fmt(L.entrega),'De entrega para empezar.'],['A tu medida','Las cuotas las armamos con vos, mes a mes.'],[n?(n+' lotes'):'Lotes',(n?'Disponibles. ':'')+(sup?sup+', ':'')+'todo por asfalto.']].forEach(function(r){var li=H('li');li.appendChild(H('strong',null,r[0]));li.appendChild(H('span',null,r[1]));why.appendChild(li)});
+    tx.appendChild(why);
+    var ac=H('div','pr-acts rv'),v=H('a','btn ink',null),w=H('a','btn ghost','Consultar por WhatsApp');
+    v.href='#'+L.id;v.innerHTML='Ver el loteo y los lotes <span class="arr" aria-hidden="true">→</span>';
+    w.href=wa('¡Hola! Me interesa '+L.name+' ('+L.zona+'), su loteo propio. ¿Qué lotes quedan y cómo sería la financiación?');w.target='_blank';w.rel='noopener';
+    ac.appendChild(v);ac.appendChild(w);tx.appendChild(ac);
+    var fig=H('figure','pr-ph rv'),fr=H('div','lt-frame'),im=document.createElement('img');
+    im.src='img/'+L.img+'-800.webp';im.srcset='img/'+L.img+'-800.webp 800w, img/'+L.img+'-1600.webp 1600w';im.sizes='(max-width:760px) 100vw, 40vw';im.alt=L.alt;im.width=800;im.height=600;im.loading='lazy';
+    fr.appendChild(im);fig.appendChild(fr);inn.appendChild(fig);
+    $('propio-host').replaceWith(sec);
+  });
 
   /* ============ MAPA ============ */
   var rays=$('rays'),pts=$('pts'),list=$('map-list'),mItems=[];
@@ -719,17 +766,17 @@ body.focusing .lc .ask{display:flex}
     var d=500+i*140,g=null;
     if(L.hasMap){
       S('path',{'class':'ray draw',d:'M'+CX+' '+CY+'L'+L.x.toFixed(1)+' '+L.y.toFixed(1),pathLength:1,style:'--d:'+d},rays);
-      g=S('g',{'class':'pt pop'+(L.approx?' ap':''),tabindex:0,role:'button','aria-label':L.name+', '+L.zona+', '+L.km+' del centro'+(L.approx?', ubicación aproximada':''),style:'--d:'+(d+900)},pts);
+      g=S('g',{'class':'pt pop'+(L.approx?' ap':'')+(L.own?' own':''),tabindex:0,role:'button','aria-label':L.name+', '+L.zona+', '+L.km+' del centro'+(L.approx?', ubicación aproximada':''),style:'--d:'+(d+900)},pts);
       S('circle',{'class':'halo',cx:L.x,cy:L.y,r:15},g);
       S('circle',{'class':'dot',cx:L.x,cy:L.y,r:15},g);
       var nt=S('text',{'class':'dn',x:L.x,y:L.y+6,'text-anchor':'middle'},g);nt.textContent=L.n;
       var right=L.x<560,t=S('text',{'class':'lbl',x:L.x+(right?24:-24),y:L.y+2,'text-anchor':right?'start':'end'},g);t.textContent=L.name;
-      var k=S('text',{'class':'km',x:L.x+(right?24:-24),y:L.y+28,'text-anchor':right?'start':'end'},g);k.textContent=L.km+(L.approx?' · aprox.':'');
+      var k=S('text',{'class':'km',x:L.x+(right?24:-24),y:L.y+28,'text-anchor':right?'start':'end'},g);k.textContent=L.km+(L.approx?' · aprox.':'')+(L.own?' · más flexible':'');
     }
     // lista
     var li=H('div','ml-item'),b=H('button','ml-btn'),body=H('div','ml-body');
     b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ml-'+L.id);
-    b.appendChild(H('span','i',pad2(L.n)));b.appendChild(H('span','nm',L.name));b.appendChild(H('span','pr',desdeTxt(L)));
+    b.appendChild(H('span','i',pad2(L.n)));var nmS=H('span','nm',L.name);if(L.own)nmS.appendChild(H('span','ml-tag','Más flexible'));b.appendChild(nmS);b.appendChild(H('span','pr',desdeTxt(L)));
     body.id='ml-'+L.id;body.hidden=true;
     body.appendChild(H('p',null,L.zona+(L.hasMap?' · '+L.km+' de la plaza central':'')+(L.approx?' · ubicación aproximada':'')));
     var acts=H('div','ml-acts'),v=H('a','btn','Ver el loteo'),c=H('a','btn ghost','Cómo llegar');
@@ -796,7 +843,7 @@ body.focusing .lc .ask{display:flex}
     // cuerpo
     var body=H('div','lt-body');inn.appendChild(body);
     var head=H('div','lt-head rv');
-    var z=H('p','lt-zone');z.appendChild(H('span','kicker-n',pad2(L.n)+' / '+TOT));z.appendChild(H('b',null,L.zona));if(L.own)z.appendChild(H('span','own','Loteo propio'));head.appendChild(z);
+    var z=H('p','lt-zone');z.appendChild(H('span','kicker-n',pad2(L.n)+' / '+TOT));z.appendChild(H('b',null,L.zona));if(L.own)z.appendChild(H('span','own','Loteo propio · más flexible'));head.appendChild(z);
     var h=H('h2',null,L.name);h.id='h-'+L.id;head.appendChild(h);
     head.appendChild(H('p','lt-lead',L.lead));body.appendChild(head);
     var de=H('p','lt-desde rv'),dv=L.desde!=null?L.desde:L.entrega;

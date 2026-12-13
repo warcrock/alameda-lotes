@@ -210,6 +210,73 @@ button{font:inherit;color:inherit}
 .lc-acts{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lc-fine{font-size:var(--step-small);color:var(--soft)}
 
+/* ---------- modo foco: un loteo a la vez ---------- */
+.fbar{position:fixed;z-index:45;inset:0 0 auto;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px max(var(--m),env(safe-area-inset-left,0px));box-shadow:0 1px 0 var(--line)}
+.fb-back{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 1.1em;border:0;background:var(--gold);color:var(--gold-ink);font:500 var(--step-small)/1 var(--font);cursor:pointer;flex:none;transition:background-color .2s}
+.fb-t{flex:1;min-width:0;font-size:var(--step-small);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-t b{font-weight:500;color:var(--fg);font-size:var(--step-body)}
+.fb-nav{display:flex;gap:6px;flex:none}
+.fb-nav button{width:48px;height:48px;border:0;background:var(--panel);color:var(--fg);font-size:1.35rem;cursor:pointer;transition:background-color .2s,transform .2s var(--ease)}
+.fb-nav button:active{transform:scale(.94)}
+@media (hover:hover){.fb-back:hover{background:var(--gold-hover)}.fb-nav button:hover{background:var(--night-3)}}
+body.focusing .lt-ph{top:88px}
+body.focusing .lc-grid{grid-template-columns:minmax(0,760px)}
+.lc .ask,body.focusing .lc .lc-opts,body.focusing .lc .lc-go{display:none}
+body.focusing .lc .ask{display:flex}
+.lc-go{align-self:flex-start}
+@media (prefers-reduced-motion:no-preference){.fbar{animation:fbIn .45s var(--ease)}}
+@keyframes fbIn{from{transform:translateY(-100%)}}
+
+/* ---------- armá tu consulta ---------- */
+.ask{display:flex;flex-direction:column;gap:22px;padding-top:28px;border-top:1px solid var(--line)}
+.ask-h{font-size:var(--step-lead);letter-spacing:-.02em}
+.ask-step{display:flex;flex-direction:column;gap:4px}
+.ask-q{font-size:var(--step-small);color:var(--soft);margin-bottom:6px}
+.ask-q b{color:var(--fg);font-weight:500;margin-right:.4em}
+.ask-hint{font-size:var(--step-small);color:var(--soft);padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.ask-x{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+.fld{display:flex;flex-direction:column;gap:6px;flex:1 1 220px;font-size:var(--step-small);color:var(--soft)}
+.fld input{font:inherit;font-size:var(--step-body);color:var(--fg);background:var(--panel);border:0;border-bottom:1.5px solid var(--line);padding:12px 14px;min-height:48px;border-radius:0}
+.fld input:focus{outline:none;border-bottom-color:var(--gold)}
+.ask-prev{display:flex;flex-direction:column;gap:8px}
+.ask-prev p:first-child{font-size:var(--step-small);color:var(--soft)}
+.bubble{white-space:pre-line;background:#DCF8C6;color:#151A14;padding:14px 16px;font-size:var(--step-small);line-height:1.5;max-width:46ch;border-radius:2px 14px 14px 14px}
+.ask .btn{align-self:flex-start}
+
+/* ---------- guía: ¿cuál me conviene? ---------- */
+.guia{padding-block:var(--gap)}
+.g-box{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.g-main{grid-column:1 / span 8;display:flex;flex-direction:column;gap:22px}
+.g-prog{display:flex;align-items:center;gap:14px;font-size:var(--step-small);color:var(--soft)}
+.g-prog i{flex:1;max-width:240px;height:6px;background:var(--stone-3);overflow:clip}
+.g-prog i b{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.g-q{font-size:clamp(1.75rem,1.3rem + 2vw,3rem);letter-spacing:-.03em}
+.g-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.g-opt{min-height:72px;padding:14px 18px;border:0;background:var(--panel);text-align:left;font:500 var(--step-body)/1.2 var(--font);color:var(--fg);cursor:pointer;transition:background-color .2s,transform .15s}
+.g-opt small{display:block;font-weight:400;font-size:var(--step-small);color:var(--soft);margin-top:4px}
+.g-opt[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+.g-opt:active{transform:scale(.98)}
+@media (hover:hover){.g-opt:not([aria-pressed="true"]):hover{background:var(--stone-3)}}
+.g-back{align-self:flex-start;background:none;border:0;padding:0;min-height:44px;font:500 var(--step-small)/1 var(--font);color:var(--fg);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.g-side{grid-column:10 / span 3;align-self:end;font-size:var(--step-small);color:var(--soft)}
+.g-res{display:flex;flex-direction:column;gap:20px}
+.g-sum{font-size:var(--step-lead);line-height:1.3;max-width:40ch}
+.g-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.g-card{display:flex;flex-direction:column;gap:12px;padding:24px 22px;background:var(--panel)}
+.g-card.top{background:var(--ink);color:var(--stone);--soft:#B7BCB3;--fg:var(--stone)}
+.g-tag{align-self:flex-start;font-size:var(--step-small);font-weight:500;background:var(--gold);color:var(--gold-ink);padding:5px 10px}
+.g-card h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}
+.g-card .z{font-size:var(--step-small);color:var(--soft)}
+.g-pay{font-size:var(--step-lead);line-height:1.25;letter-spacing:-.01em}
+.g-pay b{font-weight:500}
+.g-fine{font-size:var(--step-small);color:var(--soft)}
+.g-card .acts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:auto;padding-top:6px}
+.g-card .btn{min-height:48px;font-size:var(--step-small);padding:0 1.1em}
+.g-sub{font-size:var(--step-body);font-weight:500;margin-top:8px}
+.g-none{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:24px 22px;box-shadow:inset 0 0 0 1.5px var(--line)}
+
 /* ---------- fincas ---------- */
 .fincas{padding-block:var(--gap)}
 .fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
@@ -412,6 +479,10 @@ button{font:inherit;color:inherit}
   .foot-meta .end{text-align:left}
   .mbar{display:flex;position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));align-items:center;gap:12px;padding:8px 8px 8px 14px;background:var(--ink);color:var(--stone);font-size:var(--step-small);box-shadow:0 12px 30px -8px rgba(21,26,20,.45);transform:translateY(calc(100% + 24px));transition:transform .4s var(--ease)}
   .mbar.show{transform:none}
+  .fb-l{display:none}
+  .fbar{min-height:60px;gap:8px}
+  .g-main,.g-side{grid-column:1 / -1}
+  .g-opts{grid-template-columns:1fr}
   .mbar .t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .mbar .btn{min-height:44px;font-size:var(--step-small);padding:0 1rem;flex:none}
 }
@@ -423,24 +494,37 @@ button{font:inherit;color:inherit}
 
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#loteos">Saltar a los loteos</a>
+<div class="fbar t-night" id="fbar" role="navigation" aria-label="Loteo abierto" hidden>
+  <button type="button" class="fb-back" id="fb-back"><span aria-hidden="true">←</span><span>Todos<span class="fb-l"> los loteos</span></span></button>
+  <p class="fb-t" id="fb-t"></p>
+  <div class="fb-nav"><button type="button" id="fb-prev" aria-label="Loteo anterior">‹</button><button type="button" id="fb-next" aria-label="Loteo siguiente">›</button></div>
+</div>
 
 <main id="main">
 <header class="hero" id="inicio">
   <div class="hero-ph"><img src="img/alamos-1600.webp" srcset="img/alamos-800.webp 800w, img/alamos-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high"></div>
   <nav class="nav" aria-label="Principal">
     <a class="wordmark" href="#inicio" aria-label="Alameda, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#EDEDE8" d="M17 56C11 47 11 37 17 27c6 10 6 20 0 29Z"/><path fill="#E6A817" d="M32 56c-7-11-7-25 0-39 7 14 7 28 0 39Z"/><path fill="#EDEDE8" d="M47 56c-7-12-7-31 0-47 7 16 7 35 0 47Z"/></svg>Alameda</a>
-    <div class="nav-l"><a href="#mapa">Mapa</a><a href="#loteos">Loteos</a><a href="#fincas">Fincas</a><a href="#como">Cómo se compra</a><a href="#preguntas">Preguntas</a></div>
+    <div class="nav-l"><a href="#guia">¿Cuál me conviene?</a><a href="#mapa">Mapa</a><a href="#loteos">Loteos</a><a href="#fincas">Fincas</a><a href="#como">Cómo se compra</a><a href="#preguntas">Preguntas</a></div>
     <a class="btn wa-gen" href="https://wa.me/5492604498700" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
   <div class="hero-in">
     <h1><span class="line"><span>Lotes en</span></span> <span class="line"><span>San Rafael</span></span></h1>
     <div class="sub">
       <p><span data-k="nl">12</span> loteos en el centro, Las Paredes, Rama Caída y El Cerrito, y <span data-k="nf">7</span> fincas. Desde USD&nbsp;<span data-k="desde">7.500</span>.</p>
-      <div class="acts"><a class="btn" href="#loteos">Ver los loteos <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="#mapa">Ver el mapa</a></div>
+      <div class="acts"><a class="btn" href="#guia">¿Cuál me conviene? <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="#mapa">Ver todos en el mapa</a></div>
     </div>
   </div>
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
 </header>
+
+<section class="guia wrap t-stone" id="guia" aria-labelledby="guia-t">
+  <div class="sec-h">
+    <h2 id="guia-t" class="rv">¿Cuál me conviene?</h2>
+    <p class="rv">Tres preguntas y te mostramos los lotes que te entran en el bolsillo. Sin dar datos, sin compromiso.</p>
+  </div>
+  <div class="g-box"><div class="g-main" id="g-main" aria-live="polite"></div><p class="g-side">Usamos los precios y planes publicados. La disponibilidad de cada lote te la confirmamos por WhatsApp.</p></div>
+</section>
 
 <section class="mapa wrap t-night" id="mapa" aria-labelledby="map-t">
   <div class="sec-h">
@@ -675,6 +759,32 @@ button{font:inherit;color:inherit}
     if(o)return '¡Hola! Me interesa '+L.name+' ('+L.zona+'): '+cap1(o.a)+(o.price!=null?', '+fmt(o.price)+' de contado':'')+'. ¿Me pasás más info y cuándo lo puedo ver?';
     return '¡Hola! Me interesa un lote en '+L.name+' ('+L.zona+'). ¿Me pasás disponibilidad y cuándo lo puedo ver?';
   }
+  // formas de pago posibles para una opción, solo con lo publicado en data.js
+  function payOpts(L,o){
+    var r=[];
+    if(o.price!=null)r.push({k:'c',a:'De contado',b:fmt(o.price),c:'Pagás todo al firmar el boleto',t:'de contado, '+fmt(o.price)});
+    else r.push({k:'c',a:'De contado',b:'A convenir',c:'Te pasamos el precio por WhatsApp',t:'de contado'});
+    o.planes.forEach(function(p,i){
+      r.push({k:'p'+i,a:'Anticipo de '+fmt(p[0])+' y '+p[1]+' cuotas',b:fmt(p[2])+' por mes',c:'Total '+fmt(p[0]+p[1]*p[2])+', cuotas fijas en dólares',t:'anticipo de '+fmt(p[0])+' y '+p[1]+' cuotas de '+fmt(p[2])});
+    });
+    if(L.own)r.push({k:'f',a:'Financiación directa',b:'Entrega desde '+fmt(L.entrega),c:'El resto en cuotas, lo charlamos con vos',t:'entrega y financiación directa'});
+    else if(!o.planes.length&&!o.soloContado)r.push({k:'m',a:'En cuotas',b:'A medida',c:'Te pasamos un presupuesto por WhatsApp',t:'en cuotas (quisiera que me pasen un presupuesto)'});
+    return r;
+  }
+  function curOpt(s){return s.o||(s.L.opts.length===1?s.L.opts[0]:null)}
+  function curPay(s){var o=curOpt(s);return o&&s.pay?payOpts(s.L,o).filter(function(p){return p.k===s.pay})[0]||null:null}
+  function msgFull(s){
+    var L=s.L,o=curOpt(s),p=curPay(s),nm=(s.name||'').trim().slice(0,60),l=[];
+    l.push('¡Hola!'+(nm?' Soy '+nm+'.':'')+' Me interesa '+L.name+' ('+L.zona+').');
+    if(s.lot)l.push('• Lote '+s.lot+': '+((L.lotInfo||{})[s.lot]||L.lotDefault).split(' · ')[0]);
+    else if(o)l.push('• '+o.a);
+    if(p)l.push('• Forma de pago: '+p.t);
+    if(s.visit)l.push('• Me gustaría ir a verlo.');
+    l.push(s.lot||o?'¿Me confirmás si está disponible y me pasás más info?':'¿Me pasás disponibilidad y más info?');
+    return l.join('\n');
+  }
+  function pickOpt(s,o){s.o=(s.o===o?null:o);if(!s.o||(s.lot&&s.o.lots&&s.o.lots.indexOf(s.lot)<0))s.lot=null;syncLt(s,true)}
+  function pickLot(s,n){s.lot=(s.lot===n?null:n);if(s.lot){var m=s.L.opts.filter(function(o){return o.lots&&o.lots.indexOf(n)>-1})[0];if(m)s.o=m}syncLt(s,true)}
   var full=LOTEOS.filter(function(L){return L.croq}),rest=LOTEOS.filter(function(L){return !L.croq});
   full.forEach(function(L,i){
     var sec=H('section','lt wrap '+(i%2?'t-night flip':'t-stone'));sec.id=L.id;sec.setAttribute('aria-labelledby','h-'+L.id);
@@ -698,23 +808,19 @@ button{font:inherit;color:inherit}
     var op=H('div','opts rv');op.setAttribute('role','group');op.setAttribute('aria-label','Opciones de '+L.name);
     op.appendChild(H('p','opts-h',L.opts.length>1?'Elegí una opción para consultar':'Precio'));
     var waBtn=H('a','btn',null);waBtn.target='_blank';waBtn.rel='noopener';
-    var st8={L:L,o:null,lot:null,wa:waBtn,btns:[]};state[L.id]=st8;
-    L.opts.forEach(function(o){
-      var b=H('button','opt');b.type='button';b.setAttribute('aria-pressed','false');
-      b.appendChild(H('span','a',o.a));b.appendChild(H('span','b',o.price!=null?fmt(o.price):'A convenir'));
-      b.appendChild(H('span','c',optNote(o)));
-      b.addEventListener('click',function(){st8.o=(st8.o===o?null:o);st8.lot=null;syncLt(st8,true)});
-      st8.btns.push([b,o]);op.appendChild(b);
-    });
+    var st8={L:L,o:null,lot:null,pay:null,visit:false,name:'',wa:waBtn,btns:[]};state[L.id]=st8;
+    L.opts.forEach(function(o){op.appendChild(optBtn(st8,o))});
     if(L.own)op.appendChild(H('p','planes-pend','Entrega desde '+fmt(L.entrega)+' y financiación directa: escribinos y lo charlamos.'));
     else if(L.opts.every(function(o){return !o.planes.length}))op.appendChild(H('p','planes-pend','Financiación: pedinos un presupuesto por WhatsApp.'));
     body.appendChild(op);
     // croquis
     body.appendChild(buildCroq(L,st8));
+    // armá tu consulta
+    var ask=buildAsk(L,st8,false);ask.classList.add('rv');body.appendChild(ask);
     // acciones
     var acts=H('div','lt-acts rv'),c=H('a','btn ghost',null);
     c.href=dir(L);c.target='_blank';c.rel='noopener';c.innerHTML='Cómo llegar <span class="arr" aria-hidden="true">↗</span>';
-    acts.appendChild(waBtn);acts.appendChild(c);body.appendChild(acts);
+    acts.appendChild(c);body.appendChild(acts);
     host.appendChild(sec);
     syncLt(st8);
   });
@@ -742,6 +848,9 @@ button{font:inherit;color:inherit}
       });
       c.appendChild(ol);
       if(L.opts.every(function(o){return !o.planes.length}))c.appendChild(H('p','planes-pend','Financiación: pedinos un presupuesto.'));
+      var go=H('a','tlink lc-go',null);go.href='#'+L.id;go.innerHTML='Elegir forma de pago y armar el mensaje <span class="arr" aria-hidden="true">→</span>';c.appendChild(go);
+      var cs={L:L,o:null,lot:null,pay:null,visit:false,name:'',wa:H('a','btn',null),btns:[]};cs.wa.target='_blank';cs.wa.rel='noopener';state[L.id]=cs;
+      c.appendChild(buildAsk(L,cs,true));syncLt(cs);
       var acts=H('div','lc-acts'),dl2=H('a','tlink',null);
       dl2.href=dir(L);dl2.target='_blank';dl2.rel='noopener';dl2.innerHTML='Cómo llegar <span class="arr" aria-hidden="true">↗</span>';acts.appendChild(dl2);
       if(L.approx)acts.appendChild(H('span','lc-fine','Ubicación aproximada'));
@@ -765,11 +874,53 @@ button{font:inherit;color:inherit}
   });
 
   var last=null;
+  function optBtn(s,o){
+    var b=H('button','opt');b.type='button';b.setAttribute('aria-pressed','false');
+    b.appendChild(H('span','a',o.a));b.appendChild(H('span','b',o.price!=null?fmt(o.price):'A convenir'));
+    b.appendChild(H('span','c',optNote(o)));
+    b.addEventListener('click',function(){pickOpt(s,o)});
+    s.btns.push([b,o]);return b;
+  }
+  function buildAsk(L,s,withOpts){
+    var a=H('div','ask');a.appendChild(H('h3','ask-h','Armá tu consulta'));
+    if(withOpts){
+      var st=H('div','ask-step');st.setAttribute('role','group');st.setAttribute('aria-label','Opciones de '+L.name);
+      st.appendChild(H('p','ask-q',L.opts.length>1?'¿Qué lote te interesa?':'El lote'));
+      L.opts.forEach(function(o){st.appendChild(optBtn(s,o))});a.appendChild(st);
+    }
+    var ps=H('div','ask-step');ps.setAttribute('role','group');ps.setAttribute('aria-label','Forma de pago');
+    ps.appendChild(H('p','ask-q','¿Cómo lo pagarías?'));s.payBox=H('div','opts');ps.appendChild(s.payBox);a.appendChild(ps);
+    var x=H('div','ask-x'),ch=H('label','chk'),cb=document.createElement('input');cb.type='checkbox';
+    cb.addEventListener('change',function(){s.visit=cb.checked;syncLt(s,true)});
+    ch.appendChild(cb);ch.appendChild(document.createTextNode('Quiero ir a verlo'));x.appendChild(ch);
+    var f=H('label','fld'),inp=document.createElement('input');inp.type='text';inp.autocomplete='given-name';inp.maxLength=60;inp.placeholder='Opcional';
+    f.appendChild(document.createTextNode('Tu nombre'));f.appendChild(inp);
+    inp.addEventListener('input',function(){s.name=inp.value;syncLt(s,true)});x.appendChild(f);a.appendChild(x);
+    var pv=H('div','ask-prev');pv.appendChild(H('p',null,'Así nos va a llegar tu mensaje:'));s.bub=H('p','bubble');pv.appendChild(s.bub);a.appendChild(pv);
+    a.appendChild(s.wa);
+    return a;
+  }
   function syncLt(s,user){
-    s.btns.forEach(function(x){x[0].setAttribute('aria-pressed',String(x[1]===s.o))});
-    s.wa.innerHTML='';s.wa.appendChild(document.createTextNode(s.lot?'Consultar por el lote '+s.lot+' ':'Consultar por '+(s.o?'esta opción ':s.L.name+' ')));
+    var o=curOpt(s);
+    s.btns.forEach(function(x){x[0].setAttribute('aria-pressed',String(x[1]===o))});
+    if(s.payBox&&s.payFor!==o){
+      s.payFor=o;s.payBox.innerHTML='';s.payBtns=[];
+      if(!o){s.payBox.appendChild(H('p','ask-hint',s.L.avail&&s.L.avail.length?'Primero tocá un lote dorado en el croquis o elegí una opción.':'Primero elegí una opción.'))}
+      else{
+        var list=payOpts(s.L,o);
+        if(!list.some(function(p){return p.k===s.pay}))s.pay=null;
+        list.forEach(function(p){
+          var b=H('button','opt');b.type='button';
+          b.appendChild(H('span','a',p.a));b.appendChild(H('span','b',p.b));b.appendChild(H('span','c',p.c));
+          b.addEventListener('click',function(){s.pay=(s.pay===p.k?null:p.k);syncLt(s,true)});
+          s.payBtns.push([b,p.k]);s.payBox.appendChild(b);
+        });
+      }
+    }
+    (s.payBtns||[]).forEach(function(x){x[0].setAttribute('aria-pressed',String(x[1]===s.pay))});
+    s.wa.innerHTML='';s.wa.appendChild(document.createTextNode('Enviar por WhatsApp '));
     var ar=H('span','arr','→');ar.setAttribute('aria-hidden','true');s.wa.appendChild(ar);
-    s.wa.href=wa(msgFor(s.L,s.o,s.lot));
+    var m=msgFull(s);s.wa.href=wa(m);if(s.bub)s.bub.textContent=m;
     if(s.pick){
       s.pick.t.textContent=s.lot?('Lote '+s.lot+' · '+((s.L.lotInfo||{})[s.lot]||s.L.lotDefault)+'.'):'Tocá un lote dorado para consultarlo.';
       s.lots.forEach(function(g){g.classList.toggle('sel',g.dataset.n===s.lot);if(g.dataset.av)g.setAttribute('aria-pressed',String(g.dataset.n===s.lot))});
@@ -794,7 +945,7 @@ button{font:inherit;color:inherit}
       n=String(n);var isAv=av.indexOf(n)>-1,g=S('g',{'class':'lot'+(isAv?' av':''),'data-n':n},svg);
       S('rect',{x:x,y:y,width:w,height:h},g);var t=S('text',{x:x+w/2,y:y+h/2+5},g);t.textContent=n;
       if(isAv){g.dataset.av='1';g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed','false');g.setAttribute('aria-label','Lote '+n+', '+((L.lotInfo||{})[n]||L.lotDefault)+', disponible');
-        var go=function(){s.lot=(s.lot===n?null:n);s.o=null;syncLt(s,true)};
+        var go=function(){pickLot(s,n)};
         g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
       }else g.setAttribute('aria-hidden','true');
       bl(g);s.lots.push(g);
@@ -864,13 +1015,178 @@ button{font:inherit;color:inherit}
     return wrap;
   }
 
+  /* ============ MODO FOCO: entrar a un loteo y salir ============ */
+  var byId={},ORDER=LOTEOS.map(function(L){byId[L.id]=L;return L.id}),focusId=null,fbar=$('fbar'),lastHash=null;
+  function setFocus(id){
+    focusId=id;
+    document.body.classList.toggle('focusing',!!id);fbar.hidden=!id;
+    LOTEOS.forEach(function(L){$(L.id).hidden=!!id&&L.id!==id});
+    if(ms){var inCards=!!id&&rest.some(function(L){return L.id===id});ms.hidden=!!id&&!inCards;ms.querySelector('.sec-h').hidden=!!id}
+    if(id){
+      var L=byId[id],t=$('fb-t');t.innerHTML='';
+      t.appendChild(document.createTextNode(pad2(L.n)+' / '+TOT+'  '));t.appendChild(H('b',null,L.name));t.appendChild(document.createTextNode(' · '+L.zona));
+    }
+  }
+  function toMapItem(id){
+    var it=mItems.filter(function(m){return m.L.id===id})[0];if(!it)return;
+    setMap(it);(mqM.matches?it.b:$('mapa')).scrollIntoView({behavior:'instant',block:mqM.matches?'center':'start'});it.b.focus({preventScroll:true});
+  }
+  function route(how){
+    if(how==='pop'&&location.hash===lastHash)return;lastHash=location.hash;
+    var id=decodeURIComponent(location.hash.slice(1)),was=focusId;
+    if(byId[id]){
+      setFocus(id);
+      var el=$(id),sec=el.classList.contains('lc')?ms:el;
+      window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY,behavior:'instant'});
+      var h=$('h-'+id);h.tabIndex=-1;h.focus({preventScroll:true});
+      if(!reduce&&el.animate)el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});
+      return;
+    }
+    if(was)setFocus(null);
+    var t=id&&$(id);
+    if(was&&(!t||id==='mapa'))return toMapItem(was);
+    if(t&&(how!=='pop'||was))t.scrollIntoView({behavior:(how==='init'||was||reduce)?'instant':'smooth'});
+  }
+  function go(id,push){
+    if(push)history.pushState({fx:1},'','#'+id);else history.replaceState(history.state,'','#'+id);
+    route('nav');
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(!byId[id]&&!focusId)return; // ancla común: que la maneje el navegador
+    e.preventDefault();
+    if(id===focusId)return;
+    if(byId[id])go(id,!focusId);
+    else{history.pushState(null,'','#'+id);route('nav')}
+  });
+  window.addEventListener('popstate',function(){route('pop')});
+  window.addEventListener('hashchange',function(){route('pop')});
+  function exitFocus(){
+    if(!focusId)return;
+    if(history.state&&history.state.fx)history.back();
+    else{history.pushState(null,'',location.pathname+location.search);route('nav')}
+  }
+  $('fb-back').addEventListener('click',exitFocus);
+  function stepFocus(d){var i=ORDER.indexOf(focusId),n=ORDER.length;go(ORDER[(i+d+n)%n],false)}
+  $('fb-prev').addEventListener('click',function(){stepFocus(-1)});
+  $('fb-next').addEventListener('click',function(){stepFocus(1)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&focusId&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))exitFocus()});
+
+  /* ============ GUÍA: ¿cuál me conviene? ============ */
+  var gm=$('g-main'),G={},gStep=0,ZONAS=[];
+  LOTEOS.forEach(function(L){if(ZONAS.indexOf(L.zona)<0)ZONAS.push(L.zona)});
+  var MAS=1e9;
+  var GQ=[
+    {k:'z',q:'¿Dónde te gustaría el lote?',o:ZONAS.map(function(z){var n=LOTEOS.filter(function(L){return L.zona===z}).length;return {v:z,a:z,s:n+(n>1?' loteos':' loteo')}}).concat({v:'*',a:'Me da igual',s:'Mostrame todos'})},
+    {k:'e',q:'¿Cuánto podés poner al principio?',h:'En dólares. Es lo que tenés para entregar ahora.',o:[5000,10000,15000,20000,30000].map(function(v){return {v:v,a:'Hasta '+fmt(v)}}).concat({v:MAS,a:'Más de USD 30.000'})},
+    {k:'c',q:'¿Y cuánto podrías pagar por mes?',h:'En dólares, todos los meses.',o:[300,500,1000,2000].map(function(v){return {v:v,a:'Hasta '+fmt(v),s:'por mes'}}).concat({v:0,a:'Nada, lo pago todo de una',s:'De contado'})}
+  ];
+  var entTxt=function(){return G.e>=MAS?'más de USD 30.000':'hasta '+fmt(G.e)};
+  function adviceMsg(){return '¡Hola! Busco un lote en '+(G.z!=='*'?G.z:'San Rafael (cualquier zona)')+'. Puedo poner '+entTxt()+(G.c?' y pagar hasta '+fmt(G.c)+' por mes':' y lo pagaría de contado')+'. ¿Qué me recomendás?'}
+  function fits(zone){
+    var out=[];
+    LOTEOS.forEach(function(L){
+      if(zone&&L.zona!==zone)return;var best=null;
+      L.opts.forEach(function(o){payOpts(L,o).forEach(function(p){
+        var ok=false,tot=0;
+        if(p.k==='c'&&o.price!=null){ok=o.price<=G.e;tot=o.price}
+        else if(p.k.charAt(0)==='p'){var pl=o.planes[+p.k.slice(1)];ok=G.c>0&&pl[0]<=G.e&&pl[2]<=G.c;tot=pl[0]+pl[1]*pl[2]}
+        if(ok&&(!best||tot<best.tot))best={L:L,o:o,p:p,tot:tot};
+      })});
+      if(best)out.push(best);
+    });
+    return out.sort(function(a,b){return a.tot-b.tot});
+  }
+  // sin plan publicado, pero puede cerrar con uno a medida (no más de 48 cuotas, el plazo más largo publicado)
+  function medida(zone,skip){
+    if(!G.c)return [];
+    var out=[];
+    LOTEOS.forEach(function(L){
+      if((zone&&L.zona!==zone)||skip.indexOf(L)>-1)return;
+      if(L.own){if(G.e>=L.entrega)out.push({L:L,o:L.opts[0],p:{k:'f'},own:true});return}
+      var c=L.opts.filter(function(o){return o.price!=null&&!o.planes.length&&!o.soloContado&&o.price-G.e<=G.c*48}).sort(function(a,b){return a.price-b.price})[0];
+      if(c)out.push({L:L,o:c,p:{k:'m'}});
+    });
+    return out;
+  }
+  function escr(L){var r=L.dl.filter(function(x){return x[0]==='Escritura'})[0];return r?r[1]:null}
+  function chooseFromGuide(r){
+    var s=state[r.L.id];s.o=r.o;s.lot=null;s.pay=r.p.k;s.payFor=undefined;syncLt(s,true);
+    history.replaceState(null,'','#guia');lastHash='#guia';go(r.L.id,true);
+  }
+  function gCard(r,top){
+    var c=H('article','g-card'+(top?' top':''));
+    if(top)c.appendChild(H('span','g-tag','El más barato en total'));
+    c.appendChild(H('h3',null,r.L.name));c.appendChild(H('p','z',r.L.zona+' · '+r.o.a));
+    var pay=H('p','g-pay');
+    if(r.p.k==='c')pay.innerHTML='Lo pagás de una: <b>'+fmt(r.o.price)+'</b>';
+    else if(r.p.k==='f')pay.innerHTML='Entregás desde <b>'+fmt(r.L.entrega)+'</b> y el resto en cuotas, a convenir con nosotros';
+    else if(r.p.k==='m')pay.innerHTML='Vale <b>'+fmt(r.o.price)+'</b> de contado. Las cuotas te las armamos a medida';
+    else{var pl=r.o.planes[+r.p.k.slice(1)];pay.innerHTML='Ponés <b>'+fmt(pl[0])+'</b> y después <b>'+pl[1]+' cuotas de '+fmt(pl[2])+'</b>'}
+    c.appendChild(pay);
+    var fine=[];if(r.tot&&r.p.k!=='c')fine.push('Total '+fmt(r.tot));var e=escr(r.L);if(e)fine.push('Escritura: '+cap1(e));
+    if(fine.length)c.appendChild(H('p','g-fine',fine.join(' · ')));
+    var acts=H('div','acts'),b=H('button','btn',null);b.type='button';b.innerHTML='Ver este lote <span class="arr" aria-hidden="true">→</span>';
+    b.addEventListener('click',function(){chooseFromGuide(r)});
+    var w=H('a','tlink','Escribir por WhatsApp');w.target='_blank';w.rel='noopener';
+    w.href=wa(msgFull({L:r.L,o:r.o,lot:null,pay:r.p.k}));
+    acts.appendChild(b);acts.appendChild(w);c.appendChild(acts);
+    return c;
+  }
+  function gList(arr,firstTop){
+    var box=H('div','g-res'),l=H('div','g-list');box.appendChild(l);
+    arr.slice(0,3).forEach(function(r,i){l.appendChild(gCard(r,firstTop&&i===0))});
+    if(arr.length>3){var more=H('button','g-back','Ver '+(arr.length-3)+' más');more.type='button';
+      more.addEventListener('click',function(){arr.slice(3).forEach(function(r){l.appendChild(gCard(r,false))});more.remove()});box.appendChild(more)}
+    return box;
+  }
+  function renderG(focusQ){
+    gm.innerHTML='';
+    if(gStep<GQ.length){
+      var Q=GQ[gStep],pr=H('p','g-prog'),bar=H('i'),bi=H('b');bar.appendChild(bi);bi.style.transform='scaleX('+((gStep+1)/GQ.length)+')';
+      pr.appendChild(document.createTextNode('Pregunta '+(gStep+1)+' de '+GQ.length));pr.appendChild(bar);gm.appendChild(pr);
+      var h=H('h3','g-q',Q.q);h.tabIndex=-1;gm.appendChild(h);
+      if(Q.h)gm.appendChild(H('p','g-fine',Q.h));
+      var os=H('div','g-opts');
+      Q.o.forEach(function(o){
+        var b=H('button','g-opt',o.a);b.type='button';b.setAttribute('aria-pressed',String(G[Q.k]===o.v));if(o.s)b.appendChild(H('small',null,o.s));
+        b.addEventListener('click',function(){G[Q.k]=o.v;gStep++;renderG(true)});os.appendChild(b);
+      });
+      gm.appendChild(os);
+      if(gStep>0){var bk=H('button','g-back','← Volver a la pregunta anterior');bk.type='button';bk.addEventListener('click',function(){gStep--;renderG(true)});gm.appendChild(bk)}
+      if(focusQ)h.focus({preventScroll:true});
+      if(focusQ&&!reduce&&os.animate)os.animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+      return;
+    }
+    var zone=G.z!=='*'?G.z:null;
+    var sum=H('p','g-sum','Buscás '+(zone?'en '+zone:'en cualquier zona')+', podés poner '+entTxt()+(G.c?' y pagar hasta '+fmt(G.c)+' por mes.':' y pagarlo de contado.'));
+    sum.tabIndex=-1;gm.appendChild(sum);
+    var ex=fits(zone),med=medida(zone,ex.map(function(r){return r.L}));
+    if(ex.length){gm.appendChild(H('p','g-sub',ex.length===1?'Este te entra:':'Estos te entran:'));gm.appendChild(gList(ex,ex.length>1))}
+    else if(zone){
+      var other=fits(null);
+      gm.appendChild(H('p','g-sub','En '+zone+' no encontramos uno que cierre con esos números'+(other.length?'. En otras zonas, sí:':'.')));
+      if(other.length)gm.appendChild(gList(other,other.length>1));
+    }
+    if(med.length){gm.appendChild(H('p','g-sub',(ex.length?'También se puede charlar':'Se puede charlar')+', con un plan a medida:'));gm.appendChild(gList(med,false))}
+    var nb=H('div','g-none');
+    nb.appendChild(H('p',null,ex.length||med.length?'¿Preferís que te asesoremos nosotros? Te mandamos opciones según lo que contestaste.':'Con esos números no tenemos un plan publicado. Escribinos igual: muchas veces se puede armar algo.'));
+    var wb=H('a','btn',null);wb.href=wa(adviceMsg());wb.target='_blank';wb.rel='noopener';wb.innerHTML='Que me asesoren por WhatsApp <span class="arr" aria-hidden="true">→</span>';nb.appendChild(wb);
+    gm.appendChild(nb);
+    var rs=H('button','g-back','← Cambiar mis respuestas');rs.type='button';rs.addEventListener('click',function(){gStep=0;renderG(true)});gm.appendChild(rs);
+    if(focusQ){sum.focus({preventScroll:true});$('guia').scrollIntoView({behavior:reduce?'instant':'smooth'})}
+  }
+  renderG(false);
+
   /* ============ barra de WhatsApp en celular ============ */
   var heroOut=false,endVis=false,bar=$('mbar');
   function updateBar(){
     var s=last;
     $('mbar-t').textContent=s?(s.L.name+(s.lot?' · lote '+s.lot:s.o?' · '+s.o.a:'')):'¿Te interesa algún lote? Escribinos.';
     $('mbar-a').textContent=s?'Consultar':'WhatsApp';
-    $('mbar-a').href=s?wa(msgFor(s.L,s.o,s.lot)):wa(GENERAL);
+    $('mbar-a').href=s?wa(msgFull(s)):wa(GENERAL);
     var show=mqM.matches&&heroOut&&!endVis;
     bar.classList.toggle('show',show);bar.inert=!show;bar.setAttribute('aria-hidden',String(!show));
   }
@@ -916,7 +1232,7 @@ button{font:inherit;color:inherit}
       });
     }
   }else{document.querySelectorAll('.map-svg,.croq-svg').forEach(function(el){el.classList.add('in')})}
-  if(location.hash&&$(location.hash.slice(1)))requestAnimationFrame(function(){$(location.hash.slice(1)).scrollIntoView()});
+  requestAnimationFrame(function(){route('init')});
 })();
 </script>
 

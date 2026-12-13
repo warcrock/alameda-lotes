@@ -6,7 +6,7 @@ window.ALAMEDA={
  "img":"valle-grande","alt":"Embalse de Valle Grande entre paredes de roca, con el cielo despejado","cap":"El embalse de Valle Grande, a 15 minutos del loteo. Foto ilustrativa.",
  "lead":"En Rama Caída, con vista a la montaña y todas las calles asfaltadas: no hay que entrar por caminos de tierra. A 20 minutos del centro y 15 de Valle Grande, con centro de salud, escuelas y colectivo cerca. Ideal para tu casa, una casa de descanso o cabañas y quinchos para alquilar.",
  "dl":[["Superficie","De 800 a 1.638 m²"],["Entrega","Desde USD 3.000"],["Financiación","Directa, la charlamos con vos"],["Accesos","Todo por asfalto, sobre calle Correas (La Correina)"]],
- "opts":[{"a":"Lote interno, de 819 a 914 m²","price":null,"planes":[]},{"a":"Lote 13, al fondo, 1.638 m²","price":null,"planes":[]}],
+ "opts":[{"a":"Lote interno, de 819 a 914 m²","price":null,"planes":[],"lots":["6","9","16"]},{"a":"Lote 13, al fondo, 1.638 m²","price":null,"planes":[],"lots":["13"]}],
  "entrega":3000,
  "croq":"tv","avail":["6","9","13","16"],
  "lotInfo":{"13":"1.638 m², al fondo · precio a convenir","16":"914 m² · precio a convenir"},"lotDefault":"819 m² · precio a convenir"},
@@ -15,7 +15,7 @@ window.ALAMEDA={
  "img":"plaza-25","alt":"Sendero de una plaza arbolada con un monumento blanco","cap":"Plaza arbolada en San Rafael. Foto ilustrativa.",
  "lead":"Sobre calle El Toledano al 300, asfaltada, a 300 m de la Ruta 143 (la extensión de Av. Yrigoyen), en el nuevo polo residencial de San Rafael. A minutos del Bachi, Santa Teresita, el High School, el aeropuerto y el centro.",
  "dl":[["Superficie","600 m²"],["Escritura","Frentistas: listos para escriturar. Internos: a 12 meses"],["Servicios","Luz, agua, calles, cordones y acequias"]],
- "opts":[{"a":"Frentista, lotes III y IV","price":33000,"planes":[]},{"a":"Interno, lotes 6, 7 y 9","price":22000,"planes":[]}],
+ "opts":[{"a":"Frentista, lotes III y IV","price":33000,"planes":[],"lots":["III","IV"]},{"a":"Interno, lotes 6, 7 y 9","price":22000,"planes":[],"lots":["6","7","9"]}],
  "croq":"tol","avail":["III","IV","6","7","9"],
  "lotInfo":{"III":"frentista, 600 m² · USD 33.000 de contado","IV":"frentista, 600 m² · USD 33.000 de contado"},"lotDefault":"interno, 600 m² · USD 22.000 de contado"},
 
@@ -37,7 +37,7 @@ window.ALAMEDA={
  "img":"vinedo","alt":"Viñedo con la cordillera nevada de fondo","cap":"Viñedos y cordillera en Mendoza. Foto ilustrativa.",
  "lead":"Barrio cerrado estilo club de campo, sobre calle Ejército de los Andes, a 2 km de la ruta 143. A 10 minutos del centro y 15 de Valle Grande, con vista a las montañas.",
  "dl":[["Superficie","2.000 m² (lote 30: 2.940 m²)"],["Escritura","A 6 meses"],["Estado","Preventa, en la última etapa de urbanización: luminaria y cableado ya hechos"],["Servicios","Luz y agua"]],
- "opts":[{"a":"Lote de 2.000 m²","price":24000,"planes":[[14000,12,1000],[17000,24,500]]},{"a":"Lote 30, de 2.940 m²","price":28000,"planes":[[17000,13,1100],[17000,24,600]]}],
+ "opts":[{"a":"Lote de 2.000 m²","price":24000,"planes":[[14000,12,1000],[17000,24,500]],"lots":["5","9","10","12","13","15","17","18","20","21","24"]},{"a":"Lote 30, de 2.940 m²","price":28000,"planes":[[17000,13,1100],[17000,24,600]],"lots":["30"]}],
  "croq":"vsj","avail":["5","9","10","12","13","15","17","18","20","21","24","30"],
  "lotInfo":{"30":"2.940 m² · USD 28.000 de contado"},"lotDefault":"2.000 m² · USD 24.000 de contado"},
 

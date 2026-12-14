@@ -5,7 +5,7 @@ window.ALAMEDA={
 {"id":"los-tres-vientos","name":"Los Tres Vientos","zona":"Rama Caída","lat":-34.7428098,"lng":-68.3434840,"approx":false,"own":true,
  "img":"valle-grande","alt":"Embalse de Valle Grande entre paredes de roca, con el cielo despejado","cap":"El embalse de Valle Grande, a 15 minutos del loteo. Foto ilustrativa.",
  "lead":"En Rama Caída, con vista a la montaña y todas las calles asfaltadas: no hay que entrar por caminos de tierra. A 20 minutos del centro y 15 de Valle Grande, con centro de salud, escuelas y colectivo cerca. Ideal para tu casa, una casa de descanso o cabañas y quinchos para alquilar.",
- "dl":[["Superficie","De 800 a 1.638 m²"],["Entrega","Desde USD 3.000"],["Financiación","Directa, la charlamos con vos"],["Accesos","Todo por asfalto, sobre calle Correas (La Correina)"]],
+ "dl":[["Superficie","De 800 a 1.638 m²"],["Entrega","Desde USD 3.000"],["Financiación","Directa, la charlamos con vos"],["Accesos","Todo por asfalto, sobre calle La Correina"]],
  "opts":[{"a":"Lote interno, de 819 a 914 m²","price":null,"planes":[],"lots":["6","9","16"]},{"a":"Lote 13, al fondo, 1.638 m²","price":null,"planes":[],"lots":["13"]}],
  "entrega":3000,
  "croq":"tv","avail":["6","9","13","16"],
